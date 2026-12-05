@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Papers.arxiv_1111_5340"
+  description: "Lean 4 formalization of \"On the Expected Complexity of Random Convex Hulls\" (arxiv:1111.5340)."
+  authors:
+    - "Google DeepMind"
+  license: "Apache-2.0"
+
+sources:
+  - title: "On the Expected Complexity of Random Convex Hulls"
+    authors:
+      - "Sariel Har-Peled"
+    id: "arxiv:1111.5340"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-BY-3.0"
+    license_url: "https://creativecommons.org/licenses/by/3.0/"
+    author_endorsement: "not-contacted"
+    year: 2011
+    url: "https://arxiv.org/abs/1111.5340"
+    source_category: "arxiv"
+    arxiv: "1111.5340"
+    arxiv_version: "v1"
+    language: "en"
+    note: "arXiv open-access under CC-BY-3.0 (http://creativecommons.org/licenses/by/3.0/)."
+
+classification:
+  arxiv:
+    - "cs.CG"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini 4"
+
+status:
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+review:
+  status: "agent-reviewed"

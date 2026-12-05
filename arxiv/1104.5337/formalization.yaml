@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "arxiv-1104.5337"
+  description: "Lean 4 formalization of \"Complex connections on conformal Kähler manifolds with Norden metric\" (arXiv:1104.5337v1)."
+  authors:
+    - "Google DeepMind"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Complex connections on conformal Kähler manifolds with Norden metric"
+    authors:
+      - "Marta Teofilova"
+    id: "https://arxiv.org/abs/1104.5337"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-PDDC"
+    license_url: "https://creativecommons.org/licenses/publicdomain/"
+    author_endorsement: "not-contacted"
+    year: 2011
+    url: "https://arxiv.org/abs/1104.5337"
+    source_category: "arxiv"
+    arxiv: "1104.5337"
+    arxiv_version: "v1"
+    submitted_date: "2011-04-28"
+    venue: "Proc. of The International Workshop on Complex Structures, Integrability and Vector Fields, Sofia, Bulgaria, 13-17 September 2010, AIP Conference Proceedings"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini 4"
+
+status:
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+fidelity:
+  divergences: "See README.md#formalization-notes"
+
+review:
+  status: "agent-reviewed"

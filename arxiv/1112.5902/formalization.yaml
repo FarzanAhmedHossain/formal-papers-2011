@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "arxiv-1112.5902"
+  description: "Lean 4 formalization of \"A note on the modified q-Genocchi numbers and polynomials with weight (\\alpha,\\beta) and their interpolation function at negative integers\" (arXiv:1112.5902)."
+  authors:
+    - "Google DeepMind"
+  license: "Apache-2.0"
+
+sources:
+  - title: "A note on the modified q-Genocchi numbers and polynomials with weight (\\alpha,\\beta) and their interpolation function at negative integers"
+    authors:
+      - "Serkan Araci"
+      - "Mehmet Açikgöz"
+      - "Feng Qi"
+      - "Hassan Jolany"
+    id: "https://arxiv.org/abs/1112.5902"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-BY-3.0"
+    license_url: "https://creativecommons.org/licenses/by/3.0/"
+    author_endorsement: "not-contacted"
+    year: 2011
+    url: "https://arxiv.org/abs/1112.5902"
+    source_category: "arxiv"
+    arxiv: "1112.5902"
+    submitted_date: "2011-12-26"
+    updated_date: "2012-01-27"
+    venue: "Journal of Fasciculi mathematici, Politechnika Poznanska. Instytut Matematyki, No. 51 (2013), 21-32"
+
+classification:
+  arxiv:
+    - "math.CO"
+    - "math.NT"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini 4"
+
+status:
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+fidelity:
+  divergences: "See README.md#formalization-notes"
+
+review:
+  status: "agent-reviewed"

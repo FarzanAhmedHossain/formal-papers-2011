@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "arxiv-1105.4279"
+  description: "Lean 4 formalization of \"Frame Coherence and Sparse Signal Processing\" (arXiv:1105.4279)."
+  authors:
+    - "Google DeepMind"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Frame Coherence and Sparse Signal Processing"
+    authors:
+      - "Dustin G. Mixon"
+      - "Waheed U. Bajwa"
+      - "Robert Calderbank"
+    id: "https://arxiv.org/abs/1105.4279"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-PDDC"
+    license_url: "https://creativecommons.org/licenses/publicdomain/"
+    author_endorsement: "not-contacted"
+    year: 2011
+    url: "https://arxiv.org/abs/1105.4279"
+    source_category: "arxiv"
+    arxiv: "1105.4279"
+    arxiv_version: "v1"
+    submitted_date: "2011-05-21"
+    updated_date: "2011-05-21"
+    doi: "10.1109/ISIT.2011.6034214"
+    venue: "Proc. IEEE Int. Symp. Information Theory, Saint-Petersburg, Russia, Jul. 31-Aug. 5, 2011, pp. 663-667"
+
+classification:
+  arxiv:
+    - "math.FA"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini 4"
+
+status:
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+review:
+  status: "agent-reviewed"

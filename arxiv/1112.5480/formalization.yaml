@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "arxiv-1112.5480"
+  description: "Lean 4 formalization of \"A Posteriori Error Estimates for Energy-Based Quasicontinuum Approximations of a Periodic Chain\" (arXiv:1112.5480)."
+  authors:
+    - "Google DeepMind"
+  license: "Apache-2.0"
+
+sources:
+  - title: "A Posteriori Error Estimates for Energy-Based Quasicontinuum Approximations of a Periodic Chain"
+    authors:
+      - "Hao Wang"
+    id: "https://arxiv.org/abs/1112.5480"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-BY-3.0"
+    license_url: "https://creativecommons.org/licenses/by/3.0/"
+    author_endorsement: "not-contacted"
+    year: 2011
+    url: "https://arxiv.org/abs/1112.5480"
+    source_category: "arxiv"
+    arxiv: "1112.5480"
+    arxiv_version: "v1"
+    submitted_date: "2011-12-22"
+    updated_date: "2026-06-03"
+    note: "source_tarball_sha256=371922294f77b7608ca1b616884ca184108d7a9286d54d5a43adf4ca056807ab"
+
+classification:
+  arxiv:
+    - "math.NA"
+    - "cs.NA"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini 4"
+
+status:
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+fidelity:
+  divergences: "See README.md#formalization-notes"
+
+review:
+  status: "agent-reviewed"

@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "arxiv-1104.5349"
+  description: "Lean 4 formalization of \"Lie groups as four-dimensional special complex manifolds with Norden metric\" (arXiv:1104.5349)."
+  authors:
+    - "Google DeepMind"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Lie groups as four-dimensional special complex manifolds with Norden metric"
+    authors:
+      - "Marta Teofilova"
+    id: "https://arxiv.org/abs/1104.5349"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-PDDC"
+    license_url: "https://creativecommons.org/licenses/publicdomain/"
+    author_endorsement: "not-contacted"
+    year: 2011
+    url: "https://arxiv.org/abs/1104.5349"
+    source_category: "arxiv"
+    arxiv: "1104.5349"
+    arxiv_version: "v1"
+    submitted_date: "2011-04-28"
+    venue: "Math. Educ. Math., Proc. of 39th Spring Conference of UBM, Albena, 06-11.04.2010, 154-159"
+
+classification:
+  arxiv:
+    - "math.DG"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini 4"
+
+status:
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+fidelity:
+  divergences: "See README.md#formalization-notes"
+
+review:
+  status: "agent-reviewed"

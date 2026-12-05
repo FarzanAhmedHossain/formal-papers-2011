@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "arxiv-1103.5405"
+  description: "Lean 4 formalization of \"Network Estimation and Packet Delivery Prediction for Control over Wireless Mesh Networks\" (arXiv:1103.5405)."
+  authors:
+    - "Google DeepMind"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Network Estimation and Packet Delivery Prediction for Control over Wireless Mesh Networks"
+    authors:
+      - "Phoebus Chen"
+      - "Chithrupa Ramesh"
+      - "Karl H. Johansson"
+    id: "https://arxiv.org/abs/1103.5405"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-BY-3.0"
+    license_url: "https://creativecommons.org/licenses/by/3.0/"
+    author_endorsement: "not-contacted"
+    year: 2011
+    url: "https://arxiv.org/abs/1103.5405"
+    source_category: "arxiv"
+    arxiv: "1103.5405"
+    arxiv_version: "v1"
+    submitted_date: "2011-03-28"
+    updated_date: "2026-06-03"
+    venue: "arXiv eess.SY (2011)"
+    note: "source_tarball_sha256=d871d33ffbc923834714b90209e1f5f89cf8e1ca1b1c32f0ca8cf46f3ac41eae"
+
+classification:
+  arxiv:
+    - "eess.SY"
+    - "cs.NI"
+    - "cs.SY"
+    - "math.OC"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini 4"
+
+status:
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+review:
+  status: "agent-reviewed"

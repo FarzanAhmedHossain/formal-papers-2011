@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Papers.arxiv_1107_2482"
+  description: "Lean 4 formalization of \"Maximum Matchings via Glauber Dynamics\" (arXiv:1107.2482v2)."
+  authors:
+    - "Google DeepMind"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Maximum Matchings via Glauber Dynamics"
+    authors:
+      - "Anant Jindal"
+      - "Gazal Kochar"
+      - "Manjish Pal"
+    id: "arxiv:1107.2482"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-BY-3.0"
+    license_url: "https://creativecommons.org/licenses/by/3.0/"
+    author_endorsement: "not-contacted"
+    year: 2011
+    url: "https://arxiv.org/abs/1107.2482v2"
+    source_category: "arxiv"
+    arxiv: "1107.2482"
+    arxiv_version: "v2"
+    language: "en"
+    note: "arXiv open-access under CC-BY-3.0 (http://creativecommons.org/licenses/by/3.0/). Pinned to arXiv:1107.2482v2, which includes the authors' Important remark."
+
+classification:
+  arxiv:
+    - "cs.DS"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+  - id: "https://github.com/cslib-community/cslib-frontier"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini 4"
+
+status:
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+review:
+  status: "agent-reviewed"
