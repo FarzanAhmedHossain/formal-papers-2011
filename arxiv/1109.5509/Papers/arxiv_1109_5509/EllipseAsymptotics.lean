@@ -19,36 +19,36 @@ import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 /-!
 # Asymptotic Estimates on the Bernstein Ellipse and Lower Bounds
 
-Formalizes Theorem 3.2 (`\label{Th:exactest}`, equation `(3.21)`), the limiting ratio
-`\label{cnlamdaz}` (`eq. (3.25)`), the Bernstein-ellipse lower bound `\label{newconse}`
-(`eq. (4.6)`), and the endpoint growth asymptotic `\label{genCmaxest}` (`eq. (4.7)`) of Xie,
+Formalizes Theorem 3.2 (equation `(3.21)`), the limiting ratio `(3.25)`,
+the Bernstein-ellipse lower bound `(4.6)`, and the endpoint growth asymptotic `(4.7)` of Xie,
 Wang, and Zhao (`arXiv:1109.5509`) under standard Lean axioms.
 
 ## Main declarations
 
-* `Papers.«arxiv-1109.5509».gegenbauer_joukowsky_asymptotic_of_eps`,
-  `Papers.«arxiv-1109.5509».gegenbauer_joukowsky_asymptotic`:
-  Theorem 3.2 (`\label{Th:exactest}`, eq. `(3.21)`).
-* `Papers.«arxiv-1109.5509».tendsto_eval_gegenbauerPoly_joukowsky_div`:
-  asymptotic limit `(3.25)` (`\label{cnlamdaz}`).
-* `Papers.«arxiv-1109.5509».norm_eval_gegenbauerPoly_joukowsky_ge`:
-  lower bound `(4.6)` (`\label{newconse}`) on `‖C_{n+1}^λ(z)‖` along `E_ρ`.
-* `Papers.«arxiv-1109.5509».eval_one_gegenbauerPoly_asymptotic`:
-  endpoint asymptotic `(4.7)` (`\label{genCmaxest}`) for `C_{n+1}^λ(1)`.
+* `Papers.arxiv_1109_5509.gegenbauer_joukowsky_asymptotic_of_eps`,
+  `Papers.arxiv_1109_5509.gegenbauer_joukowsky_asymptotic`:
+  Theorem 3.2 (eq. `(3.21)`, `ExpConv-arXiv-Sept2011.tex:642–653`).
+* `Papers.arxiv_1109_5509.tendsto_eval_gegenbauerPoly_joukowsky_div`:
+  asymptotic limit `(3.25)` (`ExpConv-arXiv-Sept2011.tex:720–725`).
+* `Papers.arxiv_1109_5509.norm_eval_gegenbauerPoly_joukowsky_ge`:
+  lower bound `(4.6)` (`ExpConv-arXiv-Sept2011.tex:947–954`) on `‖C_{n+1}^λ(z)‖` along `E_ρ`.
+* `Papers.arxiv_1109_5509.eval_one_gegenbauerPoly_asymptotic`:
+  endpoint asymptotic `(4.7)` (`ExpConv-arXiv-Sept2011.tex:958–959`) for `C_{n+1}^λ(1)`.
 
 ## Source correspondence
 
 * `ExpConv-arXiv-Sept2011.tex` (`arXiv:1109.5509`):
-  - `\label{Th:exactest}` (`eqs. (3.21)–(3.24)`):
+  - Theorem 3.2 (`eqs. (3.21)–(3.24)`, `ExpConv-arXiv-Sept2011.tex:642–653`):
     `gegenbauer_joukowsky_asymptotic_of_eps`, `gegenbauer_joukowsky_asymptotic`.
-  - `\label{cnlamdaz}` (`eq. (3.25)`): `tendsto_eval_gegenbauerPoly_joukowsky_div`.
-  - `\label{newconse}` (`eq. (4.6)`): `norm_eval_gegenbauerPoly_joukowsky_ge`.
-  - `\label{genCmaxest}` (`eq. (4.7)`): `eval_one_gegenbauerPoly_asymptotic`.
+  - Eq. `(3.25)` (`ExpConv-arXiv-Sept2011.tex:720–725`):
+    `tendsto_eval_gegenbauerPoly_joukowsky_div`.
+  - Eq. `(4.6)` (`ExpConv-arXiv-Sept2011.tex:947–954`): `norm_eval_gegenbauerPoly_joukowsky_ge`.
+  - Eq. `(4.7)` (`ExpConv-arXiv-Sept2011.tex:958–959`): `eval_one_gegenbauerPoly_asymptotic`.
 
 ## Formalization notes
 
-* In equation `(3.25)` (`\label{cnlamdaz}`), the denominator of `C_n^λ(z) / g_n^λ` omits the
-  factor `w^n` present in `(3.21)` (`\label{mainasymestimate}`); the true limit is
+* In equation `(3.25)` (`ExpConv-arXiv-Sept2011.tex:720–725`), the denominator of
+  `C_n^λ(z) / g_n^λ` omits the factor `w^n` present in `(3.21)`; the true limit is
   `C_n^λ(z) / (g_n^λ w^n) → (1 - w^{-2})^{-λ}`.
 -/
 
@@ -933,7 +933,7 @@ private lemma gegenbauer_joukowsky_asymptotic_gt_one {ρ lam ε : ℝ} (hρ : 1 
   have hsum_c : (C1 * B + 1) / (n : ℝ) = C1 * B / (n : ℝ) + 1 / (n : ℝ) := by ring
   linarith
 
-/-- **Theorem 3.2** (`\label{Th:exactest}`, equation `(3.21)`), parameterized by any
+/-- **Theorem 3.2** (equation `(3.21)`, `ExpConv-arXiv-Sept2011.tex:642–653`), parameterized by any
 `0 < ε ≤ 1/2`: for `ρ > 1`, `λ > -1/2`, `λ ≠ 0`, and `0 < ε ≤ 1/2`, there exist `C > 0` and `N`
 uniform on `{w : ℂ | ‖w‖ = ρ}` such that for all `n ≥ N` and `z = (w + w⁻¹)/2 ∈ ∂E_ρ`,
 `‖(1 - w⁻²)^{-λ} - C_n^λ(z) / (g_n^λ w^n)‖ ≤ A(ρ, λ) n^{ε - 1} + C / n`. -/
@@ -950,7 +950,8 @@ theorem gegenbauer_joukowsky_asymptotic_of_eps {ρ lam ε : ℝ} (hρ : 1 < ρ)
     · exact gegenbauer_joukowsky_asymptotic_lt_one hρ hlam hlt hne hε0 hε1
     · exact gegenbauer_joukowsky_asymptotic_gt_one hρ hgt hε0 hε1
 
-/-- **Theorem 3.2** (`\label{Th:exactest}`, equation `(3.21)`), existential `0 < ε ≤ 1/2` form. -/
+/-- **Theorem 3.2** (equation `(3.21)`, `ExpConv-arXiv-Sept2011.tex:642–653`), existential `0 < ε ≤
+1/2` form. -/
 theorem gegenbauer_joukowsky_asymptotic {ρ lam : ℝ} (hρ : 1 < ρ)
     (hlam : -1 / 2 < lam) (hne : lam ≠ 0) :
     ∃ ε : ℝ, 0 < ε ∧ ε ≤ 1 / 2 ∧ ∃ C > 0, ∃ N : ℕ, ∀ n : ℕ, N ≤ n → ∀ w : ℂ, ‖w‖ = ρ →
@@ -961,7 +962,8 @@ theorem gegenbauer_joukowsky_asymptotic {ρ lam : ℝ} (hρ : 1 < ρ)
   ⟨1 / 4, by norm_num, by norm_num,
     gegenbauer_joukowsky_asymptotic_of_eps hρ hlam hne (by norm_num) (by norm_num)⟩
 
-/-- **Asymptotic limit `(3.25)`** (`\label{cnlamdaz}`): for `z = (w + w⁻¹)/2 ∈ ∂E_ρ` with
+/-- **Asymptotic limit `(3.25)`** (`ExpConv-arXiv-Sept2011.tex:720–725`): for `z = (w + w⁻¹)/2 ∈
+∂E_ρ` with
 `‖w‖ = ρ > 1` and `λ > -1/2`, `λ ≠ 0`, `C_n^λ(z) / (g_n^λ w^n) → (1 - w^{-2})^{-λ}` as `n → ∞`. -/
 theorem tendsto_eval_gegenbauerPoly_joukowsky_div {ρ lam : ℝ} (hρ : 1 < ρ)
     (hlam : -1 / 2 < lam) (hne : lam ≠ 0) {w : ℂ} (hw : ‖w‖ = ρ) :
@@ -982,7 +984,8 @@ theorem tendsto_eval_gegenbauerPoly_joukowsky_div {ρ lam : ℝ} (hρ : 1 < ρ)
   rw [norm_sub_rev]
   exact hN n hn w hw
 
-/-- **Bernstein ellipse lower bound `(4.6)`** (`\label{newconse}`): for any `0 < η < 1`, there
+/-- **Bernstein ellipse lower bound `(4.6)`** (`ExpConv-arXiv-Sept2011.tex:947–954`): for any `0 < η
+< 1`, there
 exists `N` such that for all `n ≥ N` and all `w : ℂ` with `‖w‖ = ρ`,
 `‖C_{n+1}^λ(z)‖ ≥ (1 - η) (n^{λ - 1} ρ^{n+1} / |Γ(λ)|) * (1 ± ρ^{-2})^{-λ}`. -/
 theorem norm_eval_gegenbauerPoly_joukowsky_ge {ρ lam η : ℝ} (hρ : 1 < ρ)
@@ -1136,7 +1139,7 @@ theorem norm_eval_gegenbauerPoly_joukowsky_ge {ρ lam η : ℝ} (hρ : 1 < ρ)
     _ ≤ ‖((gegenbauerPoly ℝ lam (n + 1)).map (algebraMap ℝ ℂ)).eval (Complex.joukowsky w)‖ :=
           hquot_lb
 
-/-- **Endpoint growth asymptotic `(4.7)`** (`\label{genCmaxest}`): for `λ > 0`,
+/-- **Endpoint growth asymptotic `(4.7)`** (`ExpConv-arXiv-Sept2011.tex:958–959`): for `λ > 0`,
 `C_{n+1}^λ(1) / (n^{2λ - 1} / Γ(2λ)) → 1` as `n → ∞`. -/
 theorem eval_one_gegenbauerPoly_asymptotic {lam : ℝ} (hlam : 0 < lam) :
     Tendsto (fun n : ℕ ↦

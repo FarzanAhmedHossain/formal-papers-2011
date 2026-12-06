@@ -51,15 +51,14 @@ rates, optimal receiver support sets, and Individual Optimization Problem (IOP) 
 
 ## Source correspondence
 
-* Section 3.1 (`\label{HybridRateModel}`, lines 682–810 of
-  `ISDG2010v3.tex`, `arXiv:1103.2496v1`): `hybridSubsetCapacity`, `hybridMinGuaranteedRate`,
-  `effectiveRate`, `receiverCapacityRegion`, `channelSimplexProfileSet`, `hybridFeasibleSet`,
-  `isCompact_hybridFeasibleSet`, `hybridRateFeasibleSet`, `hybridCoupledActionSet`,
-  `hybridExpectedPayoff`, `continuousOn_hybridExpectedPayoff`,
-  `continuousOn_hybridExpectedPayoff_hybridFeasibleSet`, `hybridConstrainedPayoff`,
-  `threeUserIncidenceMatrix`, `mem_receiverCapacityRegion_fin3_iff`.
-* Section 3.2 (`\label{characterization}`,
-  lines 813–892): `thm_basar_olsder_exists_nash`, `prop_predeterminedRates_exists_nash`,
+* Section 3.1 (lines 682–810 of `ISDG2010v3.tex`, `arXiv:1103.2496v1`): `hybridSubsetCapacity`,
+  `hybridMinGuaranteedRate`, `effectiveRate`, `receiverCapacityRegion`,
+  `channelSimplexProfileSet`, `hybridFeasibleSet`, `isCompact_hybridFeasibleSet`,
+  `hybridRateFeasibleSet`, `hybridCoupledActionSet`, `hybridExpectedPayoff`,
+  `continuousOn_hybridExpectedPayoff`, `continuousOn_hybridExpectedPayoff_hybridFeasibleSet`,
+  `hybridConstrainedPayoff`, `threeUserIncidenceMatrix`, `mem_receiverCapacityRegion_fin3_iff`.
+* Section 3.2 (lines 813–892): `thm_basar_olsder_exists_nash`,
+  `prop_predeterminedRates_exists_nash`,
   `prop_predeterminedRates_hybridExpectedPayoff_exists_nash`,
   `prop_predeterminedRates_coupledSlice_exists_nash`, `hybridPotential`, `IsHybridConstrainedNash`,
   `prop_hybridGame_exists_nash`, `prop_hybridGame_exists_nash_hybridFeasibleSet`,
@@ -70,15 +69,18 @@ rates, optimal receiver support sets, and Individual Optimization Problem (IOP) 
 
 ## Formalization Notes
 
-* In `\label{receiverConstraint}` (line 741), the capacity display sums over $i \in \mathcal{N}$
+* In Eq. (12) (line 741), the capacity display sums over $i \in \mathcal{N}$
   (with swapped cartesian factors), whereas the coalition bound sums over $i \in \Omega$ as in
-  lines 786–809 and `\label{IneqBestResp}` (line 860); lines 779–780 repeat $P_1 h_1 + P_2 h_2$ for
-  $\{1,3\}$ and $\{2,3\}$, corrected in lines 797–798.
+  lines 786–809 and Eq. (18) (line 860); lines 779–780 repeat $P_1 h_1 + P_2 h_2$ for
+  $\{1,3\}$ and $\{2,3\}$, corrected in lines 797–798. Moreover, line 798 repeats the remark that
+  $M_3$ (`threeUserIncidenceMatrix`) is totally unimodular (its $3 \times 3$ submatrix on the three
+  two-user rows has determinant $-2$, as formalized in `CapacityRegion.lean` via
+  `det_submatrix_exampleM3_rows345` and `det_submatrix_exampleM3_mem`).
 * In line 759, $\mathcal{F}$ is written shorthand as $\mathcal{F}_1 \times \mathcal{F}_2$;
   `hybridFeasibleSet` models the coupled feasible set and `hybridRateFeasibleSet` its rate
   projection, while predetermined-rate slices are covered by `prop_predeterminedRates_exists_nash`
   and `prop_predeterminedRates_coupledSlice_exists_nash`.
-* In `\label{Kprop}` (lines 872–891), when $|K^*_i| \ge 2$ (`hybridOptimalReceiverSet`), an
+* In Proposition 6 (lines 872–891), when $|K^*_i| \ge 2$ (`hybridOptimalReceiverSet`), an
   arbitrary $\mathbf{p}_i \in \Delta(K^*_i)$ need not admit a feasible $\alpha_i$ maximizing
   `hybridExpectedPayoff` over `hybridCoupledActionSet`
   (`counterexample_optimalReceiver_multi_arbitrary_simplex`). Under `StrictMonoOn (g i) (Set.Ici 0)`
@@ -88,7 +90,7 @@ rates, optimal receiver support sets, and Individual Optimization Problem (IOP) 
   \beta^*_{ij}$ on $S = \mathrm{supp}(\mathbf{p}_i)$ (`prop_optimalReceiver_multi`).
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_1103_2496
 
@@ -104,9 +106,9 @@ variance $\sigma_0^2$. -/
 noncomputable def hybridSubsetCapacity (P h : ι → κ → ℝ) (σ₀sq : ℝ) (j : κ) (Ω : Finset ι) : ℝ :=
   Real.log (1 + ∑ i ∈ Ω, P i j * h i j / σ₀sq)
 theorem hybridSubsetCapacity_def (P h : ι → κ → ℝ) (σ₀sq : ℝ) (j : κ) (Ω : Finset ι) :
-    hybridSubsetCapacity P h σ₀sq j Ω = Real.log (1 + ∑ i ∈ Ω, P i j * h i j / σ₀sq) := rfl
+    hybridSubsetCapacity P h σ₀sq j Ω = Real.log (1 + ∑ i ∈ Ω, P i j * h i j / σ₀sq) := by rfl
 @[grind =] theorem hybridSubsetCapacity_apply (P h : ι → κ → ℝ) (σ₀sq : ℝ) (j : κ) (Ω : Finset ι) :
-    hybridSubsetCapacity P h σ₀sq j Ω = Real.log (1 + ∑ i ∈ Ω, P i j * h i j / σ₀sq) := rfl
+    hybridSubsetCapacity P h σ₀sq j Ω = Real.log (1 + ∑ i ∈ Ω, P i j * h i j / σ₀sq) := by rfl
 
 /-- The subset capacity of the empty user set at any receiver is zero. -/
 @[simp] theorem hybridSubsetCapacity_empty (P h : ι → κ → ℝ) (σ₀sq : ℝ) (j : κ) :
@@ -143,10 +145,10 @@ noncomputable def hybridMinGuaranteedRate [DecidableEq ι] (P h : ι → κ → 
   Real.log (1 + P i j * h i j / (σ₀sq + ∑ i' ∈ Ω.erase i, P i' j * h i' j))
 theorem hybridMinGuaranteedRate_def [DecidableEq ι] (P h : ι → κ → ℝ) (σ₀sq : ℝ)
     (i : ι) (j : κ) (Ω : Finset ι) : hybridMinGuaranteedRate P h σ₀sq i j Ω =
-      Real.log (1 + P i j * h i j / (σ₀sq + ∑ i' ∈ Ω.erase i, P i' j * h i' j)) := rfl
+      Real.log (1 + P i j * h i j / (σ₀sq + ∑ i' ∈ Ω.erase i, P i' j * h i' j)) := by rfl
 @[grind =] theorem hybridMinGuaranteedRate_apply [DecidableEq ι] (P h : ι → κ → ℝ) (σ₀sq : ℝ)
     (i : ι) (j : κ) (Ω : Finset ι) : hybridMinGuaranteedRate P h σ₀sq i j Ω =
-      Real.log (1 + P i j * h i j / (σ₀sq + ∑ i' ∈ Ω.erase i, P i' j * h i' j)) := rfl
+      Real.log (1 + P i j * h i j / (σ₀sq + ∑ i' ∈ Ω.erase i, P i' j * h i' j)) := by rfl
 
 /-- Non-negativity of `hybridMinGuaranteedRate` under $\sigma_0^2 > 0$ and $P, h \ge 0$. -/
 theorem hybridMinGuaranteedRate_nonneg [DecidableEq ι] {P h : ι → κ → ℝ} {σ₀sq : ℝ}
@@ -198,9 +200,9 @@ theorem hybridSubsetCapacity_eq_add_hybridMinGuaranteedRate [DecidableEq ι]
 /-- Effective transmission rate $\beta_{ij} = \alpha_i p_{ij}$ of user $i$ at receiver $j$. -/
 def effectiveRate (α : ι → ℝ) (P : ι → κ → ℝ) (i : ι) (j : κ) : ℝ := α i * P i j
 theorem effectiveRate_def (α : ι → ℝ) (P : ι → κ → ℝ) (i : ι) (j : κ) :
-    effectiveRate α P i j = α i * P i j := rfl
+    effectiveRate α P i j = α i * P i j := by rfl
 @[grind =] theorem effectiveRate_apply (α : ι → ℝ) (P : ι → κ → ℝ) (i : ι) (j : κ) :
-    effectiveRate α P i j = α i * P i j := rfl
+    effectiveRate α P i j = α i * P i j := by rfl
 
 /-- Non-negativity of `effectiveRate` for non-negative rate $\alpha_i$ and probability $p_{ij}$. -/
 theorem effectiveRate_nonneg {α : ι → ℝ} {P : ι → κ → ℝ} {i : ι} {j : κ}
@@ -209,16 +211,16 @@ theorem effectiveRate_nonneg {α : ι → ℝ} {P : ι → κ → ℝ} {i : ι} 
 /-- Capacity region $\mathcal{C}(j)$ at receiver $j$: profiles $(\alpha, \mathbf{P})$ with
 $\alpha_i \ge 0$, $p_{ij} \in [0, 1]$, and $\sum_{i \in \Omega} \alpha_i p_{ij} \le C_{j,\Omega}$
 for every nonempty $\Omega \subseteq \iota$. -/
-def receiverCapacityRegion (C : κ → Finset ι → ℝ) (j : κ) : Set ((ι → ℝ) × (ι → κ → ℝ)) :=
+@[expose] def receiverCapacityRegion (C : κ → Finset ι → ℝ) (j : κ) : Set ((ι → ℝ) × (ι → κ → ℝ)) :=
   {q | (∀ i, 0 ≤ q.1 i) ∧ (∀ i, q.2 i j ∈ Set.Icc 0 1) ∧
     ∀ Ω : Finset ι, Ω.Nonempty → ∑ i ∈ Ω, q.1 i * q.2 i j ≤ C j Ω}
 theorem receiverCapacityRegion_def (C : κ → Finset ι → ℝ) (j : κ) :
     receiverCapacityRegion C j = {q | (∀ i, 0 ≤ q.1 i) ∧ (∀ i, q.2 i j ∈ Set.Icc 0 1) ∧
-      ∀ Ω : Finset ι, Ω.Nonempty → ∑ i ∈ Ω, q.1 i * q.2 i j ≤ C j Ω} := rfl
+      ∀ Ω : Finset ι, Ω.Nonempty → ∑ i ∈ Ω, q.1 i * q.2 i j ≤ C j Ω} := by rfl
 @[simp, grind =] theorem mem_receiverCapacityRegion_iff {C : κ → Finset ι → ℝ} {j : κ}
     {q : (ι → ℝ) × (ι → κ → ℝ)} : q ∈ receiverCapacityRegion C j ↔
       (∀ i, 0 ≤ q.1 i) ∧ (∀ i, q.2 i j ∈ Set.Icc 0 1) ∧
-        ∀ Ω : Finset ι, Ω.Nonempty → ∑ i ∈ Ω, q.1 i * q.2 i j ≤ C j Ω := Iff.rfl
+        ∀ Ω : Finset ι, Ω.Nonempty → ∑ i ∈ Ω, q.1 i * q.2 i j ≤ C j Ω := by exact Iff.rfl
 
 /-- Convexity of the effective-rate polymatroid capacity polytope at receiver $j$. -/
 theorem convex_effectiveRateCapacityRegion (C : κ → Finset ι → ℝ) (j : κ) :
@@ -283,14 +285,14 @@ theorem isClosed_receiverCapacityRegion (C : κ → Finset ι → ℝ) (j : κ) 
 
 /-- Channel selection probability simplex profile set $\mathcal{F}_2 =
 \{\mathbf{P} \mid \forall i, (\forall j, p_{ij} \ge 0) \land \sum_j p_{ij} = 1\}$. -/
-def channelSimplexProfileSet [Fintype κ] : Set (ι → κ → ℝ) :=
+@[expose] def channelSimplexProfileSet [Fintype κ] : Set (ι → κ → ℝ) :=
   {P : ι → κ → ℝ | ∀ i, (∀ j, 0 ≤ P i j) ∧ ∑ j : κ, P i j = 1}
 theorem channelSimplexProfileSet_def [Fintype κ] :
     (channelSimplexProfileSet : Set (ι → κ → ℝ)) =
-      {P : ι → κ → ℝ | ∀ i, (∀ j, 0 ≤ P i j) ∧ ∑ j : κ, P i j = 1} := rfl
+      {P : ι → κ → ℝ | ∀ i, (∀ j, 0 ≤ P i j) ∧ ∑ j : κ, P i j = 1} := by rfl
 @[simp, grind =] theorem mem_channelSimplexProfileSet_iff [Fintype κ] {P : ι → κ → ℝ} :
     P ∈ (channelSimplexProfileSet : Set (ι → κ → ℝ)) ↔
-      ∀ i, (∀ j, 0 ≤ P i j) ∧ ∑ j : κ, P i j = 1 := Iff.rfl
+      ∀ i, (∀ j, 0 ≤ P i j) ∧ ∑ j : κ, P i j = 1 := by exact Iff.rfl
 
 /-- Every entry $p_{ij}$ of a simplex profile $P \in \mathcal{F}_2$ lies in $[0, 1]$. -/
 theorem mem_Icc_of_mem_channelSimplexProfileSet [Fintype κ] {P : ι → κ → ℝ}
@@ -330,13 +332,14 @@ theorem isCompact_channelSimplexProfileSet [Fintype κ] :
 
 /-- Joint feasible set $\mathcal{F} = \{(\alpha, \mathbf{P}) \mid
 \mathbf{P} \in \mathcal{F}_2 \land \forall j, (\alpha, \mathbf{P}) \in \mathcal{C}(j)\}$. -/
+@[expose]
 def hybridFeasibleSet [Fintype κ] (C : κ → Finset ι → ℝ) : Set ((ι → ℝ) × (ι → κ → ℝ)) :=
   {q | q.2 ∈ channelSimplexProfileSet ∧ ∀ j : κ, q ∈ receiverCapacityRegion C j}
 theorem hybridFeasibleSet_def [Fintype κ] (C : κ → Finset ι → ℝ) : hybridFeasibleSet C =
-    {q | q.2 ∈ channelSimplexProfileSet ∧ ∀ j : κ, q ∈ receiverCapacityRegion C j} := rfl
+    {q | q.2 ∈ channelSimplexProfileSet ∧ ∀ j : κ, q ∈ receiverCapacityRegion C j} := by rfl
 @[simp, grind =] theorem mem_hybridFeasibleSet_iff [Fintype κ] {C : κ → Finset ι → ℝ}
     {q : (ι → ℝ) × (ι → κ → ℝ)} : q ∈ hybridFeasibleSet C ↔
-      q.2 ∈ channelSimplexProfileSet ∧ ∀ j : κ, q ∈ receiverCapacityRegion C j := Iff.rfl
+      q.2 ∈ channelSimplexProfileSet ∧ ∀ j : κ, q ∈ receiverCapacityRegion C j := by exact Iff.rfl
 
 /-- Closedness of `hybridFeasibleSet`. -/
 theorem isClosed_hybridFeasibleSet [Fintype κ] (C : κ → Finset ι → ℝ) :
@@ -380,28 +383,29 @@ theorem isCompact_hybridFeasibleSet [Fintype κ] (C : κ → Finset ι → ℝ) 
 /-- Rate feasible projection set
 $\mathcal{F}_1 = \{\alpha \in \mathbb{R}^\iota_+ \mid
 \exists \mathbf{P} \in \mathcal{F}_2, (\alpha, \mathbf{P}) \in \mathcal{F}\}$. -/
-def hybridRateFeasibleSet [Fintype κ] (C : κ → Finset ι → ℝ) : Set (ι → ℝ) :=
+@[expose] def hybridRateFeasibleSet [Fintype κ] (C : κ → Finset ι → ℝ) : Set (ι → ℝ) :=
   {α : ι → ℝ | ∃ P ∈ channelSimplexProfileSet, (α, P) ∈ hybridFeasibleSet C}
 theorem hybridRateFeasibleSet_def [Fintype κ] (C : κ → Finset ι → ℝ) :
     hybridRateFeasibleSet C =
-      {α : ι → ℝ | ∃ P ∈ channelSimplexProfileSet, (α, P) ∈ hybridFeasibleSet C} := rfl
+      {α : ι → ℝ | ∃ P ∈ channelSimplexProfileSet, (α, P) ∈ hybridFeasibleSet C} := by rfl
 @[simp, grind =] theorem mem_hybridRateFeasibleSet_iff [Fintype κ] {C : κ → Finset ι → ℝ}
     {α : ι → ℝ} : α ∈ hybridRateFeasibleSet C ↔
-      ∃ P ∈ channelSimplexProfileSet, (α, P) ∈ hybridFeasibleSet C := Iff.rfl
+      ∃ P ∈ channelSimplexProfileSet, (α, P) ∈ hybridFeasibleSet C := by exact Iff.rfl
 
 /-- Coupled action set $\mathcal{A}_i(\alpha_{-i}, \mathbf{p}_{-i})$ of user $i$ given opponents'
 rate and channel-selection profile $(\alpha_{-i}, \mathbf{p}_{-i})$. -/
+@[expose]
 def hybridCoupledActionSet [Fintype κ] [DecidableEq ι] (C : κ → Finset ι → ℝ)
     (i : ι) (α : ι → ℝ) (P : ι → κ → ℝ) : Set (ℝ × (κ → ℝ)) :=
   {ap | (Function.update α i ap.1, Function.update P i ap.2) ∈ hybridFeasibleSet C}
 theorem hybridCoupledActionSet_def [Fintype κ] [DecidableEq ι] (C : κ → Finset ι → ℝ)
     (i : ι) (α : ι → ℝ) (P : ι → κ → ℝ) :
     hybridCoupledActionSet C i α P =
-      {ap | (Function.update α i ap.1, Function.update P i ap.2) ∈ hybridFeasibleSet C} := rfl
+      {ap | (Function.update α i ap.1, Function.update P i ap.2) ∈ hybridFeasibleSet C} := by rfl
 @[simp, grind =] theorem mem_hybridCoupledActionSet_iff [Fintype κ] [DecidableEq ι]
     {C : κ → Finset ι → ℝ} {i : ι} {α : ι → ℝ} {P : ι → κ → ℝ} {ap : ℝ × (κ → ℝ)} :
     ap ∈ hybridCoupledActionSet C i α P ↔
-      (Function.update α i ap.1, Function.update P i ap.2) ∈ hybridFeasibleSet C := Iff.rfl
+      (Function.update α i ap.1, Function.update P i ap.2) ∈ hybridFeasibleSet C := by exact Iff.rfl
 
 /-- Expected payoff
 $\overline{U}_i(\alpha, \mathbf{P}) = \sum_{j \in \kappa} p_{ij} g_i(\alpha_i p_{ij})$
@@ -409,9 +413,9 @@ of user $i$ across all receivers $j \in \kappa$. -/
 def hybridExpectedPayoff [Fintype κ] (g : ι → ℝ → ℝ) (i : ι) (α : ι → ℝ) (P : ι → κ → ℝ) : ℝ :=
   ∑ j : κ, P i j * g i (α i * P i j)
 theorem hybridExpectedPayoff_def [Fintype κ] (g : ι → ℝ → ℝ) (i : ι) (α : ι → ℝ)
-    (P : ι → κ → ℝ) : hybridExpectedPayoff g i α P = ∑ j : κ, P i j * g i (α i * P i j) := rfl
+    (P : ι → κ → ℝ) : hybridExpectedPayoff g i α P = ∑ j : κ, P i j * g i (α i * P i j) := by rfl
 @[grind =] theorem hybridExpectedPayoff_apply [Fintype κ] (g : ι → ℝ → ℝ) (i : ι) (α : ι → ℝ)
-    (P : ι → κ → ℝ) : hybridExpectedPayoff g i α P = ∑ j : κ, P i j * g i (α i * P i j) := rfl
+    (P : ι → κ → ℝ) : hybridExpectedPayoff g i α P = ∑ j : κ, P i j * g i (α i * P i j) := by rfl
 
 /-- User $i'$'s expected payoff is invariant under unilateral updates by any other user
 $i \ne i'$. -/
@@ -470,7 +474,8 @@ noncomputable def hybridConstrainedPayoff [Fintype κ] (C : κ → Finset ι →
 theorem hybridConstrainedPayoff_def [Fintype κ] (C : κ → Finset ι → ℝ)
     (g : ι → ℝ → ℝ) (i : ι) (q : (ι → ℝ) × (ι → κ → ℝ)) :
     hybridConstrainedPayoff C g i q = by
-      classical exact if q ∈ hybridFeasibleSet C then hybridExpectedPayoff g i q.1 q.2 else 0 := rfl
+      classical exact if q ∈ hybridFeasibleSet C then hybridExpectedPayoff g i q.1 q.2 else 0 :=
+  by rfl
 
 /-- Evaluation of `hybridConstrainedPayoff` on a feasible profile $q \in \mathcal{F}$. -/
 theorem hybridConstrainedPayoff_of_mem [Fintype κ] {C : κ → Finset ι → ℝ}
@@ -488,6 +493,11 @@ constraints for a three-user capacity region $\mathcal{C}(j)$. -/
 def threeUserIncidenceMatrix : Matrix (Fin 7) (Fin 3) ℝ :=
   Matrix.of ![![1, 0, 0], ![0, 1, 0], ![0, 0, 1],
     ![1, 1, 0], ![1, 0, 1], ![0, 1, 1], ![1, 1, 1]]
+
+theorem threeUserIncidenceMatrix_def :
+    threeUserIncidenceMatrix =
+      Matrix.of ![![(1 : ℝ), 0, 0], ![0, 1, 0], ![0, 0, 1],
+        ![1, 1, 0], ![1, 0, 1], ![0, 1, 1], ![1, 1, 1]] := by rfl
 
 /-- Explicit seven-inequality characterization of the three-user receiver capacity region
 $\mathcal{C}(j)$ matching the singleton, pair, and full-set capacity bounds
@@ -598,9 +608,9 @@ of the hybrid rate control and channel selection game $\overline{\Xi}$. -/
 def hybridPotential [Fintype ι] [Fintype κ] (g : ι → ℝ → ℝ) (α : ι → ℝ) (P : ι → κ → ℝ) : ℝ :=
   ∑ i : ι, hybridExpectedPayoff g i α P
 theorem hybridPotential_def [Fintype ι] [Fintype κ] (g : ι → ℝ → ℝ) (α : ι → ℝ) (P : ι → κ → ℝ) :
-    hybridPotential g α P = ∑ i : ι, hybridExpectedPayoff g i α P := rfl
+    hybridPotential g α P = ∑ i : ι, hybridExpectedPayoff g i α P := by rfl
 @[grind =] theorem hybridPotential_apply [Fintype ι] [Fintype κ] (g : ι → ℝ → ℝ) (α : ι → ℝ)
-    (P : ι → κ → ℝ) : hybridPotential g α P = ∑ i : ι, hybridExpectedPayoff g i α P := rfl
+    (P : ι → κ → ℝ) : hybridPotential g α P = ∑ i : ι, hybridExpectedPayoff g i α P := by rfl
 
 /-- Exact potential game identity: any unilateral deviation by user $i$ from
 $(\alpha_i, \mathbf{p}_i)$ to $(\alpha'_i, \mathbf{p}'_i)$ changes the potential $\Psi$ by user
@@ -636,7 +646,7 @@ theorem continuousOn_hybridPotential_hybridFeasibleSet [Fintype ι] [Fintype κ]
 /-- Constrained pure-strategy Nash equilibrium of the hybrid rate control and channel selection game
 $\overline{\Xi}$ on a joint feasible set
 $F \subseteq (\iota \to \mathbb{R}) \times (\iota \to \kappa \to \mathbb{R})$. -/
-def IsHybridConstrainedNash [Fintype κ] [DecidableEq ι]
+@[expose] def IsHybridConstrainedNash [Fintype κ] [DecidableEq ι]
     (F : Set ((ι → ℝ) × (ι → κ → ℝ))) (g : ι → ℝ → ℝ) (q : (ι → ℝ) × (ι → κ → ℝ)) : Prop :=
   q ∈ F ∧ ∀ i : ι, ∀ (α' : ℝ) (p' : κ → ℝ),
     (Function.update q.1 i α', Function.update q.2 i p') ∈ F →
@@ -648,14 +658,14 @@ theorem isHybridConstrainedNash_def [Fintype κ] [DecidableEq ι]
       (q ∈ F ∧ ∀ i : ι, ∀ (α' : ℝ) (p' : κ → ℝ),
         (Function.update q.1 i α', Function.update q.2 i p') ∈ F →
         hybridExpectedPayoff g i (Function.update q.1 i α') (Function.update q.2 i p') ≤
-          hybridExpectedPayoff g i q.1 q.2) := rfl
+          hybridExpectedPayoff g i q.1 q.2) := by rfl
 @[simp, grind =] theorem isHybridConstrainedNash_iff [Fintype κ] [DecidableEq ι]
     {F : Set ((ι → ℝ) × (ι → κ → ℝ))} {g : ι → ℝ → ℝ} {q : (ι → ℝ) × (ι → κ → ℝ)} :
     IsHybridConstrainedNash F g q ↔
       q ∈ F ∧ ∀ i : ι, ∀ (α' : ℝ) (p' : κ → ℝ),
         (Function.update q.1 i α', Function.update q.2 i p') ∈ F →
         hybridExpectedPayoff g i (Function.update q.1 i α') (Function.update q.2 i p') ≤
-          hybridExpectedPayoff g i q.1 q.2 := Iff.rfl
+          hybridExpectedPayoff g i q.1 q.2 := by exact Iff.rfl
 
 /-- Every global maximizer of the Centralized Optimization Problem $\max_{q \in F} \Psi(q)$ on a
 joint feasible set $F$ is a constrained Nash equilibrium of the hybrid game $\overline{\Xi}$. -/
@@ -753,12 +763,12 @@ theorem hybridMaxFeasibleRate_def [Fintype ι] [DecidableEq ι]
     (C : κ → Finset ι → ℝ) (i : ι) (j : κ) (α : ι → ℝ) (P : ι → κ → ℝ) :
     hybridMaxFeasibleRate C i j α P = (Finset.univ.filter (fun Ω : Finset ι ↦ i ∈ Ω)).inf'
       ⟨{i}, Finset.mem_filter.mpr ⟨Finset.mem_univ _, Finset.mem_singleton_self i⟩⟩
-      (fun Ω ↦ C j Ω - ∑ k ∈ Ω.erase i, α k * P k j) := rfl
+      (fun Ω ↦ C j Ω - ∑ k ∈ Ω.erase i, α k * P k j) := by rfl
 @[grind =] theorem hybridMaxFeasibleRate_apply [Fintype ι] [DecidableEq ι]
     (C : κ → Finset ι → ℝ) (i : ι) (j : κ) (α : ι → ℝ) (P : ι → κ → ℝ) :
     hybridMaxFeasibleRate C i j α P = (Finset.univ.filter (fun Ω : Finset ι ↦ i ∈ Ω)).inf'
       ⟨{i}, Finset.mem_filter.mpr ⟨Finset.mem_univ _, Finset.mem_singleton_self i⟩⟩
-      (fun Ω ↦ C j Ω - ∑ k ∈ Ω.erase i, α k * P k j) := rfl
+      (fun Ω ↦ C j Ω - ∑ k ∈ Ω.erase i, α k * P k j) := by rfl
 
 /-- For every subset $\Omega$ containing user $i$, `hybridMaxFeasibleRate C i j α P` is
 bounded above by the residual capacity $C_{j,\Omega} - \sum_{k \in \Omega \setminus \{i\}}
@@ -798,12 +808,12 @@ theorem hybridBestResponseRate_def [Fintype ι] [DecidableEq ι]
     (P_pow h_gain : ι → κ → ℝ) (σ₀sq : ℝ) (i : ι) (j : κ) (α : ι → ℝ) (P : ι → κ → ℝ) :
     hybridBestResponseRate P_pow h_gain σ₀sq i j α P =
       max (hybridMinGuaranteedRate P_pow h_gain σ₀sq i j Finset.univ)
-        (hybridMaxFeasibleRate (hybridSubsetCapacity P_pow h_gain σ₀sq) i j α P) := rfl
+        (hybridMaxFeasibleRate (hybridSubsetCapacity P_pow h_gain σ₀sq) i j α P) := by rfl
 @[grind =] theorem hybridBestResponseRate_apply [Fintype ι] [DecidableEq ι]
     (P_pow h_gain : ι → κ → ℝ) (σ₀sq : ℝ) (i : ι) (j : κ) (α : ι → ℝ) (P : ι → κ → ℝ) :
     hybridBestResponseRate P_pow h_gain σ₀sq i j α P =
       max (hybridMinGuaranteedRate P_pow h_gain σ₀sq i j Finset.univ)
-        (hybridMaxFeasibleRate (hybridSubsetCapacity P_pow h_gain σ₀sq) i j α P) := rfl
+        (hybridMaxFeasibleRate (hybridSubsetCapacity P_pow h_gain σ₀sq) i j α P) := by rfl
 
 /-- `hybridBestResponseRate` is invariant under unilateral updates by user $i$. -/
 @[simp] theorem hybridBestResponseRate_update_self [Fintype ι] [DecidableEq ι]
@@ -943,7 +953,7 @@ noncomputable def optimalReceiverSet [Fintype κ] (g : ι → κ → ℝ → ℝ
     Finset κ := Finset.univ.filter (fun j : κ ↦ ∀ j' : κ, g i j' (β i j') ≤ g i j (β i j))
 theorem optimalReceiverSet_def [Fintype κ] (g : ι → κ → ℝ → ℝ) (β : ι → κ → ℝ) (i : ι) :
     optimalReceiverSet g β i =
-      Finset.univ.filter (fun j : κ ↦ ∀ j' : κ, g i j' (β i j') ≤ g i j (β i j)) := rfl
+      Finset.univ.filter (fun j : κ ↦ ∀ j' : κ, g i j' (β i j') ≤ g i j (β i j)) := by rfl
 @[simp, grind =] theorem mem_optimalReceiverSet_iff [Fintype κ] {g : ι → κ → ℝ → ℝ}
     {β : ι → κ → ℝ} {i : ι} {j : κ} :
     j ∈ optimalReceiverSet g β i ↔ ∀ j' : κ, g i j' (β i j') ≤ g i j (β i j) := by
@@ -966,7 +976,7 @@ noncomputable def hybridOptimalReceiverSet [Fintype ι] [Fintype κ] [DecidableE
 theorem hybridOptimalReceiverSet_def [Fintype ι] [Fintype κ] [DecidableEq ι]
     (P_pow h_gain : ι → κ → ℝ) (σ₀sq : ℝ) (g : ι → ℝ → ℝ) (i : ι) (α : ι → ℝ) (P : ι → κ → ℝ) :
     hybridOptimalReceiverSet P_pow h_gain σ₀sq g i α P = optimalReceiverSet (fun i' _ x ↦ g i' x)
-      (fun i' j ↦ hybridBestResponseRate P_pow h_gain σ₀sq i' j α P) i := rfl
+      (fun i' j ↦ hybridBestResponseRate P_pow h_gain σ₀sq i' j α P) i := by rfl
 @[simp, grind =] theorem mem_hybridOptimalReceiverSet_iff [Fintype ι] [Fintype κ] [DecidableEq ι]
     {P_pow h_gain : ι → κ → ℝ} {σ₀sq : ℝ} {g : ι → ℝ → ℝ}
     {i : ι} {α : ι → ℝ} {P : ι → κ → ℝ} {j : κ} :

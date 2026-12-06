@@ -17,14 +17,17 @@ public import Papers.arxiv_1109_5509.HermiteHigherDeriv
 import PaperLib.Analysis.OrthogonalPolynomials.GegenbauerClassical
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+import Papers.arxiv_1109_5509.HermiteContour
 
 /-!
 # Gegenbauer–Gauss–Lobatto Interpolation and Spectral Differentiation Error Estimates
 
 Formalizes Section 4.2 of Xie, Wang, and Zhao (`arXiv:1109.5509`): Theorem 4.3
-(`\label{theorem3.3}`, eqs. `(4.17)–(4.23)`), the identity `(1 - x^2) (C_m^μ)'(x)`, the sharp
+(eqs. `(4.17)–(4.23)`, `ExpConv-arXiv-Sept2011.tex:1053–1148`), the identity `(1 - x^2)
+(C_m^μ)'(x)`, the sharp
 `O(n^{λ + 2} / ρ^n)` nodal spectral differentiation bound (refuting `(4.23)`
-`\label{HermiteSPGGL4}`), and the higher-order derivative bounds of Remark 4.3 (`\label{GGLrem}`)
+eq. `(4.23)`), and the higher-order derivative bounds of Remark 4.3
+(`ExpConv-arXiv-Sept2011.tex:1150–1152`)
 under standard Lean axioms.
 
 ## Main declarations
@@ -45,7 +48,7 @@ under standard Lean axioms.
 
 ## Formalization notes
 
-* Equation `(4.23)` (`\label{HermiteSPGGL4}`) claims
+* Equation `(4.23)` (`ExpConv-arXiv-Sept2011.tex:1141–1145`) claims
   `max_{|x| ≤ 1} |[(1 - x^2) C_{n-1}^{λ+1}(x)]'| ≅ (2(λ + 1) / Γ(2λ + 4)) n^{2λ + 3}`,
   overestimating the true `O(n^{2λ + 2})` growth rate (their ratio converges to `0` as `n → ∞`).
 -/
@@ -75,7 +78,8 @@ theorem exists_pos_inf_norm_gegenbauerLobattoNodal_ellipse {ρ lam : ℝ} (hρ :
     (injective_gegenbauerGaussLobattoNodes hlam hn) (gegenbauerGaussLobattoNodes_mem_Icc hlam n)
     (eval_gegenbauerLobattoNodal_node hlam hn)
 
-/-- Minimum-modulus lower bound `(4.19)` (`\label{minCestGL}`) on `∂E_ρ` for `n ≥ 2`:
+/-- Minimum-modulus lower bound `(4.19)` (`ExpConv-arXiv-Sept2011.tex:1082–1085`) on `∂E_ρ` for `n ≥
+2`:
 `‖Q_{n+1}(J(w))‖ ≥ ((ρ - ρ⁻¹)^2 / 4) * min_{z ∈ ∂E_ρ} ‖C_{n-1}^{λ+1}(z)‖`. -/
 theorem gegenbauerLobattoMinMod_ge {ρ lam : ℝ} (hρ : 1 < ρ) (hlam : -1 / 2 < lam)
     {n : ℕ} (hn : 2 ≤ n) {w : ℂ} (hw : ‖w‖ = ρ) :
@@ -232,7 +236,8 @@ end MinimumModulus
 
 section Theorem43a
 
-/-- **Theorem 4.3(a)** (`\label{theorem3.3}`, eqs. `(4.17)`, `(4.20)`, `c ≅ 1` sequence form):
+/-- **Theorem 4.3(a)** (eqs. `(4.17)`, `(4.20)`, `ExpConv-arXiv-Sept2011.tex:1053–1064`,
+`c ≅ 1` sequence form):
 for `ρ > 1` and `λ > -1/2`, there is a positive sequence `c n → 1` independent of `u`, `M_ρ`, and
 `x` bounding the Gegenbauer–Gauss–Lobatto interpolation error uniformly on `[-1, 1]` for all
 `n ≥ 1`. -/
@@ -333,7 +338,8 @@ theorem gegenbauerGaussLobattoInterp_error {ρ lam : ℝ} (hρ : 1 < ρ) (hlam :
       _ ≤ c n * Rhs := mul_le_mul_of_nonneg_right (hAB n hn2) (by dsimp [Rhs]; positivity)
       _ = _ := by dsimp [Rhs]; ring
 
-/-- **Theorem 4.3(a)** (`\label{theorem3.3}`, eq. `(4.17)`, asymptotic `1 + η` form):
+/-- **Theorem 4.3(a)** (eq. `(4.17)`, `ExpConv-arXiv-Sept2011.tex:1053–1064`,
+asymptotic `1 + η` form):
 for `ρ > 1`, `λ > -1/2`, and `η > 0`, there is `N ≥ 1` independent of `u`, `M_ρ`, and `x` such
 that the Gegenbauer–Gauss–Lobatto interpolation error bound holds with leading factor `1 + η` for
 all `n ≥ N`. -/
@@ -423,7 +429,8 @@ theorem one_sub_sq_mul_derivative_gegenbauerPoly_succ (μ : ℝ) (m : ℕ) :
         C ((m : ℝ) + 1) * X * gegenbauerPoly ℝ μ (m + 1) :=
   (one_sub_sq_mul_derivative_gegenbauerPoly_joint μ m).2
 
-/-- Exact derivative identity (`\label{Lobattod}` `(4.22)` simplified) for the Lobatto nodal
+/-- Exact derivative identity (eq. `(4.22)`, `ExpConv-arXiv-Sept2011.tex:1132`) for the Lobatto
+nodal
 polynomial `Q_{n+1}` (`n ≥ 2`):
 `((1 - X^2) C_{n-1}^{λ+1})' = (n + 2λ) C_{n-2}^{λ+1} - (n + 1) X C_{n-1}^{λ+1}`. -/
 theorem derivative_gegenbauerLobattoNodal_eq (lam : ℝ) {n : ℕ} (hn : 2 ≤ n) :
@@ -644,7 +651,8 @@ private lemma tendsto_lobatto_deriv_div_zero_of_bound {lam : ℝ} (hlam : -1 / 2
     rw [mul_div_mul_comm, ← Real.rpow_sub hn_pos,
       show (2 * lam + 2) - (2 * lam + 3) = (-1 : ℝ) by ring, Real.rpow_neg_one]
 
-/-- Refutation of eq. `(4.23)` (`\label{HermiteSPGGL4}`) in supremum form: for every `λ > -1/2`,
+/-- Refutation of eq. `(4.23)` (`ExpConv-arXiv-Sept2011.tex:1141–1145`) in supremum form: for every
+`λ > -1/2`,
 `sup_{x ∈ [-1, 1]} |Q_{n+1}'(x)| / ((2(λ + 1) / Γ(2λ + 4)) n^{2λ + 3}) → 0`. -/
 theorem tendsto_sSup_abs_derivative_gegenbauerLobattoNodal_div_zero {lam : ℝ}
     (hlam : -1 / 2 < lam) :
@@ -662,7 +670,8 @@ theorem tendsto_sSup_abs_derivative_gegenbauerLobattoNodal_div_zero {lam : ℝ}
     exact (abs_nonneg _).trans (le_csSup hbdd ⟨-1, by norm_num, rfl⟩)
   · exact csSup_le ⟨_, -1, by norm_num, rfl⟩ fun _ ⟨t, ht, heq⟩ ↦ heq ▸ hbd n hn t ht
 
-/-- Refutation of eq. `(4.23)` (`\label{HermiteSPGGL4}`) for arbitrary sequences in `[-1, 1]`:
+/-- Refutation of eq. `(4.23)` (`ExpConv-arXiv-Sept2011.tex:1141–1145`) for arbitrary sequences in
+`[-1, 1]`:
 for every `λ > -1/2` and every `x : ℕ → ℝ` with `x n ∈ [-1, 1]`,
 `|Q_{n+1}'(x n)| / ((2(λ + 1) / Γ(2λ + 4)) n^{2λ + 3}) → 0`. -/
 theorem tendsto_abs_derivative_gegenbauerLobattoNodal_div_zero {lam : ℝ} (hlam : -1 / 2 < lam)
@@ -732,7 +741,8 @@ private lemma exists_lobattoMinMod_inv_le {ρ lam : ℝ} (hρ : 1 < ρ) (hlam : 
     exact (le_div_iff₀ hden_pos).mpr
       (hle.trans (by dsimp [K]; linarith [le_max_right K_asymp K_small]))
 
-/-- **Remark 4.3 higher-order derivative estimate** (`\label{GGLrem}`): for `ρ > 1`,
+/-- **Remark 4.3 higher-order derivative estimate** (`ExpConv-arXiv-Sept2011.tex:1150–1152`): for `ρ
+> 1`,
 `λ > -1/2`, and `k ≥ 1`, there exists `C > 0` independent of `u`, `M_ρ`, `n`, and `x` such that
 `‖(u - I_n^{GGL} u)^{(k)}‖_{L^∞([-1, 1])} ≤ C M_ρ n^{λ + 2k} / ρ^n` for all `n ≥ 1`. -/
 theorem gegenbauerGaussLobattoInterp_iteratedDeriv_error_Icc {ρ lam : ℝ} (hρ : 1 < ρ)
@@ -847,7 +857,8 @@ theorem gegenbauerGaussLobattoInterp_deriv_at_node_error_sharp {ρ lam : ℝ} (h
   rw [hderiv_eq] at h1
   simpa only [Nat.cast_one, mul_one] using h1
 
-/-- **Theorem 4.3(b)** (`\label{Hermiteesperr}`, eq. `(4.18)`, `c ≅ 1` sequence form):
+/-- **Theorem 4.3(b)** (eq. `(4.18)`, `ExpConv-arXiv-Sept2011.tex:1053–1076`,
+`c ≅ 1` sequence form):
 for `ρ > 1` and `λ > -1/2`, there is a positive sequence `c n → 1` independent of `u`, `M_ρ`, and
 `j` bounding `|(u - I_n^{GGL} u)'(x_j)|` for all `n ≥ 1` and all Gegenbauer–Gauss–Lobatto nodes
 `x_j`. -/
@@ -903,7 +914,8 @@ theorem gegenbauerGaussLobattoInterp_deriv_at_node_error {ρ lam : ℝ} (hρ : 1
           mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hC_le hM_ρ) (by positivity)
       _ = _ := by rw [hrpow]; dsimp [K]; ring
 
-/-- **Theorem 4.3(b)** (`\label{Hermiteesperr}`, eq. `(4.18)`, asymptotic `1 + η` form):
+/-- **Theorem 4.3(b)** (eq. `(4.18)`, `ExpConv-arXiv-Sept2011.tex:1053–1076`,
+asymptotic `1 + η` form):
 for `ρ > 1`, `λ > -1/2`, and `η > 0`, there is `N ≥ 1` independent of `u`, `M_ρ`, and `j` such
 that the nodal spectral differentiation error bound holds with leading factor `1 + η` for all
 `n ≥ N`. -/

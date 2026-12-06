@@ -21,9 +21,9 @@ import Mathlib.Tactic.Ring
 /-!
 # Expected Complexity of the Random Convex Hull in a Unit Square (Lemma 2.4)
 
-This module proves **Lemma 2.4** (`lemma:vertices:square`, `main.tex:508-514`)—the expected number
-of vertices of the convex hull of `n` i.i.d. uniform points in the unit square is `O(log n)`—and
-establishes affine invariance of `expectedConvexHullVertices` in the plane.
+This module proves **Lemma 2.4** (`main.tex:508-514`)—the expected number of vertices of the convex
+hull of `n` i.i.d. uniform points in the unit square is `O(log n)`—and establishes affine
+invariance of `expectedConvexHullVertices` in the plane.
 
 ## Main results
 
@@ -652,7 +652,7 @@ theorem expectedConvexHullArea_unitSquare_ge {n : ℕ} (hn : 1 ≤ n) :
       _ = 12 * (Real.log (n : ℝ) + 1) / (n : ℝ) := by field_simp [hnR.ne']
   linarith
 
-/-- **Lemma 2.4** (`lemma:vertices:square`, `main.tex:508-514`):
+/-- **Lemma 2.4** (`main.tex:508-514`):
 The expected number of vertices of the convex hull of `n` points chosen uniformly and
 independently from the unit square is `O(log n)`. -/
 theorem lemma_vertices_square :

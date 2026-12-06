@@ -26,7 +26,7 @@ import Mathlib.Tactic.Positivity
 # Unconditional Non-Degenerate Joint-Hypothesis Witnesses
 
 This module constructs concrete, non-degenerate intended-domain witnesses jointly satisfying
-the hypotheses of the core structures, predicates, and main theorems of `arXiv:1111.5340`.
+the hypotheses of the core structures, predicates, and main theorems of `arXiv:1111.5340v1`.
 
 ## Main results
 
@@ -39,9 +39,9 @@ the hypotheses of the core structures, predicates, and main theorems of `arXiv:1
 * `witness_corollary3_6_monotone_and_limit`: joint-hypothesis witness for **Corollary 3.6**
   (items 1–4) using a strictly increasing sequence `𝒟₀ ⊂ 𝒟₁ = allDirections` on `unitDisk`.
 * `witness_lemma_on_boundary`: non-degenerate 3-point polygonal witness for **Lemma 3.7**.
-* `witness_lemma_area_to_vertices_ext`: joint-hypothesis witness for **Lemma 3.9**.
-* `witness_safePoint_and_disk_caps`: concrete witness for `IsSafePoint`, **Lemma 3.11**,
-  **Lemma 3.13**, and **Theorem 3.14**.
+* `witness_lemma_area_to_vertices_ext`: joint-hypothesis witness for **Lemma 3.8**.
+* `witness_safePoint_and_disk_caps`: concrete witness for `IsSafePoint`, **Lemma 3.10**,
+  **Lemma 3.12**, and **Theorem 3.13**.
 * `witness_quadrantHull_and_theorem_main`: concrete non-degenerate 2D witnesses for `IsMaximum`,
   `IsQscExposedPoint`, `IsQscExposedSet`, **Theorem 4.5**, and **Remark 4.6**.
 -/
@@ -247,7 +247,7 @@ theorem witness_lemma_on_boundary :
   exact lemma_on_boundary isDirectionSet_rotatedRectilinearDirections
     isClosed_rotatedRectilinearDirections hSfin
 
-/-- Joint-hypothesis non-vacuity witness for **Lemma 3.9** (`lemma_area_to_vertices_ext`):
+/-- Joint-hypothesis non-vacuity witness for **Lemma 3.8** (`lemma_area_to_vertices_ext`):
 applies `lemma_area_to_vertices_ext` on `rotatedRectilinearDirections` and `unitDisk`. -/
 theorem witness_lemma_area_to_vertices_ext :
     expectedDConvexHullVertices rotatedRectilinearDirections unitDisk 10 ≤ 50 := by
@@ -255,15 +255,15 @@ theorem witness_lemma_area_to_vertices_ext :
       expectedDConvexHullArea rotatedRectilinearDirections unitDisk k := fun k ↦ by
     rw [sub_self, zero_mul, expectedDConvexHullArea_eq]
     exact integral_nonneg fun _ ↦ measureReal_nonneg
-  have h39 := lemma_area_to_vertices_ext isDirectionSet_rotatedRectilinearDirections
+  have h38 := lemma_area_to_vertices_ext isDirectionSet_rotatedRectilinearDirections
     isClosed_rotatedRectilinearDirections nonempty_rotatedRectilinearDirections
     convex_unitDisk isBounded_unitDisk measurableSet_unitDisk
     (pos_iff_ne_zero.mpr volume_unitDisk_ne_zero) (f := fun _ ↦ (1 : ℝ)) harea 10
-  norm_num at h39
-  exact h39
+  norm_num at h38
+  exact h38
 
-/-- Joint-hypothesis non-vacuity witness for `IsSafePoint`, **Lemma 3.11** (`lemma_big_disk`),
-**Lemma 3.13** (`lemma_unsafe_caps`), and **Theorem 3.14** (`theorem_area_x`) on
+/-- Joint-hypothesis non-vacuity witness for `IsSafePoint`, **Lemma 3.10** (`lemma_big_disk`),
+**Lemma 3.12** (`lemma_unsafe_caps`), and **Theorem 3.13** (`theorem_area_x`) on
 `rotatedRectilinearDirections` (`𝒟_{xy}'`, `directionDensity = π / 2`). -/
 theorem witness_safePoint_and_disk_caps :
     IsSafePoint rotatedRectilinearDirections (3 / 4) (EuclideanGeometry.planarPoint (1 / 2) 0) ∧

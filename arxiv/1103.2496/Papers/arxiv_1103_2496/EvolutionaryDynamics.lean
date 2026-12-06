@@ -10,7 +10,7 @@ module
    authors is implied. See README.md.
 -/
 
-public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Papers.arxiv_1103_2496.EvolutionaryStability
 
@@ -48,7 +48,7 @@ symmetric Nash equilibria, rest-point theorems, and full-support BNN Nash-statio
 ## Source correspondence
 
 * Section 2 (lines 195–202 of `ISDG2010v3.tex`, `arXiv:1103.2496v1`) & Section 2.5.2
-  (`\label{secdynamics}`, lines 429–495): `isMixedActionFeasible`, `meanDynamicsRate`,
+  (lines 429–495): `isMixedActionFeasible`, `meanDynamicsRate`,
   `microscopicRateDensity`, `meanDynamicsRate_self_eq_setIntegral_microscopicRateDensity`,
   `meanDynamicsRate_univ_eq_zero`, `constrainedBNNProtocol`, `constrainedReplicatorProtocol`,
   `constrainedThetaSmithProtocol`, `IsEvolutionaryRestPoint`, `IsMixedExtensionSymmetricNash`,
@@ -71,7 +71,7 @@ symmetric Nash equilibria, rest-point theorems, and full-support BNN Nash-statio
   the equivalence (`thm_bnn_restPoint_iff_isSymmetricMixedNash`).
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_1103_2496
 
@@ -110,7 +110,8 @@ def isMixedActionFeasible [Fintype ι] [DecidableEq ι]
 @[simp, grind =]
 theorem isMixedActionFeasible_iff [Fintype ι] [DecidableEq ι] {C : Finset ι → ℝ} {i : ι} {a : ℝ}
     {lam : Measure ℝ} : isMixedActionFeasible C i a lam ↔
-      Function.update (fun _ : ι ↦ lam) i (Measure.dirac a) ∈ mixedCapacityRegion C := Iff.rfl
+      Function.update (fun _ : ι ↦ lam) i (Measure.dirac a) ∈ mixedCapacityRegion C :=
+  by exact Iff.rfl
 
 private lemma dirac_isMixedActionFeasible_iff [Fintype ι] [DecidableEq ι]
     {C : Finset ι → ℝ} {i : ι} {a r : ℝ} :
@@ -166,11 +167,22 @@ noncomputable def meanDynamicsRate (K : ℝ) (μ_ref : Measure ℝ)
     (β : Measure ℝ → ℝ → ℝ → ℝ) (lam : Measure ℝ) (E : Set ℝ) : ℝ :=
   K * ((∫ a in E, (∫ x, β lam x a ∂lam) ∂μ_ref) - (∫ a in E, (∫ x, β lam a x ∂μ_ref) ∂lam))
 
+theorem meanDynamicsRate_def (K : ℝ) (μ_ref : Measure ℝ)
+    (β : Measure ℝ → ℝ → ℝ → ℝ) (lam : Measure ℝ) (E : Set ℝ) :
+    meanDynamicsRate K μ_ref β lam E =
+      K * ((∫ a in E, (∫ x, β lam x a ∂lam) ∂μ_ref) - (∫ a in E, (∫ x, β lam a x ∂μ_ref) ∂lam)) :=
+  by rfl
+
 /-- Microscopic net rate density $V(a, \lambda) = K (\int \beta^x_a(\lambda)\, d\lambda(x) -
 \int \beta^a_x(\lambda)\, d\lambda(x))$. -/
 noncomputable def microscopicRateDensity (K : ℝ) (β : Measure ℝ → ℝ → ℝ → ℝ)
     (lam : Measure ℝ) (a : ℝ) : ℝ :=
   K * ((∫ x, β lam x a ∂lam) - (∫ x, β lam a x ∂lam))
+
+theorem microscopicRateDensity_def (K : ℝ) (β : Measure ℝ → ℝ → ℝ → ℝ)
+    (lam : Measure ℝ) (a : ℝ) :
+    microscopicRateDensity K β lam a = K * ((∫ x, β lam x a ∂lam) - (∫ x, β lam a x ∂lam)) :=
+  by rfl
 
 /-- When $\mu_{\mathrm{ref}} = \lambda$, `meanDynamicsRate` equals
 $\int_E V(a, \lambda)\, d\lambda(a)$. -/
@@ -197,6 +209,14 @@ noncomputable def constrainedBNNProtocol [Fintype ι] [DecidableEq ι]
   exact if isMixedActionFeasible C i a lam ∧ isMixedActionFeasible C i x lam then
     max (symmetricActionPayoff C g i a lam - ∫ y, symmetricActionPayoff C g i y lam ∂lam) 0 else 0
 
+theorem constrainedBNNProtocol_def [Fintype ι] [DecidableEq ι]
+    (C : Finset ι → ℝ) (g : ℝ → ℝ) (i : ι) (lam : Measure ℝ) (x a : ℝ) :
+    constrainedBNNProtocol C g i lam x a = by
+      classical
+      exact if isMixedActionFeasible C i a lam ∧ isMixedActionFeasible C i x lam then
+        max (symmetricActionPayoff C g i a lam - ∫ y, symmetricActionPayoff C g i y lam ∂lam) 0
+      else 0 := by rfl
+
 /-- Constrained replicator revision protocol $\beta^x_a(\lambda)$. -/
 noncomputable def constrainedReplicatorProtocol [Fintype ι] [DecidableEq ι]
     (C : Finset ι → ℝ) (g : ℝ → ℝ) (i : ι) (lam : Measure ℝ) (x a : ℝ) : ℝ := by
@@ -204,12 +224,28 @@ noncomputable def constrainedReplicatorProtocol [Fintype ι] [DecidableEq ι]
   exact if isMixedActionFeasible C i a lam ∧ isMixedActionFeasible C i x lam then
     max (symmetricActionPayoff C g i a lam - symmetricActionPayoff C g i x lam) 0 else 0
 
+theorem constrainedReplicatorProtocol_def [Fintype ι] [DecidableEq ι]
+    (C : Finset ι → ℝ) (g : ℝ → ℝ) (i : ι) (lam : Measure ℝ) (x a : ℝ) :
+    constrainedReplicatorProtocol C g i lam x a = by
+      classical
+      exact if isMixedActionFeasible C i a lam ∧ isMixedActionFeasible C i x lam then
+        max (symmetricActionPayoff C g i a lam - symmetricActionPayoff C g i x lam) 0 else 0 :=
+  by rfl
+
 /-- Constrained $\theta$-Smith revision protocol $\beta^x_a(\lambda)$. -/
 noncomputable def constrainedThetaSmithProtocol [Fintype ι] [DecidableEq ι]
     (C : Finset ι → ℝ) (g : ℝ → ℝ) (i : ι) (θ : ℝ) (lam : Measure ℝ) (x a : ℝ) : ℝ := by
   classical
   exact if isMixedActionFeasible C i a lam ∧ isMixedActionFeasible C i x lam then
     (max (symmetricActionPayoff C g i a lam - symmetricActionPayoff C g i x lam) 0) ^ θ else 0
+
+theorem constrainedThetaSmithProtocol_def [Fintype ι] [DecidableEq ι]
+    (C : Finset ι → ℝ) (g : ℝ → ℝ) (i : ι) (θ : ℝ) (lam : Measure ℝ) (x a : ℝ) :
+    constrainedThetaSmithProtocol C g i θ lam x a = by
+      classical
+      exact if isMixedActionFeasible C i a lam ∧ isMixedActionFeasible C i x lam then
+        (max (symmetricActionPayoff C g i a lam - symmetricActionPayoff C g i x lam) 0) ^ θ
+      else 0 := by rfl
 
 @[simp, grind =]
 theorem constrainedThetaSmithProtocol_one [Fintype ι] [DecidableEq ι]
@@ -268,7 +304,7 @@ def IsEvolutionaryRestPoint (K : ℝ) (μ_ref : Measure ℝ)
 @[simp, grind =]
 theorem isEvolutionaryRestPoint_iff {K : ℝ} {μ_ref : Measure ℝ} {β : Measure ℝ → ℝ → ℝ → ℝ}
     {lam : Measure ℝ} : IsEvolutionaryRestPoint K μ_ref β lam ↔
-      ∀ E : Set ℝ, MeasurableSet E → meanDynamicsRate K μ_ref β lam E = 0 := Iff.rfl
+      ∀ E : Set ℝ, MeasurableSet E → meanDynamicsRate K μ_ref β lam E = 0 := by exact Iff.rfl
 
 /-- Symmetric Nash equilibrium in the mixed extension $\mathcal{M}(\mathcal{C})$, requiring
 $(\lambda, \ldots, \lambda) \in \mathcal{M}(\mathcal{C})$ and optimality of $\lambda$ against all
@@ -286,7 +322,7 @@ theorem isMixedExtensionSymmetricNash_iff [Fintype ι] [DecidableEq ι] {C : Fin
       (fun _ : ι ↦ lam) ∈ mixedCapacityRegion C ∧
         ∀ ν : Measure ℝ, Function.update (fun _ : ι ↦ lam) i ν ∈ mixedCapacityRegion C →
           expectedMixedPayoff C (fun _ ↦ g) i ν lam ≤
-            expectedMixedPayoff C (fun _ ↦ g) i lam lam := Iff.rfl
+            expectedMixedPayoff C (fun _ ↦ g) i lam lam := by exact Iff.rfl
 
 /-- Symmetric constrained mixed Nash equilibrium. -/
 def IsSymmetricMixedNash [Fintype ι] [DecidableEq ι]
@@ -300,7 +336,8 @@ theorem isSymmetricMixedNash_iff [Fintype ι] [DecidableEq ι] {C : Finset ι �
     {i : ι} {lam : Measure ℝ} : IsSymmetricMixedNash C g i lam ↔
       (fun _ : ι ↦ lam) ∈ mixedCapacityRegion C ∧ (∀ᵐ x ∂lam, isMixedActionFeasible C i x lam) ∧
         ∀ a : ℝ, isMixedActionFeasible C i a lam →
-          symmetricActionPayoff C g i a lam ≤ ∫ y, symmetricActionPayoff C g i y lam ∂lam := Iff.rfl
+          symmetricActionPayoff C g i a lam ≤ ∫ y, symmetricActionPayoff C g i y lam ∂lam :=
+  by exact Iff.rfl
 
 /-- A Dirac population state $\delta_r$ is a symmetric constrained mixed Nash equilibrium of the
 homogeneous AWGN MAC rate game if and only if $r = C_{\mathcal{N}} / N$. -/
@@ -343,7 +380,7 @@ theorem dirac_isSymmetricMixedNash_iff [Fintype ι] [DecidableEq ι] [Nonempty �
         (lem_symmetricActionPayoff_dirac_eq_meanBound_indicator C g i a rStar).1,
         (lem_symmetricActionPayoff_dirac_eq_meanBound_indicator C g i rStar rStar).1,
         Function.update_eq_self]
-      exact hnash.2 i a
+      exact (isConstrainedPureNash_iff.mp hnash).2 i a
 
 /-- A Dirac population state $\delta_r$ is a symmetric Nash equilibrium in the mixed extension
 $\mathcal{M}(\mathcal{C})$ of the homogeneous AWGN MAC rate game if and only if
@@ -380,7 +417,8 @@ theorem dirac_isMixedExtensionSymmetricNash_iff [Fintype ι] [DecidableEq ι]
       (lem_symmetricActionPayoff_dirac_eq_meanBound_indicator C g i rStar rStar).1,
       Function.update_eq_self, macPayoff_of_mem hrStar_face.1]
     let μ_upd : ι → Measure ℝ := Function.update (fun _ : ι ↦ Measure.dirac rStar) i ν
-    let _ : ∀ k, IsProbabilityMeasure (μ_upd k) := fun k ↦ (hν.1 k).1
+    let _ : ∀ k, IsProbabilityMeasure (μ_upd k) := fun k ↦
+      ((mem_mixedCapacityRegion_iff.mp hν).1 k).1
     have hae_coord : ∀ᵐ α ∂Measure.pi μ_upd, ∀ k, k ≠ i → α k = rStar := by
       rw [ae_all_iff]; intro k
       by_cases hk : k = i
@@ -404,10 +442,33 @@ theorem dirac_isMixedExtensionSymmetricNash_iff [Fintype ι] [DecidableEq ι]
           rw [hupd_eq, update_const_sum_univ] at huniv; rw [macPayoff_of_mem hmem]
           exact hg_mono.monotoneOn (hmem.1 i) hrStar_nn (by linarith)
         · rw [macPayoff_of_notMem hmem]; exact hg_nonneg rStar hrStar_nn
-    by_cases hint : Integrable (fun α ↦ macPayoff C (fun _ ↦ g) i α) (Measure.pi μ_upd)
-    · exact (integral_mono_ae hint (integrable_const _) hae_le).trans_eq
-        (by rw [integral_const, probReal_univ, one_smul])
-    · rw [expectedMixedPayoff_def, integral_undef hint]; exact hg_nonneg rStar hrStar_nn
+    have hC_nn : 0 ≤ C {i} := subsetCapacity_nonneg hσ (fun _ _ ↦ hP) (fun _ _ ↦ hh)
+    let g₀ : ℝ → ℝ := fun x ↦ if 0 ≤ x then g x else 0
+    have hg₀_mono : Monotone g₀ := fun x y hxy ↦ by
+      dsimp [g₀]; split_ifs with hx hy hy
+      · exact hg_mono.monotoneOn hx hy hxy
+      · exact absurd (hx.trans hxy) hy
+      · exact hg_nonneg y hy
+      · rfl
+    have hmeas : Measurable (fun α : ι → ℝ ↦ macPayoff C (fun _ ↦ g) i α) := by
+      have heq : (fun α : ι → ℝ ↦ macPayoff C (fun _ ↦ g) i α) =
+          (capacityRegion C).indicator (fun α ↦ g₀ (α i)) := by
+        ext α; by_cases hmem : α ∈ capacityRegion C
+        · simp [macPayoff_of_mem hmem, Set.indicator_of_mem hmem, g₀, hmem.1 i]
+        · simp [macPayoff_of_notMem hmem, Set.indicator_of_notMem hmem]
+      rw [heq]
+      exact (hg₀_mono.measurable.comp (measurable_pi_apply i)).indicator
+        (isClosed_capacityRegion C).measurableSet
+    have hint : Integrable (fun α ↦ macPayoff C (fun _ ↦ g) i α) (Measure.pi μ_upd) :=
+      Integrable.of_bound hmeas.aestronglyMeasurable (g (C {i}))
+        (Filter.Eventually.of_forall fun α ↦ by
+          by_cases hmem : α ∈ capacityRegion C
+          · rw [macPayoff_of_mem hmem, Real.norm_eq_abs, abs_of_nonneg (hg_nonneg _ (hmem.1 i))]
+            exact hg_mono.monotoneOn (hmem.1 i) hC_nn (le_singleton_of_mem_capacityRegion hmem i)
+          · rw [macPayoff_of_notMem hmem, norm_zero]; exact hg_nonneg _ hC_nn)
+    rw [expectedMixedPayoff_def]
+    exact (integral_mono_ae hint (integrable_const _) hae_le).trans_eq
+      (by rw [integral_const, probReal_univ, one_smul])
 
 /-- At the unique symmetric constrained ESS rate $r^* = C_{\mathcal{N}} / N$ of the homogeneous
 AWGN MAC rate game, $\delta_{r^*}$ satisfies both `IsMixedExtensionSymmetricNash` and
@@ -545,7 +606,21 @@ theorem expectedMixedPayoff_eq_integral_symmetricActionPayoff [Fintype ι] [Deci
       exact le_trans (hM (α i) ⟨hα.1 i, le_singleton_of_mem_capacityRegion hα i⟩) (le_max_left M 0)
     · rw [macPayoff_of_notMem hα, norm_zero]; exact le_max_right M 0
   rw [expectedMixedPayoff_def, ← map_insertOpponentMeasurableEquiv_prod i ν μ,
-    integral_map_equiv (insertOpponentMeasurableEquiv i), integral_prod _ hint]; rfl
+    integral_map_equiv (insertOpponentMeasurableEquiv i), integral_prod _ hint]
+  refine integral_congr_ae (Filter.Eventually.of_forall fun a ↦ ?_)
+  dsimp only
+  rw [(lem_symmetricActionPayoff_eq C g i a μ).1]
+  have hind : (fun b : {j : ι // j ≠ i} → ℝ ↦
+        macPayoff C (fun _ ↦ g) i (insertOpponentMeasurableEquiv i (a, b))) =
+      (opponentFeasibleSlice C i a).indicator (fun _ ↦ g a) := by
+    ext b; dsimp [insertOpponentMeasurableEquiv]
+    by_cases hb : b ∈ opponentFeasibleSlice C i a
+    · rw [Set.indicator_of_mem hb, macPayoff_of_mem (mem_opponentFeasibleSlice_iff.mp hb),
+        insertOpponentRate_self]
+    · rw [Set.indicator_of_notMem hb,
+        macPayoff_of_notMem (mt mem_opponentFeasibleSlice_iff.mpr hb)]
+  rw [hind, integral_indicator_const (g a) (measurableSet_opponentFeasibleSlice C i a),
+    smul_eq_mul, mul_comm]
 
 /-- Every symmetric Nash equilibrium $\lambda$ in the mixed extension $\mathcal{M}(\mathcal{C})$
 satisfying almost-everywhere mixed-action feasibility (with $g$ continuous on $[0, C_{\{i\}}]$) is
@@ -555,7 +630,7 @@ theorem isSymmetricMixedNash_of_isMixedExtensionSymmetricNash [Fintype ι] [Deci
     (hnash : IsMixedExtensionSymmetricNash C g i lam)
     (hlam_feas : ∀ᵐ x ∂lam, isMixedActionFeasible C i x lam)
     (hg : ContinuousOn g (Set.Icc 0 (C {i}))) : IsSymmetricMixedNash C g i lam := by
-  let _ : IsProbabilityMeasure lam := (hnash.1.1 i).1
+  let _ : IsProbabilityMeasure lam := ((mem_mixedCapacityRegion_iff.mp hnash.1).1 i).1
   refine ⟨hnash.1, hlam_feas, fun a ha ↦ ?_⟩
   have hle := hnash.2 (Measure.dirac a) ha
   rwa [← symmetricActionPayoff_eq_expectedMixedPayoff_dirac,
@@ -572,7 +647,7 @@ theorem thm_symmetricMixedNash_isRestPoint [Fintype ι] [DecidableEq ι]
       IsEvolutionaryRestPoint K μ_ref (constrainedThetaSmithProtocol C g i θ) lam ∧
       IsEvolutionaryRestPoint K lam (constrainedReplicatorProtocol C g i) lam := by
   classical
-  let _ : IsProbabilityMeasure lam := (hnash.1.1 i).1
+  let _ : IsProbabilityMeasure lam := ((mem_mixedCapacityRegion_iff.mp hnash.1).1 i).1
   have hbnn_zero : ∀ x a : ℝ, constrainedBNNProtocol C g i lam x a = 0 := fun x a ↦ by
     dsimp [constrainedBNNProtocol]; split_ifs with hfeas
     · exact max_eq_right (sub_nonpos.mpr (hnash.2.2 a hfeas.1))
@@ -612,7 +687,7 @@ theorem thm_isMixedExtensionSymmetricNash_isRestPoint [Fintype ι] [DecidableEq 
     IsEvolutionaryRestPoint K μ_ref (constrainedBNNProtocol C g i) lam ∧
       IsEvolutionaryRestPoint K μ_ref (constrainedThetaSmithProtocol C g i θ) lam ∧
       IsEvolutionaryRestPoint K lam (constrainedReplicatorProtocol C g i) lam := by
-  let _ : IsProbabilityMeasure lam := (hnash.1.1 i).1
+  let _ : IsProbabilityMeasure lam := ((mem_mixedCapacityRegion_iff.mp hnash.1).1 i).1
   exact thm_symmetricMixedNash_isRestPoint
     (isSymmetricMixedNash_of_isMixedExtensionSymmetricNash hnash hlam_feas hg)
     (integrable_symmetricActionPayoff_of_continuousOn i lam lam hg) K μ_ref hθ
@@ -661,10 +736,12 @@ private lemma tendsto_measureReal_slice_left [Fintype ι] [DecidableEq ι]
   have hiInter : (⋂ n : ℕ, s n) = opponentFeasibleSlice C i a₀ := by
     refine Set.Subset.antisymm (fun b hb ↦ ?_) (Set.subset_iInter fun n ↦
       opponentFeasibleSlice_anti (le_max_left _ _) (haSeq_le n))
-    rw [Set.mem_iInter] at hb; refine ⟨fun k ↦ ?_, fun Ω hne ↦ ?_⟩
+    rw [Set.mem_iInter] at hb
+    rw [mem_opponentFeasibleSlice_iff]
+    refine ⟨fun k ↦ ?_, fun Ω hne ↦ ?_⟩
     · by_cases hk : k = i <;> [subst hk; skip]
       · simpa using ha₀.le
-      · simpa [hk] using (hb 0).1 k
+      · simpa [hk] using (mem_opponentFeasibleSlice_iff.mp (hb 0)).1 k
     · by_cases hi : i ∈ Ω
       · have hsplit : ∀ x, ∑ k ∈ Ω, insertOpponentRate i x b k =
             x + ∑ k ∈ Ω.erase i, insertOpponentRate i 0 b k := fun x ↦ by
@@ -673,11 +750,12 @@ private lemma tendsto_measureReal_slice_left [Fintype ι] [DecidableEq ι]
         have ht : Filter.Tendsto (fun n ↦ ∑ k ∈ Ω, insertOpponentRate i (aSeq n) b k)
             Filter.atTop (𝓝 (∑ k ∈ Ω, insertOpponentRate i a₀ b k)) := by
           simp_rw [hsplit]; exact haSeq_tendsto.add tendsto_const_nhds
-        exact le_of_tendsto ht (Filter.Eventually.of_forall fun n ↦ (hb n).2 Ω hne)
+        exact le_of_tendsto ht
+          (Filter.Eventually.of_forall fun n ↦ (mem_opponentFeasibleSlice_iff.mp (hb n)).2 Ω hne)
       · have heq : ∑ k ∈ Ω, insertOpponentRate i a₀ b k =
             ∑ k ∈ Ω, insertOpponentRate i (aSeq 0) b k :=
           Finset.sum_congr rfl fun k hk ↦ by simp [show k ≠ i from fun h ↦ hi (h ▸ hk)]
-        rw [heq]; exact (hb 0).2 Ω hne
+        rw [heq]; exact (mem_opponentFeasibleSlice_iff.mp (hb 0)).2 Ω hne
   have htend := tendsto_measure_iInter_atTop
     (fun n ↦ (measurableSet_opponentFeasibleSlice C i (aSeq n)).nullMeasurableSet)
     hs_anti ⟨0, measure_ne_top ν _⟩
@@ -716,7 +794,7 @@ theorem thm_bnn_restPoint_iff_isSymmetricMixedNash [Fintype ι] [DecidableEq ι]
       IsSymmetricMixedNash (subsetCapacity P h σ₀sq) g i lam := by
   classical
   set C := subsetCapacity P h σ₀sq
-  let _ : IsProbabilityMeasure lam := (hlam.1 i).1
+  let _ : IsProbabilityMeasure lam := ((mem_mixedCapacityRegion_iff.mp hlam).1 i).1
   have hint_lam := integrable_symmetricActionPayoff_of_continuousOn (C := C) i lam lam hg
   refine ⟨fun hrest ↦ ⟨hlam, hlam_feas, fun a₀ ha₀_feas ↦ ?_⟩,
     fun hnash ↦ (thm_symmetricMixedNash_isRestPoint hnash hint_lam K μ_ref one_pos).1⟩
@@ -1020,6 +1098,7 @@ theorem counterexample_bnn_restPoint_without_aefeasible_not_nash :
   let S : Set ℝ := (MeasurableEquiv.funUnique {j : Fin 2 // j ≠ 0} ℝ).symm ⁻¹'
     opponentFeasibleSlice C 0 b
   have hhalf_S : (1 / 2 : ℝ) ∈ S := by
+    rw [Set.mem_preimage, mem_opponentFeasibleSlice_iff]
     refine ⟨fun k ↦ by fin_cases k <;> simp [hb_pos.le], fun Ω hne ↦ ?_⟩
     rcases (by fin_cases Ω <;> decide : Ω = ∅ ∨ Ω = {0} ∨ Ω = {1} ∨ Ω = Finset.univ) with
       rfl | rfl | rfl | rfl
@@ -1100,7 +1179,7 @@ theorem counterexample_bnn_restPoint_without_aefeasible_not_nash :
         (mem_mixedCapacityRegion_iff_mean_mem_capacityRegion.mp hmem_mixed).2⟩
       · by_cases hk : k = 0 <;> [subst hk; skip]
         · rw [Function.update_self]; exact ⟨inferInstance, hν_Iio, hid_ν⟩
-        · rw [Function.update_of_ne hk]; exact hmem_mixed.1 k
+        · rw [Function.update_of_ne hk]; exact (mem_mixedCapacityRegion_iff.mp hmem_mixed).1 k
       · by_cases hk : k = 0 <;> simp [hk, hν_mean.1, (by linarith : (0 : ℝ) ≤ ∫ x, x ∂lam)]
       · by_cases hk : k = 0 <;> simp [hk, hν_mean.2]
     have hle_pay := hnash.2 ν hν_feas

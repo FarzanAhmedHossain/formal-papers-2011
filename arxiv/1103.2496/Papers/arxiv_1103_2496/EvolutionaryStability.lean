@@ -12,7 +12,7 @@ module
 
 public import Mathlib.MeasureTheory.Constructions.Pi
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
-public import Mathlib.MeasureTheory.Integral.Bochner.Set
+import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Papers.arxiv_1103_2496.PureNashEquilibrium
 
 import Mathlib.Analysis.Convex.SpecificFunctions.Basic
@@ -49,13 +49,13 @@ $\mathcal{M}(\mathcal{C})$, and the symmetric mixed-strategy payoff formula $F(a
 
 * Section 2 (lines 195–202 of `ISDG2010v3.tex`, `arXiv:1103.2496v1`): `expectedMixedPayoff`,
   `expectedMixedPayoff_eq_setIntegral_capacityRegion`.
-* Section 2.5 (`\label{secdynamics}`, lines 377–397): `symmetricEqRate`,
+* Section 2.5 (lines 377–397): `symmetricEqRate`,
   `card_mul_symmetricEqRate_le_subsetCapacity`, `card_mul_symmetricEqRate_lt_subsetCapacity`,
   `const_mem_awgnCapacityRegion_iff`, `minGuaranteedRate_univ_le_symmetricEqRate`,
   `prop_const_isConstrainedPureNash_iff`, `prop_existsUnique_symmetric_pureNash`,
   `prop_dirac_const_isConstrainedPureNash_iff`, `postEntrySymmetricProfile`, `IsConstrainedESS`,
   `thm_isConstrainedESS_iff`, `existsUnique_isConstrainedESS`.
-* Section 2.5.1 (`\label{payoffFunctionF}`, lines 404–426): `mixedCapacityRegion`,
+* Section 2.5.1 (Eq. (8), lines 404–426): `mixedCapacityRegion`,
   `integral_sum_pi_eq_sum_integral`, `const_mem_mixedCapacityRegion_awgn_iff`,
   `symmetricEqRate_lt_subsetCapacity_singleton`, `opponentFeasibleSlice`,
   `opponentFeasibleSlice_eq_residual`, `opponentFeasibleSlice_eq_of_le_minGuaranteedRate`,
@@ -76,7 +76,7 @@ $\mathcal{M}(\mathcal{C})$, and the symmetric mixed-strategy payoff formula $F(a
   (`counterexample_lem_mixedPayoff_indicator`).
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_1103_2496
 
@@ -104,7 +104,7 @@ noncomputable def symmetricEqRate (P h σ₀sq : ℝ) (N : ℕ) : ℝ :=
   Real.log (1 + (N : ℝ) * (P * h / σ₀sq)) / (N : ℝ)
 
 theorem symmetricEqRate_def (P h σ₀sq : ℝ) (N : ℕ) :
-    symmetricEqRate P h σ₀sq N = Real.log (1 + (N : ℝ) * (P * h / σ₀sq)) / (N : ℝ) := rfl
+    symmetricEqRate P h σ₀sq N = Real.log (1 + (N : ℝ) * (P * h / σ₀sq)) / (N : ℝ) := by rfl
 
 /-- Dividing the homogeneous grand-coalition capacity $C_{\mathcal{N}}$ by $|\iota|$ yields
 `symmetricEqRate`. -/
@@ -264,11 +264,11 @@ theorem prop_dirac_const_isConstrainedPureNash_iff [Fintype ι] [DecidableEq ι]
 def postEntrySymmetricProfile (r m ε : ℝ) : ι → ℝ := fun _ ↦ ε * m + (1 - ε) * r
 
 theorem postEntrySymmetricProfile_def (r m ε : ℝ) :
-    postEntrySymmetricProfile (ι := ι) r m ε = fun _ ↦ ε * m + (1 - ε) * r := rfl
+    postEntrySymmetricProfile (ι := ι) r m ε = fun _ ↦ ε * m + (1 - ε) * r := by rfl
 
 @[simp, grind =]
 theorem postEntrySymmetricProfile_apply (r m ε : ℝ) (i : ι) :
-    postEntrySymmetricProfile r m ε i = ε * m + (1 - ε) * r := rfl
+    postEntrySymmetricProfile r m ε i = ε * m + (1 - ε) * r := by rfl
 
 /-- Constrained evolutionarily stable strategy (ESS). -/
 def IsConstrainedESS [DecidableEq ι] (C : Finset ι → ℝ) (g : ℝ → ℝ) (r : ℝ) : Prop :=
@@ -287,7 +287,7 @@ theorem isConstrainedESS_iff [DecidableEq ι] {C : Finset ι → ℝ} {g : ℝ �
           postEntrySymmetricProfile r m ε ∈ capacityRegion C ∧ ∀ i : ι,
             macPayoff C (fun _ ↦ g) i (Function.update (postEntrySymmetricProfile r m ε) i m) <
               macPayoff C (fun _ ↦ g) i (Function.update (postEntrySymmetricProfile r m ε) i r) :=
-  Iff.rfl
+  by exact Iff.rfl
 
 private lemma rStar_beats_lt_postEntry [DecidableEq ι] {C : Finset ι → ℝ} {g : ℝ → ℝ}
     {r rStar ε : ℝ} (hg_mono : StrictMonoOn g (Set.Ici 0))
@@ -431,7 +431,7 @@ def mixedCapacityRegion [Fintype ι] (C : Finset ι → ℝ) : Set (ι → Measu
 theorem mem_mixedCapacityRegion_iff [Fintype ι] {C : Finset ι → ℝ} {μ : ι → Measure ℝ} :
     μ ∈ mixedCapacityRegion C ↔
       (∀ i, IsProbabilityMeasure (μ i) ∧ μ i (Set.Iio 0) = 0 ∧ Integrable id (μ i)) ∧
-        ∀ Ω : Finset ι, Ω.Nonempty → ∫ α, (∑ i ∈ Ω, α i) ∂(Measure.pi μ) ≤ C Ω := Iff.rfl
+        ∀ Ω : Finset ι, Ω.Nonempty → ∫ α, (∑ i ∈ Ω, α i) ∂(Measure.pi μ) ≤ C Ω := by exact Iff.rfl
 
 /-- Expected coalition sum-rate under $\bigotimes_j \mu_j$ equals $\sum_{i \in \Omega}
 \mathbb{E}[\mu_i]$. -/
@@ -484,13 +484,13 @@ noncomputable def expectedMixedPayoff [Fintype ι] [DecidableEq ι]
 theorem expectedMixedPayoff_def [Fintype ι] [DecidableEq ι]
     (C : Finset ι → ℝ) (g : ι → ℝ → ℝ) (i : ι) (ν μ : Measure ℝ) :
     expectedMixedPayoff C g i ν μ =
-      ∫ α, macPayoff C g i α ∂(Measure.pi (Function.update (fun _ : ι ↦ μ) i ν)) := rfl
+      ∫ α, macPayoff C g i α ∂(Measure.pi (Function.update (fun _ : ι ↦ μ) i ν)) := by rfl
 
 @[grind =]
 theorem expectedMixedPayoff_apply [Fintype ι] [DecidableEq ι]
     (C : Finset ι → ℝ) (g : ι → ℝ → ℝ) (i : ι) (ν μ : Measure ℝ) :
     expectedMixedPayoff C g i ν μ =
-      ∫ α, macPayoff C g i α ∂(Measure.pi (Function.update (fun _ : ι ↦ μ) i ν)) := rfl
+      ∫ α, macPayoff C g i α ∂(Measure.pi (Function.update (fun _ : ι ↦ μ) i ν)) := by rfl
 
 /-- Set-integral representation $F_i(\nu, \mu) = \int_{\mathcal{C}} u_i(\alpha)\, d(\nu \otimes
 \bigotimes_{j \ne i} \mu)$. -/
@@ -510,11 +510,11 @@ def insertOpponentRate [DecidableEq ι] (i : ι) (a : ℝ) (b : {j : ι // j ≠
   fun k ↦ if hk : k = i then a else b ⟨k, hk⟩
 
 theorem insertOpponentRate_def [DecidableEq ι] (i : ι) (a : ℝ) (b : {j : ι // j ≠ i} → ℝ) :
-    insertOpponentRate i a b = fun k ↦ if hk : k = i then a else b ⟨k, hk⟩ := rfl
+    insertOpponentRate i a b = fun k ↦ if hk : k = i then a else b ⟨k, hk⟩ := by rfl
 
 @[grind =]
 theorem insertOpponentRate_apply [DecidableEq ι] (i : ι) (a : ℝ) (b : {j : ι // j ≠ i} → ℝ)
-    (k : ι) : insertOpponentRate i a b k = if hk : k = i then a else b ⟨k, hk⟩ := rfl
+    (k : ι) : insertOpponentRate i a b k = if hk : k = i then a else b ⟨k, hk⟩ := by rfl
 
 @[simp, grind =]
 theorem insertOpponentRate_self [DecidableEq ι] (i : ι) (a : ℝ) (b : {j : ι // j ≠ i} → ℝ) :
@@ -544,11 +544,17 @@ def opponentFeasibleSlice [DecidableEq ι] (C : Finset ι → ℝ) (i : ι) (a :
 @[simp, grind =]
 theorem mem_opponentFeasibleSlice_iff [DecidableEq ι] {C : Finset ι → ℝ} {i : ι} {a : ℝ}
     {b : {j : ι // j ≠ i} → ℝ} :
-    b ∈ opponentFeasibleSlice C i a ↔ insertOpponentRate i a b ∈ capacityRegion C := Iff.rfl
+    b ∈ opponentFeasibleSlice C i a ↔ insertOpponentRate i a b ∈ capacityRegion C :=
+  by exact Iff.rfl
 
 /-- Residual coalition capacity $D^a_\Omega = C_\Omega - a \mathbf{1}_{i \in \Omega}$. -/
 def residualCoalitionCap [DecidableEq ι] (C : Finset ι → ℝ) (i : ι) (a : ℝ) (Ω : Finset ι) : ℝ :=
   C Ω - if i ∈ Ω then a else 0
+
+theorem residualCoalitionCap_def [DecidableEq ι] (C : Finset ι → ℝ) (i : ι) (a : ℝ)
+    (Ω : Finset ι) :
+    residualCoalitionCap C i a Ω = C Ω - if i ∈ Ω then a else 0 :=
+  by rfl
 
 /-- Residual-capacity characterization of $\mathcal{D}_a$ for $a \ge 0$. -/
 theorem opponentFeasibleSlice_eq_residual [Fintype ι] [DecidableEq ι]
@@ -621,7 +627,7 @@ theorem opponentFeasibleSlice_eq_of_le_minGuaranteedRate [Fintype ι] [Decidable
   have hmem : a ∈ coupledActionSet (subsetCapacity P h σ₀sq) i (insertOpponentRate i 0 b) := by
     rw [coupledActionSet_eq_Icc h0]
     exact ⟨ha0, le_trans ha_le (minGuaranteedRate_univ_le_maxFeasibleRate hσ hP hh h0)⟩
-  have hupd := hmem.2; rwa [update_insertOpponentRate] at hupd
+  have hupd := (mem_coupledActionSet_iff.mp hmem).2; rwa [update_insertOpponentRate] at hupd
 
 /-- Symmetric expected payoff $F(a, \mu) = \int u_i(a, b)\, d\nu_{N - 1}(b)$. -/
 noncomputable def symmetricActionPayoff [Fintype ι] [DecidableEq ι]

@@ -11,7 +11,7 @@ module
 -/
 
 public import Mathlib.Analysis.Calculus.ContDiff.Basic
-public import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Papers.arxiv_1103_2496.StrongEquilibrium
 
@@ -60,7 +60,7 @@ of normalized equilibria for strictly concave utilities.
 
 ## Source correspondence
 
-* Section 2.4 (`\label{secselection}`, lines 347–372 of `ISDG2010v3.tex`,
+* Section 2.4 (lines 347–372 of `ISDG2010v3.tex`,
   `arXiv:1103.2496v1`): `userLagrangian`, `IsKKTNormalizedPoint`, `IsLagrangianGameNash`,
   `IsNormalizedMultiplier`, `weightedGrad`, `goodmanJacobian`, `macGoodmanJacobian`,
   `macGoodmanJacobian_eq_goodmanJacobian`, `thm_goodman_symm_jacobian_nonpos`,
@@ -76,9 +76,9 @@ of normalized equilibria for strictly concave utilities.
 
 ## Formalization Notes
 
-* In Section 2.4 (`\label{ret1}`, lines 359–367), smooth strict concavity of $u_i$ in $\alpha_i$,
-  convexity in $\alpha_{-i}$, and concavity of $\sum_{i=1}^N \zeta_i u_i$ ($\zeta_i \ge 0$) imply
-  negative semidefiniteness of $G(\alpha, \zeta) + G(\alpha, \zeta)^T$
+* In Section 2.4 (Theorem 3 [`subthm`, Sec. 2.4], lines 359–367), smooth strict concavity of
+  $u_i$ in $\alpha_i$, convexity in $\alpha_{-i}$, and concavity of $\sum_{i=1}^N \zeta_i u_i$
+  ($\zeta_i \ge 0$) imply negative semidefiniteness of $G(\alpha, \zeta) + G(\alpha, \zeta)^T$
   (`thm_goodman_symm_jacobian_nonpos`), whereas strict negative definiteness at $\alpha$ requires
   $\zeta_i > 0$ and $\partial_{\alpha_i}^2 u_i(\alpha) < 0$ (`thm_goodman_symm_jacobian_negDef`);
   for $u_i(\alpha) = -\alpha_i^4$ on $\mathrm{Fin}\,2$ with $\zeta_i = 1$, all stated hypotheses
@@ -100,7 +100,7 @@ of normalized equilibria for strictly concave utilities.
   (`counterexample_skewed_weights_no_singleSum_lagrangianNash`).
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_1103_2496
 
@@ -130,7 +130,7 @@ def userLagrangian [Fintype ι] (C_univ : ℝ) (g : ι → ℝ → ℝ) (ζ : ι
 theorem userLagrangian_def [Fintype ι]
     (C_univ : ℝ) (g : ι → ℝ → ℝ) (ζ : ι → ℝ) (i : ι) (α : ι → ℝ) :
     userLagrangian C_univ g ζ i α = g i (α i) - ζ i * (∑ k : ι, α k - C_univ) :=
-  rfl
+  by rfl
 
 /-- Partial derivative of user $i$'s Lagrangian $L_i(\alpha, \zeta)$ with respect to $\alpha_i$:
 if $g_i$ has derivative $d$ at $\alpha_i$, then $x \mapsto L_i((x, \alpha_{-i}), \zeta)$ has
@@ -157,14 +157,14 @@ theorem isKKTNormalizedPoint_def [Fintype ι]
     (C : Finset ι → ℝ) (g : ι → ℝ → ℝ) (ζ : ι → ℝ) (α : ι → ℝ) :
     IsKKTNormalizedPoint C g ζ α =
       (α ∈ maxFace C ∧ (∀ i : ι, DifferentiableAt ℝ (g i) (α i)) ∧
-        ∀ i : ι, deriv (g i) (α i) = ζ i) := rfl
+        ∀ i : ι, deriv (g i) (α i) = ζ i) := by rfl
 
 @[simp, grind =]
 theorem isKKTNormalizedPoint_iff [Fintype ι]
     {C : Finset ι → ℝ} {g : ι → ℝ → ℝ} {ζ : ι → ℝ} {α : ι → ℝ} :
     IsKKTNormalizedPoint C g ζ α ↔
       α ∈ maxFace C ∧ (∀ i : ι, DifferentiableAt ℝ (g i) (α i)) ∧
-        ∀ i : ι, deriv (g i) (α i) = ζ i := Iff.rfl
+        ∀ i : ι, deriv (g i) (α i) = ζ i := by exact Iff.rfl
 
 /-- A rate profile $\alpha$ is an equilibrium of the Lagrangian normal-form game $\Gamma(\zeta)$ on
 $\mathrm{Face}_{\max}(\mathcal{C})$ if $\alpha \in \mathrm{Face}_{\max}(\mathcal{C})$ and each user
@@ -181,7 +181,7 @@ theorem isLagrangianGameNash_def [Fintype ι] [DecidableEq ι]
     IsLagrangianGameNash C g ζ α =
       (α ∈ maxFace C ∧ ∀ i : ι, ∀ x ∈ Set.Icc 0 (C {i}),
         userLagrangian (C Finset.univ) g ζ i (Function.update α i x) ≤
-          userLagrangian (C Finset.univ) g ζ i α) := rfl
+          userLagrangian (C Finset.univ) g ζ i α) := by rfl
 
 @[simp, grind =]
 theorem isLagrangianGameNash_iff [Fintype ι] [DecidableEq ι]
@@ -189,7 +189,7 @@ theorem isLagrangianGameNash_iff [Fintype ι] [DecidableEq ι]
     IsLagrangianGameNash C g ζ α ↔
       α ∈ maxFace C ∧ ∀ i : ι, ∀ x ∈ Set.Icc 0 (C {i}),
         userLagrangian (C Finset.univ) g ζ i (Function.update α i x) ≤
-          userLagrangian (C Finset.univ) g ζ i α := Iff.rfl
+          userLagrangian (C Finset.univ) g ζ i α := by exact Iff.rfl
 
 /-- Rosen's normalized multiplier condition $\zeta^*_i = c / \tau_i$ with $c > 0$ and
 $\tau_i > 0$ for all $i \in \mathcal{N}$. -/
@@ -197,11 +197,11 @@ def IsNormalizedMultiplier (ζ : ι → ℝ) (c : ℝ) (τ : ι → ℝ) : Prop 
   0 < c ∧ (∀ i, 0 < τ i) ∧ ∀ i, ζ i = c / τ i
 
 theorem isNormalizedMultiplier_def (ζ : ι → ℝ) (c : ℝ) (τ : ι → ℝ) :
-    IsNormalizedMultiplier ζ c τ = (0 < c ∧ (∀ i, 0 < τ i) ∧ ∀ i, ζ i = c / τ i) := rfl
+    IsNormalizedMultiplier ζ c τ = (0 < c ∧ (∀ i, 0 < τ i) ∧ ∀ i, ζ i = c / τ i) := by rfl
 
 @[simp, grind =]
 theorem isNormalizedMultiplier_iff {ζ : ι → ℝ} {c : ℝ} {τ : ι → ℝ} :
-    IsNormalizedMultiplier ζ c τ ↔ 0 < c ∧ (∀ i, 0 < τ i) ∧ ∀ i, ζ i = c / τ i := Iff.rfl
+    IsNormalizedMultiplier ζ c τ ↔ 0 < c ∧ (∀ i, 0 < τ i) ∧ ∀ i, ζ i = c / τ i := by exact Iff.rfl
 
 theorem pos_of_isNormalizedMultiplier {ζ : ι → ℝ} {c : ℝ} {τ : ι → ℝ}
     (hζ : IsNormalizedMultiplier ζ c τ) (i : ι) : 0 < ζ i := by
@@ -240,11 +240,11 @@ noncomputable def weightedGrad [DecidableEq ι]
   fun i ↦ ζ i * deriv (fun x ↦ u i (Function.update α i x)) (α i)
 
 theorem weightedGrad_def [DecidableEq ι] (ζ : ι → ℝ) (u : ι → (ι → ℝ) → ℝ) (α : ι → ℝ) :
-    weightedGrad ζ u α = fun i ↦ ζ i * deriv (fun x ↦ u i (Function.update α i x)) (α i) := rfl
+    weightedGrad ζ u α = fun i ↦ ζ i * deriv (fun x ↦ u i (Function.update α i x)) (α i) := by rfl
 
 @[simp, grind =]
 theorem weightedGrad_apply [DecidableEq ι] (ζ : ι → ℝ) (u : ι → (ι → ℝ) → ℝ) (α : ι → ℝ) (i : ι) :
-    weightedGrad ζ u α i = ζ i * deriv (fun x ↦ u i (Function.update α i x)) (α i) := rfl
+    weightedGrad ζ u α i = ζ i * deriv (fun x ↦ u i (Function.update α i x)) (α i) := by rfl
 
 theorem weightedGrad_mac_apply [DecidableEq ι] (ζ : ι → ℝ) (g : ι → ℝ → ℝ) (α : ι → ℝ) (i : ι) :
     weightedGrad ζ (fun k β ↦ g k (β k)) α i = ζ i * deriv (g i) (α i) := by simp
@@ -257,13 +257,13 @@ noncomputable def goodmanJacobian [DecidableEq ι]
 
 theorem goodmanJacobian_def [DecidableEq ι] (ζ : ι → ℝ) (u : ι → (ι → ℝ) → ℝ) (α : ι → ℝ) :
     goodmanJacobian ζ u α =
-      Matrix.of fun i j ↦ deriv (fun y ↦ weightedGrad ζ u (Function.update α j y) i) (α j) := rfl
+      Matrix.of fun i j ↦ deriv (fun y ↦ weightedGrad ζ u (Function.update α j y) i) (α j) := by rfl
 
 @[simp, grind =]
 theorem goodmanJacobian_apply [DecidableEq ι]
     (ζ : ι → ℝ) (u : ι → (ι → ℝ) → ℝ) (α : ι → ℝ) (i j : ι) :
     goodmanJacobian ζ u α i j =
-      deriv (fun y ↦ weightedGrad ζ u (Function.update α j y) i) (α j) := rfl
+      deriv (fun y ↦ weightedGrad ζ u (Function.update α j y) i) (α j) := by rfl
 
 /-- For separable multiple access channel payoffs $u_i(\alpha) = g_i(\alpha_i)$, the Jacobian matrix
 $G(\alpha, \zeta)$ of $h(\alpha, \zeta)$ is the diagonal matrix
@@ -273,7 +273,7 @@ noncomputable def macGoodmanJacobian [DecidableEq ι]
   Matrix.diagonal fun i ↦ ζ i * deriv (deriv (g i)) (α i)
 
 theorem macGoodmanJacobian_def [DecidableEq ι] (ζ : ι → ℝ) (g : ι → ℝ → ℝ) (α : ι → ℝ) :
-    macGoodmanJacobian ζ g α = Matrix.diagonal fun i ↦ ζ i * deriv (deriv (g i)) (α i) := rfl
+    macGoodmanJacobian ζ g α = Matrix.diagonal fun i ↦ ζ i * deriv (deriv (g i)) (α i) := by rfl
 
 /-- For separable payoffs $u_i(\alpha) = g_i(\alpha_i)$, the general Jacobian `goodmanJacobian`
 coincides with the diagonal matrix `macGoodmanJacobian`. -/
@@ -766,7 +766,7 @@ def weightedSocialWelfare [Fintype ι] (τ : ι → ℝ) (g : ι → ℝ → ℝ
   ∑ i : ι, τ i * g i (α i)
 
 theorem weightedSocialWelfare_def [Fintype ι] (τ : ι → ℝ) (g : ι → ℝ → ℝ) (α : ι → ℝ) :
-    weightedSocialWelfare τ g α = ∑ i : ι, τ i * g i (α i) := rfl
+    weightedSocialWelfare τ g α = ∑ i : ι, τ i * g i (α i) := by rfl
 
 /-- If each utility function $g_i$ is strictly concave on $[0, \infty)$ and weights $\tau_i$ are
 strictly positive, then the weighted social welfare $\sum_i \tau_i g_i(\alpha_i)$ is strictly

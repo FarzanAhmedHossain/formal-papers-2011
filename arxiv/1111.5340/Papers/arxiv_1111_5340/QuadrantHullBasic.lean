@@ -23,7 +23,7 @@ import Mathlib.Tactic.Ring
 /-!
 # Higher-Dimensional Quadrant Hull, Maxima, and Convex Hull in a Hypercube (Section 4)
 
-This module formalizes Section 4 of Har-Peled (`arXiv:1111.5340`):
+This module formalizes Section 4 of Har-Peled (`arXiv:1111.5340v1`):
 
 * Exact topological characterization of `quadrantHull`, its interior (`¬ IsQscExposedPoint`), its
   frontier, and closedness of its graph.

@@ -43,7 +43,7 @@ non-Dirac extreme-point mixture, and probability measures on $\mathrm{Face}_{\ma
 
 ## Source correspondence
 
-* Section 2.6 (`\label{CESection}`, lines 601–609 of `ISDG2010v3.tex`, `arXiv:1103.2496v1`):
+* Section 2.6 (lines 601–609 of `ISDG2010v3.tex`, `arXiv:1103.2496v1`):
   `IsConstrainedCorrelatedEquilibrium`, `isConstrainedCorrelatedEquilibrium_iff_mem_Icc`,
   `isConstrainedCorrelatedEquilibrium_iff_mapsTo_Icc`, `integral_coupledFeasible_of_isCCE`,
   `integral_const_deviation_nonneg_of_isCCE`, `isConstrainedCorrelatedEquilibrium_dirac_iff`.
@@ -64,7 +64,7 @@ non-Dirac extreme-point mixture, and probability measures on $\mathrm{Face}_{\ma
   $N = 2$, required for $N \ge 3$).
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_1103_2496
 
@@ -99,7 +99,7 @@ theorem isConstrainedCorrelatedEquilibrium_iff [DecidableEq ι] {C : Finset ι �
             macPayoff C g i β - macPayoff C g i (Function.update β i (r_bar (β i)))) μ ∧
           0 ≤ ∫ β,
             (macPayoff C g i β - macPayoff C g i (Function.update β i (r_bar (β i)))) ∂μ :=
-  Iff.rfl
+  by exact Iff.rfl
 
 private lemma macPayoff_eq_indicator (C : Finset ι → ℝ) (g : ι → ℝ → ℝ) (i : ι) :
     macPayoff C g i = (capacityRegion C).indicator (fun β ↦ g i (β i)) := by
@@ -286,7 +286,7 @@ every nonempty coalition $\Omega \subseteq \iota$ and $0$ on $\emptyset$. -/
 def sumOnlyCapacity (cUniv : ℝ) (Ω : Finset ι) : ℝ := if Ω.Nonempty then cUniv else 0
 
 theorem sumOnlyCapacity_def (cUniv : ℝ) (Ω : Finset ι) :
-    sumOnlyCapacity cUniv Ω = if Ω.Nonempty then cUniv else 0 := rfl
+    sumOnlyCapacity cUniv Ω = if Ω.Nonempty then cUniv else 0 := by rfl
 
 @[simp, grind =]
 theorem sumOnlyCapacity_empty (cUniv : ℝ) : sumOnlyCapacity cUniv (∅ : Finset ι) = 0 := by
@@ -476,11 +476,21 @@ noncomputable def twoUserCornerZero (P h : Fin 2 → ℝ) (σ₀sq : ℝ) : Fin 
   ![minGuaranteedRate P h σ₀sq 0 Finset.univ,
     subsetCapacity P h σ₀sq Finset.univ - minGuaranteedRate P h σ₀sq 0 Finset.univ]
 
+theorem twoUserCornerZero_def (P h : Fin 2 → ℝ) (σ₀sq : ℝ) :
+    twoUserCornerZero P h σ₀sq = ![minGuaranteedRate P h σ₀sq 0 Finset.univ,
+      subsetCapacity P h σ₀sq Finset.univ - minGuaranteedRate P h σ₀sq 0 Finset.univ] :=
+  by rfl
+
 /-- Second corner $(C_{\{0,1\}} - r_{1,\mathcal{N}}, r_{1,\mathcal{N}})$ of the two-user maximal
 face. -/
 noncomputable def twoUserCornerOne (P h : Fin 2 → ℝ) (σ₀sq : ℝ) : Fin 2 → ℝ :=
   ![subsetCapacity P h σ₀sq Finset.univ - minGuaranteedRate P h σ₀sq 1 Finset.univ,
     minGuaranteedRate P h σ₀sq 1 Finset.univ]
+
+theorem twoUserCornerOne_def (P h : Fin 2 → ℝ) (σ₀sq : ℝ) :
+    twoUserCornerOne P h σ₀sq = ![subsetCapacity P h σ₀sq Finset.univ -
+      minGuaranteedRate P h σ₀sq 1 Finset.univ, minGuaranteedRate P h σ₀sq 1 Finset.univ] :=
+  by rfl
 
 /-- Midpoint rate profile of the two-user AWGN maximal face. -/
 noncomputable def twoUserMidpoint (P h : Fin 2 → ℝ) (σ₀sq : ℝ) : Fin 2 → ℝ :=
@@ -489,10 +499,22 @@ noncomputable def twoUserMidpoint (P h : Fin 2 → ℝ) (σ₀sq : ℝ) : Fin 2 
     (minGuaranteedRate P h σ₀sq 1 Finset.univ + subsetCapacity P h σ₀sq Finset.univ -
       minGuaranteedRate P h σ₀sq 0 Finset.univ) / 2]
 
+theorem twoUserMidpoint_def (P h : Fin 2 → ℝ) (σ₀sq : ℝ) :
+    twoUserMidpoint P h σ₀sq = ![(minGuaranteedRate P h σ₀sq 0 Finset.univ +
+      subsetCapacity P h σ₀sq Finset.univ - minGuaranteedRate P h σ₀sq 1 Finset.univ) / 2,
+      (minGuaranteedRate P h σ₀sq 1 Finset.univ + subsetCapacity P h σ₀sq Finset.univ -
+      minGuaranteedRate P h σ₀sq 0 Finset.univ) / 2] :=
+  by rfl
+
 /-- Equal-weight correlated mixture $\frac{1}{2}\delta_{e_0} + \frac{1}{2}\delta_{e_1}$. -/
 noncomputable def twoUserCornerMixture (P h : Fin 2 → ℝ) (σ₀sq : ℝ) : Measure (Fin 2 → ℝ) :=
   (1 / 2 : ℝ≥0∞) • Measure.dirac (twoUserCornerZero P h σ₀sq) +
     (1 / 2 : ℝ≥0∞) • Measure.dirac (twoUserCornerOne P h σ₀sq)
+
+theorem twoUserCornerMixture_def (P h : Fin 2 → ℝ) (σ₀sq : ℝ) :
+    twoUserCornerMixture P h σ₀sq = (1 / 2 : ℝ≥0∞) • Measure.dirac (twoUserCornerZero P h σ₀sq) +
+      (1 / 2 : ℝ≥0∞) • Measure.dirac (twoUserCornerOne P h σ₀sq) :=
+  by rfl
 
 /-- For strictly positive noise variance, powers, and channel gains,
 $r_{0,\mathcal{N}} + r_{1,\mathcal{N}} < C_{\{0,1\}}$. -/

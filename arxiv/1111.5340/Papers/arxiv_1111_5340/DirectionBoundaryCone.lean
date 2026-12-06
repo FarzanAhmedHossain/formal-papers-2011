@@ -25,8 +25,7 @@ import Mathlib.Tactic.Ring
 /-!
 # Local Cone Geometry and Extremal Direction Sets (Section 3.1)
 
-This module establishes the supporting geometry for **Lemma 3.7** (`lemma:on:boundary`,
-`main.tex:845-851`):
+This module establishes the supporting geometry for **Lemma 3.7** (`main.tex:845-851`):
 
 * Classification of the extremal density case `directionDensity D = π` (`D = {v₀, -v₀}`) and
   explicit polygonal structure of `dConvexHull {v₀, -v₀} S`.

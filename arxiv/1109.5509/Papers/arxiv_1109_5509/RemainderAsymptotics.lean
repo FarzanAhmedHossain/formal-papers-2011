@@ -19,23 +19,25 @@ import Papers.arxiv_1109_5509.RemainderHelpers
 /-!
 # Non-Asymptotic Remainder Bounds on Bernstein Ellipses
 
-Formalizes equation `(3.7)` and Theorem 3.1 (`\label{thm3.1}`, equations `(3.15)–(3.18)`)
+Formalizes equation `(3.7)` and Theorem 3.1 (equations `(3.15)–(3.18)`,
+`ExpConv-arXiv-Sept2011.tex:550–576`)
 of Xie, Wang, and Zhao (`arXiv:1109.5509`) under standard Lean axioms.
 
 ## Main declarations
 
-* `Papers.«arxiv-1109.5509».norm_cpow_one_sub_inv_sq_sub_div_le_remainder`:
-  remainder inequality `(3.7)` (`\label{asympto}`).
-* `Papers.«arxiv-1109.5509».gegenbauerEllipseRemainder_le_of_one_lt`:
-  Theorem 3.1(i) (`\label{thm3.1}`, eq. `(3.16)`).
-* `Papers.«arxiv-1109.5509».gegenbauerEllipseRemainder_le_of_lt_one`:
-  Theorem 3.1(ii) (`\label{thm3.1}`, eq. `(3.18)`).
+* `Papers.arxiv_1109_5509.norm_cpow_one_sub_inv_sq_sub_div_le_remainder`:
+  remainder inequality `(3.7)` (`ExpConv-arXiv-Sept2011.tex:467`).
+* `Papers.arxiv_1109_5509.gegenbauerEllipseRemainder_le_of_one_lt`:
+  Theorem 3.1(i) (eq. `(3.16)`, `ExpConv-arXiv-Sept2011.tex:550–568`).
+* `Papers.arxiv_1109_5509.gegenbauerEllipseRemainder_le_of_lt_one`:
+  Theorem 3.1(ii) (eq. `(3.18)`, `ExpConv-arXiv-Sept2011.tex:569–575`).
 
 ## Source correspondence
 
 * `ExpConv-arXiv-Sept2011.tex` (`arXiv:1109.5509`):
-  - `\label{asympto}` (`eq. (3.7)`): `norm_cpow_one_sub_inv_sq_sub_div_le_remainder`.
-  - `\label{thm3.1}` (`eqs. (3.15)–(3.18)`): `gegenbauerEllipseRemainder_le_of_one_lt`,
+  - Eq. `(3.7)` (`ExpConv-arXiv-Sept2011.tex:467`): `norm_cpow_one_sub_inv_sq_sub_div_le_remainder`.
+  - Theorem 3.1 (`eqs. (3.15)–(3.18)`, `ExpConv-arXiv-Sept2011.tex:550–576`):
+    `gegenbauerEllipseRemainder_le_of_one_lt`,
     `gegenbauerEllipseRemainder_le_of_lt_one`.
 
 ## Formalization notes
@@ -54,7 +56,8 @@ namespace Papers.arxiv_1109_5509
 
 section RemainderSplit
 
-/-- Equation `(3.7)` (`\label{asympto}`): on the Bernstein ellipse `z = J(w)` with `‖w‖ = ρ > 1`
+/-- Equation `(3.7)` (`ExpConv-arXiv-Sept2011.tex:467`): on the Bernstein ellipse `z = J(w)` with
+`‖w‖ = ρ > 1`
 and `-1/2 < λ`, `λ ≠ 0`, the approximation error `|(1 - w^{-2})^{-λ} - C_n^λ(z)/(g_n^λ w^n)|` is
 bounded by `R_n(ρ, λ)`. -/
 theorem norm_cpow_one_sub_inv_sq_sub_div_le_remainder {ρ lam : ℝ} (hρ : 1 < ρ)
@@ -150,7 +153,8 @@ end RemainderSplit
 
 section Theorem31
 
-/-- **Theorem 3.1(i)** (`\label{thm3.1}`, equations `(3.15)–(3.17)`): non-asymptotic upper bound
+/-- **Theorem 3.1(i)** (equations `(3.15)–(3.17)`, `ExpConv-arXiv-Sept2011.tex:550–568`):
+non-asymptotic upper bound
 on `R_n(ρ, λ)` for `λ > 1` and `1 ≤ m ≤ n` satisfying `m + 2 ≥ (λ - 1)((2 ln ρ)⁻¹ - 1)`. -/
 theorem gegenbauerEllipseRemainder_le_of_one_lt {ρ lam : ℝ} (hρ : 1 < ρ) (hlam : 1 < lam)
     {n m : ℕ} (hm : 1 ≤ m) (hmn : m ≤ n)
@@ -442,7 +446,8 @@ theorem gegenbauerEllipseRemainder_le_of_one_lt {ρ lam : ℝ} (hρ : 1 < ρ) (h
               _ = _ := (div_eq_mul_inv _ _).symm
   exact add_le_add hhead_le (htail_comb.trans htail_rhs)
 
-/-- **Theorem 3.1(ii)** (`\label{thm3.1}`, equation `(3.18)`): non-asymptotic upper bound on
+/-- **Theorem 3.1(ii)** (equation `(3.18)`, `ExpConv-arXiv-Sept2011.tex:569–575`): non-asymptotic
+upper bound on
 `R_n(ρ, λ)` for `-1/2 < λ < 1` (`λ ≠ 0`), `1 ≤ m ≤ n`, and `n ≥ 3`. -/
 theorem gegenbauerEllipseRemainder_le_of_lt_one {ρ lam : ℝ} (hρ : 1 < ρ)
     (hlam1 : -1 / 2 < lam) (hlam2 : lam < 1) (hne : lam ≠ 0) {n m : ℕ}

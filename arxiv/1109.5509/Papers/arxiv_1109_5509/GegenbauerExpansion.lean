@@ -28,27 +28,29 @@ import Mathlib.MeasureTheory.Measure.OpenPos
 /-!
 # Exponential Convergence of Fixed-Parameter Gegenbauer Expansions
 
-Formalizes Appendix A (`\label{AppendixAdd}`, Proposition A.1 `\label{propadd1}`,
-equations `(A.1)–(A.2)`) of Xie, Wang, and Zhao (`arXiv:1109.5509`) under standard Lean axioms.
+Formalizes Appendix A (Proposition A.1, equations `(A.1)–(A.2)`,
+`ExpConv-arXiv-Sept2011.tex:1270–1327`) of Xie, Wang, and Zhao (`arXiv:1109.5509`) under standard
+Lean axioms.
 
 ## Main declarations
 
-* `Papers.«arxiv-1109.5509».integral_mul_iteratedDeriv_one_sub_sq_of_smooth`:
+* `Papers.arxiv_1109_5509.integral_mul_iteratedDeriv_one_sub_sq_of_smooth`:
   `l`-fold Rodrigues integration by parts on `[-1, 1]` for functions `u ∈ C^l([-1, 1])`.
-* `Papers.«arxiv-1109.5509».abs_gegenbauerFourierCoeff_mul_eval_one_le`:
+* `Papers.arxiv_1109_5509.abs_gegenbauerFourierCoeff_mul_eval_one_le`:
   exponential decay bound `|û_l^λ| C_l^λ(1) ≤ C₁ l^λ / (2δ)^l` (`l ≥ 1`) for functions satisfying
   the Gottlieb–Shu derivative growth bound `|u^(k)(x)| ≤ C_δ k! / δ^k`.
-* `Papers.«arxiv-1109.5509».hasSum_gegenbauerFourierCoeff_mul_gegenbauerPoly`:
+* `Papers.arxiv_1109_5509.hasSum_gegenbauerFourierCoeff_mul_gegenbauerPoly`:
   uniformly convergent Gegenbauer–Fourier series representation `u(x) = ∑_{l=0}^∞ û_l^λ C_l^λ(x)`
   on `[-1, 1]`.
-* `Papers.«arxiv-1109.5509».gegenbauer_expansion_error_of_deriv_bound`:
-  Proposition A.1 (`\label{propadd1}`), establishing the exponential truncation bound
+* `Papers.arxiv_1109_5509.gegenbauer_expansion_error_of_deriv_bound`:
+  Proposition A.1 (`ExpConv-arXiv-Sept2011.tex:1288–1327`), establishing the exponential truncation
+  bound
   `|(π_n^λ u)(x) - u(x)| ≤ C n^λ / (2δ)^n` for `n ≥ 1` and `x ∈ [-1, 1]`.
 
 ## Source correspondence
 
 * `ExpConv-arXiv-Sept2011.tex` (`arXiv:1109.5509`):
-  - `\label{AppendixAdd}`, `\label{propadd1}`, `\label{ShuGotform}`, `\label{modelmm}`:
+  - Appendix A, Proposition A.1 (`eqs. (A.1)–(A.2)`, `ExpConv-arXiv-Sept2011.tex:1270–1327`):
     `gegenbauer_expansion_error_of_deriv_bound`.
 -/
 
@@ -640,7 +642,8 @@ theorem hasSum_gegenbauerFourierCoeff_mul_gegenbauerPoly {lam δ C_δ : ℝ}
   rw [← hvx]
   exact (hsummable x hx).hasSum
 
-/-- **Proposition A.1** (`\label{propadd1}`, eqs. `(A.1)–(A.2)`): for fixed `0 < lam`, `1 ≤ δ`,
+/-- **Proposition A.1** (eqs. `(A.1)–(A.2)`, `ExpConv-arXiv-Sept2011.tex:1288–1327`): for fixed `0 <
+lam`, `1 ≤ δ`,
 `0 < C_δ`, there exists `C > 0` (depending only on `lam, δ, C_δ`) such that for any smooth
 function `u : ℝ → ℝ` on `[-1, 1]` satisfying the Gottlieb–Shu derivative bound
 `|iteratedDeriv k u x| ≤ C_δ * k! / δ ^ k` for all `k : ℕ` and `x ∈ [-1, 1]`, all `n ≥ 1` and

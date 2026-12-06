@@ -15,7 +15,6 @@ public import PaperLib.Analysis.SpecialFunctions.SphericalHarmonics.Legendre
 public import PaperLib.Analysis.SpecialFunctions.UpperIncompleteGamma
 public import Papers.arxiv_1109_5509.EllipseAsymptotics
 public import Papers.arxiv_1109_5509.EllipseMinimumModulus
-public import Papers.arxiv_1109_5509.HermiteContour
 
 import PaperLib.Analysis.OrthogonalPolynomials.GegenbauerClassical
 import PaperLib.Analysis.OrthogonalPolynomials.Jacobi
@@ -24,6 +23,7 @@ import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
 import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import Papers.arxiv_1109_5509.HermiteContour
 
 /-!
 # Full-Range Gegenbauer Orthogonality, Incomplete Gamma Alignment, and Cauchy Bounds
@@ -39,39 +39,40 @@ Wang, and Zhao (`arXiv:1109.5509`) under standard Lean axioms:
   under `0 < α`, `0 ≤ x`).
 * Cauchy iterated-derivative contour representation and bound `(2.14)` on Bernstein ellipses.
 * Chebyshev Joukowsky identity `(3.5)` for natural degrees and normalized ellipse error
-  `(3.26)` `\label{maxerrbnd}`.
+  `(3.26)` (`ExpConv-arXiv-Sept2011.tex:736`).
 
 ## Main declarations
 
-* `Papers.«arxiv-1109.5509».gegenbauerPoly_half_eq_jacobiPoly`,
-  `Papers.«arxiv-1109.5509».gegenbauerPoly_half_eq_legendre`: Legendre identification.
-* `Papers.«arxiv-1109.5509».gamma_mul_gamma_add_half`,
-  `Papers.«arxiv-1109.5509».gamma_mul_gamma_neg`: Gamma formulas `(2.9)–(2.10)`.
-* `Papers.«arxiv-1109.5509».eval_one_gegenbauerPoly_eq_gamma_of_ne_zero`,
-  `Papers.«arxiv-1109.5509».gegenbauerNormConst_pos_of_ne_zero`,
-  `Papers.«arxiv-1109.5509».integral_gegenbauerPoly_mul_eq_zero_of_ne_zero`,
-  `Papers.«arxiv-1109.5509».integral_gegenbauerPoly_sq_of_ne_zero`,
-  `Papers.«arxiv-1109.5509».gegenbauerNormSq_eq_gegenbauerNormConst`: `(2.3)–(2.5)` for all
+* `Papers.arxiv_1109_5509.gegenbauerPoly_half_eq_jacobiPoly`,
+  `Papers.arxiv_1109_5509.gegenbauerPoly_half_eq_legendre`: Legendre identification.
+* `Papers.arxiv_1109_5509.gamma_mul_gamma_add_half`,
+  `Papers.arxiv_1109_5509.gamma_mul_gamma_neg`: Gamma formulas `(2.9)–(2.10)`.
+* `Papers.arxiv_1109_5509.eval_one_gegenbauerPoly_eq_gamma_of_ne_zero`,
+  `Papers.arxiv_1109_5509.gegenbauerNormConst_pos_of_ne_zero`,
+  `Papers.arxiv_1109_5509.integral_gegenbauerPoly_mul_eq_zero_of_ne_zero`,
+  `Papers.arxiv_1109_5509.integral_gegenbauerPoly_sq_of_ne_zero`,
+  `Papers.arxiv_1109_5509.gegenbauerNormSq_eq_gegenbauerNormConst`: `(2.3)–(2.5)` for all
   `-1/2 < λ`, `λ ≠ 0`.
-* `Papers.«arxiv-1109.5509».cauchy_iteratedDeriv_bernsteinEllipse`,
-  `Papers.«arxiv-1109.5509».norm_iteratedDeriv_div_factorial_le_of_ellipse`: `(2.14)`.
-* `Papers.«arxiv-1109.5509».eval_chebyshevT_joukowsky_nat`,
-  `Papers.«arxiv-1109.5509».gegenbauerNormalizedMaxError`,
-  `Papers.«arxiv-1109.5509».gegenbauerNormalizedMaxError_le`: `(3.5)` and `(3.26)`.
+* `Papers.arxiv_1109_5509.cauchy_iteratedDeriv_bernsteinEllipse`,
+  `Papers.arxiv_1109_5509.norm_iteratedDeriv_div_factorial_le_of_ellipse`: `(2.14)`.
+* `Papers.arxiv_1109_5509.eval_chebyshevT_joukowsky_nat`,
+  `Papers.arxiv_1109_5509.gegenbauerNormalizedMaxError`,
+  `Papers.arxiv_1109_5509.gegenbauerNormalizedMaxError_le`: `(3.5)` and `(3.26)`.
 
 ## Source correspondence
 
 * `ExpConv-arXiv-Sept2011.tex` (`arXiv:1109.5509`):
-  - `\label{jacobi_orth}`, `\label{gammafd}`, `\label{PropG1}` (`eqs. (2.3)–(2.5)`):
+  - Section 2.1 (`eqs. (2.3)–(2.5)`, `ExpConv-arXiv-Sept2011.tex:248–260`):
     `integral_gegenbauerPoly_mul_eq_zero_of_ne_zero`, `integral_gegenbauerPoly_sq_of_ne_zero`,
     `gegenbauerNormSq_eq_gegenbauerNormConst`, `eval_one_gegenbauerPoly_eq_gamma_of_ne_zero`.
-  - `\label{gammfunP1}`, `\label{gammfunP3}` (`eqs. (2.9)–(2.10)`):
+  - Section 2.2 (`eqs. (2.9)–(2.10)`, `ExpConv-arXiv-Sept2011.tex:296–307`):
     `gamma_mul_gamma_add_half`, `gamma_mul_gamma_neg`.
-  - `\label{incompleteGamma}`, `\label{incompleteGammaP1}` (`eqs. (2.12)–(2.13)`): reused
+  - Section 2.2 (`eqs. (2.12)–(2.13)`, `ExpConv-arXiv-Sept2011.tex:316–321`): reused
     directly from `Real.upperIncompleteGamma_eq_integral`, `Real.upperIncompleteGamma_eq_gamma_sub`,
     and `Real.upperIncompleteGamma_nat_add_one` (for `0 < α`, `0 ≤ x`).
-  - `\label{Anconnet}` (`eq. (2.14)`): `norm_iteratedDeriv_div_factorial_le_of_ellipse`.
-  - `\label{chebform}` (`eq. (3.5)`), `\label{maxerrbnd}` (`eq. (3.26)`):
+  - Eq. `(2.14)` (`ExpConv-arXiv-Sept2011.tex:332`):
+    `norm_iteratedDeriv_div_factorial_le_of_ellipse`.
+  - Eqs. `(3.5)` and `(3.26)` (`ExpConv-arXiv-Sept2011.tex:444,736`):
     `eval_chebyshevT_joukowsky_nat`, `gegenbauerNormalizedMaxError`,
     `gegenbauerNormalizedMaxError_le`.
 
@@ -123,7 +124,7 @@ theorem gegenbauerPoly_half_eq_legendre (n : ℕ) :
     map_one, one_mul] at hc
   exact (gegenbauerPoly_half_eq_jacobiPoly n).trans hc.symm
 
-/-- Legendre duplication formula `(2.9)` (`\label{gammfunP1}`) for `0 < x`. -/
+/-- Legendre duplication formula `(2.9)` (`ExpConv-arXiv-Sept2011.tex:296`) for `0 < x`. -/
 theorem gamma_mul_gamma_add_half {x : ℝ} (hx : 0 < x) :
     Real.Gamma x * Real.Gamma (x + 1 / 2) =
       (2 : ℝ) ^ (1 - 2 * x) * Real.sqrt Real.pi * Real.Gamma (2 * x) := by
@@ -132,7 +133,7 @@ theorem gamma_mul_gamma_add_half {x : ℝ} (hx : 0 < x) :
   rw [Real.Gamma_mul_Gamma_add_half x]
   field_simp [hΓ2x]
 
-/-- Euler reflection identity `(2.10)` (`\label{gammfunP3}`) for `x > 0` and `x ∉ ℤ`:
+/-- Euler reflection identity `(2.10)` (`ExpConv-arXiv-Sept2011.tex:306`) for `x > 0` and `x ∉ ℤ`:
 `Γ(x) Γ(-x) = -π / (x sin(π x))`. -/
 theorem gamma_mul_gamma_neg {x : ℝ} (hx : 0 < x) (hx_int : ¬ ∃ k : ℤ, x = (k : ℝ)) :
     Real.Gamma x * Real.Gamma (-x) = -Real.pi / (x * Real.sin (Real.pi * x)) := by
@@ -165,7 +166,7 @@ private lemma gamma_two_mul_ne_zero_of_neg_half_lt {lam : ℝ} (hlam : -1 / 2 < 
   rw [h0, mul_zero] at h1
   linarith
 
-/-- Closed-form endpoint value `(2.5)` (`\label{PropG1}`) for all `-1/2 < λ` (`λ ≠ 0`):
+/-- Closed-form endpoint value `(2.5)` (`ExpConv-arXiv-Sept2011.tex:259`) for `-1/2 < λ` (`λ ≠ 0`):
 `C_n^λ(1) = Γ(n + 2λ) / (n! Γ(2λ))`. -/
 theorem eval_one_gegenbauerPoly_eq_gamma_of_ne_zero {lam : ℝ} (hlam : -1 / 2 < lam)
     (hne : lam ≠ 0) (n : ℕ) :
@@ -226,7 +227,8 @@ private lemma one_sub_sq_rpow_eq_jacobi_weight {a t : ℝ} (ht : t ∈ Set.Icc (
   rw [show 1 - t ^ 2 = (1 - t) * (1 + t) by ring,
     Real.mul_rpow (sub_nonneg.mpr ht.2) (by linarith [ht.1])]
 
-/-- Full-range off-diagonal orthogonality `(2.3)` (`\label{jacobi_orth}`) for all `-1/2 < λ`. -/
+/-- Full-range off-diagonal orthogonality `(2.3)` (`ExpConv-arXiv-Sept2011.tex:248`) for `-1/2 < λ`.
+-/
 theorem integral_gegenbauerPoly_mul_eq_zero_of_ne_zero {lam : ℝ} (hlam : -1 / 2 < lam)
     {m n : ℕ} (hmn : m ≠ n) :
     ∫ t in (-1 : ℝ)..1,
@@ -250,7 +252,7 @@ theorem integral_gegenbauerPoly_mul_eq_zero_of_ne_zero {lam : ℝ} (hlam : -1 / 
     simp only [cm, cn, one_div]; ring
   rw [hcongr, integral_jacobiPoly_mul_eq_zero (by linarith) (by linarith) hmn, mul_zero]
 
-/-- Full-range squared `L²` norm formula `(2.3)–(2.4)` (`\label{jacobi_orth}`, `\label{gammafd}`)
+/-- Full-range squared `L²` norm formula `(2.3)–(2.4)` (`ExpConv-arXiv-Sept2011.tex:248–254`)
 for all `-1/2 < λ` (`λ ≠ 0`) and `n : ℕ`. -/
 theorem integral_gegenbauerPoly_sq_of_ne_zero {lam : ℝ} (hlam : -1 / 2 < lam) (hne : lam ≠ 0)
     (n : ℕ) :
@@ -344,7 +346,8 @@ theorem integral_gegenbauerPoly_sq_of_ne_zero {lam : ℝ} (hlam : -1 / 2 < lam) 
   rw [hlin, h2pow, mul_div_cancel_left₀ _ two_ne_zero]
 
 /-- Carrier alignment between `Polynomial.gegenbauerNormSq` (`PaperLib`) and the explicit Gamma
-constant `gegenbauerNormConst` (`eq. (2.4)`, `\label{gammafd}`) for `-1/2 < λ`, `λ ≠ 0`. -/
+constant `gegenbauerNormConst` (eq. `(2.4)`, `ExpConv-arXiv-Sept2011.tex:253`) for `-1/2 < λ`, `λ ≠
+0`. -/
 theorem gegenbauerNormSq_eq_gegenbauerNormConst {lam : ℝ} (hlam : -1 / 2 < lam) (hne : lam ≠ 0)
     (n : ℕ) :
     Polynomial.gegenbauerNormSq lam n = gegenbauerNormConst lam n := by
@@ -355,13 +358,14 @@ end FullRangeOrthogonality
 
 section ChebyshevAndNormalizedMaxError
 
-/-- Identity `(3.5)` (`\label{chebform}`) for natural degrees:
+/-- Identity `(3.5)` (`ExpConv-arXiv-Sept2011.tex:444`) for natural degrees:
 `T_n(z) = (w^n + w^{-n}) / 2` where `z = (w + w⁻¹) / 2` and `w ≠ 0`. -/
 theorem eval_chebyshevT_joukowsky_nat (n : ℕ) {w : ℂ} (hw : w ≠ 0) :
     (Polynomial.Chebyshev.T ℂ (n : ℤ)).eval (Complex.joukowsky w) = (w ^ n + (w ^ n)⁻¹) / 2 := by
   simpa only [zpow_natCast, zpow_neg] using Complex.eval_chebyshevT_joukowsky hw (n : ℤ)
 
-/-- Normalized maximum asymptotic error `E_n(ρ; λ)` defined in `(3.26)` (`\label{maxerrbnd}`):
+/-- Normalized maximum asymptotic error `E_n(ρ; λ)` defined in `(3.26)`
+(`ExpConv-arXiv-Sept2011.tex:736`):
 `A(ρ, λ)⁻¹ * sSup {‖(1 - w^{-2})^{-λ} - C_n^λ(J(w)) / (g_n^λ w^n)‖ | ‖w‖ = ρ}`. -/
 @[expose] noncomputable def gegenbauerNormalizedMaxError (ρ lam : ℝ) (n : ℕ) : ℝ :=
   (gegenbauerAsymptoticConst ρ lam)⁻¹ *
@@ -633,7 +637,7 @@ theorem cauchy_iteratedDeriv_bernsteinEllipse {ρ : ℝ} (hρ : 1 < ρ) {U : Set
     rw [inv_pow, div_eq_mul_inv]
   rw [hint_eq]; ring
 
-/-- Cauchy analyticity derivative growth estimate `(2.14)` (`\label{Anconnet}`):
+/-- Cauchy analyticity derivative growth estimate `(2.14)` (`ExpConv-arXiv-Sept2011.tex:332`):
 for `u` holomorphic on an open neighborhood of `closure (bernsteinEllipse ρ)` with
 `‖u z‖ ≤ M_ρ` on `∂E_ρ`, every `m : ℕ` and `x₀ ∈ [-1, 1]` satisfy
 `‖u^{(m)}(x₀)‖ / m! ≤ M_ρ * L(E_ρ) / (2π δ_ρ^{m+1}) ≤ M_ρ * √(ρ^2 + ρ^{-2}) / (2 δ_ρ^{m+1})`. -/

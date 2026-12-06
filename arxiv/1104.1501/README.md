@@ -20,12 +20,11 @@ Lean 4 formalization of the mathematical definitions, theorems, corollaries, and
 - **Disclaimer of Warranties**: The original paper is provided under `CC BY 3.0` without warranties
   of any kind (see Sections 5–6 of
   [https://creativecommons.org/licenses/by/3.0/legalcode](https://creativecommons.org/licenses/by/3.0/legalcode)).
-- **Modifications / Adaptation Notice**: `Papers/arxiv_1104_1501.lean`, the submodules under
-  `Papers/arxiv_1104_1501/`, and `README.md` constitute an AI-generated Lean 4
-  formalization adapted from `arXiv:1104.1501v1`; mathematical definitions, statements, and proofs
-  have been translated into Lean 4, with statement discrepancies documented and repaired in
-  `## Formalization Notes`. No endorsement by or affiliation with the original authors or copyright
-  holders is implied.
+- **Modifications / Adaptation Notice**: The modules under `Papers/arxiv_1104_1501/` and
+  `README.md` constitute an AI-generated Lean 4 formalization adapted from `arXiv:1104.1501v1`;
+  mathematical definitions, statements, and proofs have been translated into Lean 4, with statement
+  discrepancies documented and repaired in `## Formalization Notes`. No endorsement by or affiliation
+  with the original authors or copyright holders is implied.
 
 ## Formalization Notes
 
@@ -235,7 +234,9 @@ standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`):
      G_{12}$.
    - Complex partial differential equations for the kernel $\phi(x, t; \alpha) =
      \left(\frac{2t}{e^t + 1}\right)^\alpha e^{xt}$ (`deriv_genocchiKernelPhi_left`,
-     `pde_genocchiKernelPhi`), sharp characterization of Maclaurin series existence on $(0, r)$ by
+     `pde_genocchiKernelPhi_slitPlane` on the full complex slit-plane domain
+     $\frac{2t}{e^t + 1} \in \mathbb{C} \setminus (-\infty, 0]$, and `pde_genocchiKernelPhi` on
+     real $t > 0$), sharp characterization of Maclaurin series existence on $(0, r)$ by
      $\alpha \in \mathbb{N}_0$ (`exists_hasSum_genocchiKernelPhi_iff_mem_range_natCast`), complex
      analytic convergence of higher-order Apostol–Genocchi generating series
      (`exists_pos_hasSum_apostolGenocchi`, `hasSum_apostolGenocchi_one`), and the
@@ -272,12 +273,14 @@ standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`):
 
 Routine domain and index guards left tacit in the paper — such as $c \neq 1$ when dividing by
 $\ln c$ in Theorem 3.3, Eq. (7), $\ell \le n$ when writing $\frac{n!}{(n - \ell)!}$ in Theorem 3.3,
-Eq. (6) (alongside an unconditional `Nat.descFactorial` formulation), $t \neq 0$ and $e^t + 1 \neq 0$ on
-the complex kernel $\phi(x, t; \alpha)$, $a \neq b \vee \lambda \neq -1$ on the $(a, b, c)$
+Eq. (6) (alongside an unconditional `Nat.descFactorial` formulation), $t \neq 0$ and $e^t + 1 \neq 0$
+plus the principal-branch slit-plane condition on the complex kernel $\phi(x, t; \alpha)$
+(`pde_genocchiKernelPhi_slitPlane`), $a \neq b \vee \lambda \neq -1$ on the $(a, b, c)$
 derivative recurrence of Remark 3.4, $a \neq 0$ and $b \neq 0$ when dividing by $ab$ in
-${}_{H}G_n(a, b; \lambda)$, and obvious dummy-index normalizations — are made explicit directly in
-the Lean signatures. Differences from the source statements in `arXiv:1104.1501v1` (non-natural orders
-$\alpha \notin \mathbb{N}_0$, omitted intermediate multinomial weight slices for $l \ge 2$ in
+${}_{H}G_n(a, b; \lambda)$, and obvious dummy-index normalizations (including $n$ for the
+right-hand index $k$ in Theorem 3.3, Eq. (5) on `main.tex:616`) — are made explicit directly in
+the Lean signatures. Differences from the source statements in `arXiv:1104.1501v1` (non-natural
+orders $\alpha \notin \mathbb{N}_0$, omitted intermediate multinomial weight slices for $l \ge 2$ in
 Theorems 2.9 and 2.13, the factor of $1/2$ in Remark 3.4, the shifted index $G_{n-k+1}(x)$ in
 Remark 3.5, and the $n!$ normalization in Theorem 4.1) are documented with compiling
 counterexamples and adjusted formulations in `## Formalization Notes`.
@@ -291,4 +294,3 @@ counterexamples and adjusted formulations in `## Formalization Notes`.
 | Section 1 (`lines 278–289`) & Section 2 (`lines 290–548`) | `Papers/arxiv_1104_1501/Multiplication.lean` | Multiple alternating sums $Z_k^{(l)}(m; \lambda)$, Theorems 2.1, 2.4, 2.7, 2.9, 2.13, 2.15, Corollaries 2.2, 2.3, 2.5, 2.6, 2.8, 2.10–2.12, 2.14, and counterexamples |
 | Section 1 (`lines 192–227`) & Section 3 (`lines 549–661`) | `Papers/arxiv_1104_1501/GeneralizedAbc.lean` | Generalized $(a, b, c)$-Bernoulli, $(a, b)$-Euler, and $(a, b, c)$-Apostol–Genocchi series, Theorems 3.1–3.3, Remarks 3.4–3.5, and counterexamples |
 | Section 1 (`lines 232–276`) & Section 4 (`lines 662–702`) | `Papers/arxiv_1104_1501/TwoVariable.lean` | Analytic Apostol–Genocchi convergence, quadratic-exponential ${}_{H}G_n$, two-variable Hermite–Apostol–Genocchi polynomials, Theorem 4.1, and Remark 4.2 |
-| Paper umbrella | `Papers/arxiv_1104_1501.lean` | Top-level re-export of all paper modules |

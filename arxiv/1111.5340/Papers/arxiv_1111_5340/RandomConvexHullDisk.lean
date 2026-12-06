@@ -25,8 +25,8 @@ import Mathlib.Tactic.Ring
 
 This module proves the origin-inclusion probability bound, the concentric-ring sector tiling of
 the unit disk, the expected area lower bound `π - O(n^{-2/3})`, and **Theorem 2.3**
-(`theorem:area`, `main.tex:387-393`): the expected number of vertices of the convex hull of `n`
-points chosen uniformly and independently from the unit disk is `O(n^{1/3})`.
+(`main.tex:387-393`): the expected number of vertices of the convex hull of `n` points chosen
+uniformly and independently from the unit disk is `O(n^{1/3})`.
 
 ## Main results
 
@@ -36,7 +36,7 @@ points chosen uniformly and independently from the unit disk is `O(n^{1/3})`.
   `unitDisk`.
 * `expectedConvexHullArea_unitDisk_ge`: expected area of `CH(N)` is at least
   `(1 - 1500 * n ^ (-2 / 3)) * π`.
-* `theorem_area`: **Theorem 2.3** (`theorem:area`, `main.tex:387-393`).
+* `theorem_area`: **Theorem 2.3** (`main.tex:387-393`).
 -/
 
 public section
@@ -972,7 +972,7 @@ theorem expectedConvexHullArea_unitDisk_ge (n : ℕ) :
         mul_le_mul_of_nonneg_right (by linarith) Real.pi_pos.le
       exact hfinal.trans (hcube.trans harea_mono)
 
-/-- **Theorem 2.3** (`theorem:area`, `main.tex:387-393`):
+/-- **Theorem 2.3** (`main.tex:387-393`):
 The expected number of vertices of the convex hull of `n` points chosen uniformly and independently
 from the unit disk is `O(n^{1/3})`. -/
 theorem theorem_area :

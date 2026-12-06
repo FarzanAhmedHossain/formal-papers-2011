@@ -17,49 +17,51 @@ public import Papers.arxiv_1109_5509.PointwiseBounds
 import PaperLib.Analysis.OrthogonalPolynomials.Jacobi
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.Topology.Algebra.Polynomial
+import Papers.arxiv_1109_5509.HermiteContour
 
 /-!
 # Pointwise Interior Bounds and Gegenbauer–Gauss-Type Quadrature Errors
 
-Formalizes Remarks 4.1 (`\label{ptwisecom}`, eqs. `(4.8)–(4.9)`), 4.3 (`\label{GGLrem}` interior
-pointwise estimate), and Section 4.3 quadrature error analysis (`\label{formulass}`,
-`\label{formulaerr}`, eqs. `(4.24)–(4.25)`) of Xie, Wang, and Zhao (`arXiv:1109.5509`) under
+Formalizes Remarks 4.1 (eqs. `(4.8)–(4.9)`), 4.3 (interior pointwise estimate),
+and Section 4.3 quadrature error analysis (eqs. `(4.24)–(4.25)`) of Xie, Wang, and Zhao
+(`arXiv:1109.5509`) under
 standard Lean axioms.
 
 ## Main declarations
 
-* `Papers.«arxiv-1109.5509».abs_gegenbauerPoly_eval_le_pointwise`:
+* `Papers.arxiv_1109_5509.abs_gegenbauerPoly_eval_le_pointwise`:
   interior pointwise Gegenbauer bound `(4.8)` (`0 < λ`, `|x| < 1`).
-* `Papers.«arxiv-1109.5509».gegenbauerGaussInterp_error_pointwise`,
-  `Papers.«arxiv-1109.5509».gegenbauerGaussInterp_error_pointwise_eventually`,
-  `Papers.«arxiv-1109.5509».gegenbauerGaussInterp_error_pointwise_const`:
+* `Papers.arxiv_1109_5509.gegenbauerGaussInterp_error_pointwise`,
+  `Papers.arxiv_1109_5509.gegenbauerGaussInterp_error_pointwise_eventually`,
+  `Papers.arxiv_1109_5509.gegenbauerGaussInterp_error_pointwise_const`:
   interior pointwise Gegenbauer–Gauss interpolation bounds `(4.9)`.
-* `Papers.«arxiv-1109.5509».gegenbauerGaussLobattoInterp_error_pointwise`,
-  `Papers.«arxiv-1109.5509».gegenbauerGaussLobattoInterp_error_pointwise_eventually`:
+* `Papers.arxiv_1109_5509.gegenbauerGaussLobattoInterp_error_pointwise`,
+  `Papers.arxiv_1109_5509.gegenbauerGaussLobattoInterp_error_pointwise_eventually`:
   interior pointwise Gegenbauer–Gauss–Lobatto interpolation bounds (Remark 4.3).
-* `Papers.«arxiv-1109.5509».gegenbauerQuadWeight`,
-  `Papers.«arxiv-1109.5509».gegenbauerGaussWeight`,
-  `Papers.«arxiv-1109.5509».gegenbauerGaussLobattoWeight`,
-  `Papers.«arxiv-1109.5509».gegenbauerGaussQuad_eq_sum`,
-  `Papers.«arxiv-1109.5509».gegenbauerGaussLobattoQuad_eq_sum`:
+* `Papers.arxiv_1109_5509.gegenbauerQuadWeight`,
+  `Papers.arxiv_1109_5509.gegenbauerGaussWeight`,
+  `Papers.arxiv_1109_5509.gegenbauerGaussLobattoWeight`,
+  `Papers.arxiv_1109_5509.gegenbauerGaussQuad_eq_sum`,
+  `Papers.arxiv_1109_5509.gegenbauerGaussLobattoQuad_eq_sum`:
   interpolatory quadrature weight representations `(4.24)`.
-* `Papers.«arxiv-1109.5509».integral_one_sub_sq_rpow_eq_gegenbauerNormConst_zero`,
-  `Papers.«arxiv-1109.5509».abs_integral_sub_mul_weight_le_normConst_zero`,
-  `Papers.«arxiv-1109.5509».gegenbauerGaussQuad_error_pos`,
-  `Papers.«arxiv-1109.5509».gegenbauerGaussQuad_error_neg`,
-  `Papers.«arxiv-1109.5509».gegenbauerGaussLobattoQuad_error`:
+* `Papers.arxiv_1109_5509.integral_one_sub_sq_rpow_eq_gegenbauerNormConst_zero`,
+  `Papers.arxiv_1109_5509.abs_integral_sub_mul_weight_le_normConst_zero`,
+  `Papers.arxiv_1109_5509.gegenbauerGaussQuad_error_pos`,
+  `Papers.arxiv_1109_5509.gegenbauerGaussQuad_error_neg`,
+  `Papers.arxiv_1109_5509.gegenbauerGaussLobattoQuad_error`:
   quadrature error bound `(4.25)` and exponential convergence corollaries.
 
 ## Source correspondence
 
 * `ExpConv-arXiv-Sept2011.tex` (`arXiv:1109.5509`):
-  - `\label{ptwisecom}`, `\label{pointmax}`, `\label{pintgauss}` (`eqs. (4.8)–(4.9)`):
+  - Remark 4.1 (`eqs. (4.8)–(4.9)`, `ExpConv-arXiv-Sept2011.tex:967–975`):
     `abs_gegenbauerPoly_eval_le_pointwise`, `gegenbauerGaussInterp_error_pointwise`,
     `gegenbauerGaussInterp_error_pointwise_eventually`,
     `gegenbauerGaussInterp_error_pointwise_const`.
-  - `\label{GGLrem}`: `gegenbauerGaussLobattoInterp_error_pointwise`,
+  - Remark 4.3 (`ExpConv-arXiv-Sept2011.tex:1150–1152`):
+    `gegenbauerGaussLobattoInterp_error_pointwise`,
     `gegenbauerGaussLobattoInterp_error_pointwise_eventually`.
-  - `\label{formulass}`, `\label{formulaerr}` (`eqs. (4.24)–(4.25)`):
+  - Section 4.3 (`eqs. (4.24)–(4.25)`, `ExpConv-arXiv-Sept2011.tex:1159–1168`):
     `gegenbauerGaussQuad_eq_sum`, `gegenbauerGaussLobattoQuad_eq_sum`,
     `abs_integral_sub_mul_weight_le_normConst_zero`, `gegenbauerGaussQuad_error_pos`,
     `gegenbauerGaussQuad_error_neg`, `gegenbauerGaussLobattoQuad_error`.
@@ -229,7 +231,7 @@ end Helpers
 
 section Remark41Pointwise
 
-/-- **Remark 4.1 pointwise Gegenbauer bound** (`\label{ptwisecom}`, eq. `(4.8)` `\label{pointmax}`):
+/-- **Remark 4.1 pointwise Gegenbauer bound** (eq. `(4.8)`, `ExpConv-arXiv-Sept2011.tex:967–970`):
 for `0 < λ`, there is a positive sequence `c n → 1` such that for all `n ≥ 1` and `x ∈ (-1, 1)`,
 `|C_{n+1}^λ(x)| ≤ c n * (2^{1 - λ} √(e(2 + √2 λ)) / Γ(λ)) n^{λ - 1} (1 - x^2)^{-λ/2}`. -/
 theorem abs_gegenbauerPoly_eval_le_pointwise {lam : ℝ} (hlam : 0 < lam) :
@@ -318,8 +320,9 @@ theorem abs_gegenbauerPoly_eval_le_pointwise {lam : ℝ} (hlam : 0 < lam) :
     exact hw
   exact abs_le.mpr (abs_le_of_sq_le_sq' hsq_le hRhs_nn)
 
-/-- **Remark 4.1 pointwise Gegenbauer–Gauss error** (`\label{ptwisecom}`, eq. `(4.9)`
-`\label{pintgauss}`, `c ≅ 1` sequence form): for `ρ > 1` and `λ > 0`, there is a positive sequence
+/-- **Remark 4.1 pointwise Gegenbauer–Gauss error** (eq. `(4.9)`,
+`ExpConv-arXiv-Sept2011.tex:967–975`, `c ≅ 1` sequence form): for `ρ > 1` and `λ > 0`, there is a
+positive sequence
 `c n → 1` independent of `u`, `M_ρ`, and `x` such that for all `n ≥ 1` and `x ∈ (-1, 1)`,
 `|(u - I_n u)(x)| ≤ c n * D(ρ, λ, M_ρ) * (1 - x^2)^{-λ/2} / ρ^n`. -/
 theorem gegenbauerGaussInterp_error_pointwise {ρ lam : ℝ} (hρ : 1 < ρ) (hlam : 0 < lam) :
@@ -394,7 +397,8 @@ theorem gegenbauerGaussInterp_error_pointwise {ρ lam : ℝ} (hρ : 1 < ρ) (hla
     _ = (c_pt n / B n) * _ := hident
     _ ≤ _ := (mul_le_mul_of_nonneg_right (hAB n hn) hfac_nn).trans_eq (by ring)
 
-/-- **Remark 4.1 pointwise Gegenbauer–Gauss error** (`\label{pintgauss}`, eq. `(4.9)`,
+/-- **Remark 4.1 pointwise Gegenbauer–Gauss error** (eq. `(4.9)`,
+`ExpConv-arXiv-Sept2011.tex:967–975`,
 asymptotic `1 + η` form). -/
 theorem gegenbauerGaussInterp_error_pointwise_eventually {ρ lam η : ℝ} (hρ : 1 < ρ)
     (hlam : 0 < lam) (hη : 0 < η) :
@@ -431,7 +435,8 @@ theorem gegenbauerGaussInterp_error_pointwise_eventually {ρ lam η : ℝ} (hρ 
           ((1 - x ^ 2) ^ (-lam / 2) / ρ ^ n)) := mul_le_mul_of_nonneg_right hcn hfac_nn
     _ = _ := by ring
 
-/-- **Remark 4.1 pointwise Gegenbauer–Gauss error** (`\label{pintgauss}`, eq. `(4.9)`,
+/-- **Remark 4.1 pointwise Gegenbauer–Gauss error** (eq. `(4.9)`,
+`ExpConv-arXiv-Sept2011.tex:967–975`,
 global constant `D(ρ, λ)` form valid for all `n ≥ 1` and `|x| < 1`). -/
 theorem gegenbauerGaussInterp_error_pointwise_const {ρ lam : ℝ} (hρ : 1 < ρ) (hlam : 0 < lam) :
     ∃ D > 0,
@@ -478,7 +483,8 @@ end Remark41Pointwise
 
 section Remark43Pointwise
 
-/-- **Remark 4.3 pointwise interior Gegenbauer–Gauss–Lobatto error** (`\label{GGLrem}`):
+/-- **Remark 4.3 pointwise interior Gegenbauer–Gauss–Lobatto error**
+(`ExpConv-arXiv-Sept2011.tex:1150–1152`):
 for `ρ > 1` and `-1/2 < λ`, there is a positive sequence `c n → 1` independent of `u`, `M_ρ`, and
 `x` such that for all `n ≥ 1` and `x ∈ (-1, 1)`,
 `|(u - I_n^{GGL} u)(x)| ≤ c n * D_GGL(ρ, λ, M_ρ) * (1 - x^2)^{(1 - λ)/2} / ρ^n`. -/
@@ -688,7 +694,8 @@ theorem gegenbauerGaussLobattoInterp_error_pointwise {ρ lam : ℝ} (hρ : 1 < �
         refine (mul_le_mul_of_nonneg_right (hAB n hn3') hfac_nn).trans_eq ?_
         dsimp [K_base]; ring
 
-/-- **Remark 4.3 pointwise interior Gegenbauer–Gauss–Lobatto error** (`\label{GGLrem}`,
+/-- **Remark 4.3 pointwise interior Gegenbauer–Gauss–Lobatto error**
+(`ExpConv-arXiv-Sept2011.tex:1150`,
 asymptotic `1 + η` form). -/
 theorem gegenbauerGaussLobattoInterp_error_pointwise_eventually {ρ lam η : ℝ} (hρ : 1 < ρ)
     (hlam : -1 / 2 < lam) (hη : 0 < η) :
@@ -815,7 +822,8 @@ private theorem intervalIntegral_lagrange_mul_weight {lam : ℝ} (hlam : -1 / 2 
   refine intervalIntegral.integral_congr fun t _ ↦ ?_
   ring
 
-/-- **Gegenbauer–Gauss quadrature weight sum representation** (`(4.24)` `\label{formulass}`):
+/-- **Gegenbauer–Gauss quadrature weight sum representation** (eq. `(4.24)`,
+`ExpConv-arXiv-Sept2011.tex:1159`):
 `∫_{-1}^1 (I_n u)(x) (1 - x^2)^{λ - 1/2} dx = ∑_{j=0}^n u(x_j) ω_j` for all `-1/2 < λ`. -/
 theorem gegenbauerGaussQuad_eq_sum {lam : ℝ} (hlam : -1 / 2 < lam) (n : ℕ) (u : ℝ → ℝ) :
     gegenbauerGaussQuad lam n u =
@@ -823,8 +831,8 @@ theorem gegenbauerGaussQuad_eq_sum {lam : ℝ} (hlam : -1 / 2 < lam) (n : ℕ) (
   rw [gegenbauerGaussQuad_def, gegenbauerGaussInterp_def]
   exact intervalIntegral_lagrange_mul_weight hlam (gegenbauerGaussNodes lam n) u
 
-/-- **Gegenbauer–Gauss–Lobatto quadrature weight sum representation** (`(4.24)`
-`\label{formulass}`):
+/-- **Gegenbauer–Gauss–Lobatto quadrature weight sum representation** (eq. `(4.24)`,
+`ExpConv-arXiv-Sept2011.tex:1159`):
 `∫_{-1}^1 (I_n u)(x) (1 - x^2)^{λ - 1/2} dx = ∑_{j=0}^n u(x_j) ω_j` for all `-1/2 < λ`. -/
 theorem gegenbauerGaussLobattoQuad_eq_sum {lam : ℝ} (hlam : -1 / 2 < lam) (n : ℕ) (u : ℝ → ℝ) :
     gegenbauerGaussLobattoQuad lam n u =
@@ -850,7 +858,8 @@ theorem integral_one_sub_sq_rpow_neg_half :
     ← Real.mul_rpow (sub_nonneg.mpr hx.2) (by linarith [hx.1]),
     show (1 - x) * (1 + x) = 1 - x ^ 2 by ring]
 
-/-- **General quadrature error bound** (`(4.25)` `\label{formulaerr}`): for `-1/2 < λ` (`λ ≠ 0`),
+/-- **General quadrature error bound** (eq. `(4.25)`, `ExpConv-arXiv-Sept2011.tex:1165`): for `-1/2
+< λ` (`λ ≠ 0`),
 continuous `f` on `[-1, 1]`, and `P : ℝ[X]` with `|f x - P(x)| ≤ M` on `[-1, 1]`,
 `|∫_{-1}^1 (f(x) - P(x)) (1 - x^2)^{λ - 1/2} dx| ≤ h_0^λ * M`. -/
 theorem abs_integral_sub_mul_weight_le_normConst_zero {lam M : ℝ} (hlam : -1 / 2 < lam)
@@ -891,6 +900,22 @@ theorem abs_integral_sub_mul_weight_le_normConst_zero {lam M : ℝ} (hlam : -1 /
   rwa [← intervalIntegral.integral_sub hint_f hint_P,
     intervalIntegral.integral_congr fun x _ ↦ (sub_mul _ _ _).symm]
 
+private lemma quad_error_of_interp_error {ρ lam : ℝ} (hρ : 1 < ρ) (hlam : -1 / 2 < lam)
+    (hne : lam ≠ 0) (I_n : ℕ → (ℝ → ℝ) → ℝ[X]) {E : ℝ} {U : Set ℂ} {u : ℂ → ℂ}
+    (hρU : closure (bernsteinEllipse ρ) ⊆ U) (hu : DifferentiableOn ℂ u U) (n : ℕ)
+    (hinterp : ∀ x ∈ Icc (-1 : ℝ) 1,
+      |(u (x : ℂ)).re - (I_n n (fun t ↦ (u t).re)).eval x| ≤ E) :
+    |(∫ x in (-1 : ℝ)..1, (u (x : ℂ)).re * (1 - x ^ 2) ^ (lam - 1 / 2)) -
+      ∫ x in (-1 : ℝ)..1,
+        (I_n n (fun t ↦ (u t).re)).eval x * (1 - x ^ 2) ^ (lam - 1 / 2)| ≤
+      gegenbauerNormConst lam 0 * E := by
+  have hu_cont : ContinuousOn (fun x : ℝ ↦ (u (x : ℂ)).re) (Icc (-1 : ℝ) 1) := by
+    refine Complex.continuous_re.comp_continuousOn ?_
+    exact hu.continuousOn.comp continuous_ofReal.continuousOn fun x hx ↦
+      hρU (subset_closure (ofReal_Icc_subset_bernsteinEllipse hρ ⟨x, hx, rfl⟩))
+  exact (abs_integral_sub_mul_weight_le_normConst_zero hlam hne hu_cont
+    (I_n n (fun t ↦ (u t).re)) hinterp).2
+
 /-- **Gegenbauer–Gauss quadrature exponential convergence (`0 < λ`)** (Section 4.3,
 combining `(4.25)` with Theorem 4.1(i)). -/
 theorem gegenbauerGaussQuad_error_pos {ρ lam : ℝ} (hρ : 1 < ρ) (hlam : 0 < lam) :
@@ -908,20 +933,18 @@ theorem gegenbauerGaussQuad_error_pos {ρ lam : ℝ} (hρ : 1 < ρ) (hlam : 0 < 
                 ((n : ℝ) ^ lam / ρ ^ n)) := by
   obtain ⟨c, hc_pos, hc_lim, hinterp⟩ := gegenbauerGaussInterp_error_pos hρ hlam
   refine ⟨c, hc_pos, hc_lim, fun {U M_ρ u} hU hρU hu hu_real hM_ρ hu_ub n hn ↦ ?_⟩
-  have hu_cont : ContinuousOn (fun x : ℝ ↦ (u (x : ℂ)).re) (Icc (-1 : ℝ) 1) := by
-    refine Complex.continuous_re.comp_continuousOn ?_
-    exact hu.continuousOn.comp continuous_ofReal.continuousOn fun x hx ↦
-      hρU (subset_closure (ofReal_Icc_subset_bernsteinEllipse hρ ⟨x, hx, rfl⟩))
   rw [gegenbauerGaussQuad_def]
-  exact (abs_integral_sub_mul_weight_le_normConst_zero (by linarith) hlam.ne' hu_cont
-    (gegenbauerGaussInterp lam n (fun t ↦ (u t).re))
-    (fun x hx ↦ hinterp hU hρU hu hu_real hM_ρ hu_ub n hn x hx)).2
+  exact quad_error_of_interp_error hρ (by linarith) hlam.ne' _ hρU hu n
+    fun x hx ↦ hinterp hU hρU hu hu_real hM_ρ hu_ub n hn x hx
 
 /-- **Gegenbauer–Gauss quadrature exponential convergence (`-1/2 < λ < 0`)** (Section 4.3,
-combining `(4.25)` with Theorem 4.1(ii)). -/
+combining `(4.25)` with Theorem 4.1(ii), parameterized by a `ρ`-independent constant `D > 0`
+satisfying Szegő's bound `(2.7)` on `[-1, 1]`). -/
 theorem gegenbauerGaussQuad_error_neg {ρ lam : ℝ} (hρ : 1 < ρ)
-    (hlam1 : -1 / 2 < lam) (hlam2 : lam < 0) :
-    ∃ D > 0, ∃ c : ℕ → ℝ, (∀ n, 0 < c n) ∧ Tendsto c atTop (𝓝 1) ∧
+    (hlam1 : -1 / 2 < lam) (hlam2 : lam < 0) (D : ℝ) (hD_pos : 0 < D)
+    (hD : ∀ n : ℕ, 1 ≤ n → ∀ x ∈ Icc (-1 : ℝ) 1,
+      |(gegenbauerPoly ℝ lam n).eval x| ≤ D * (n : ℝ) ^ (lam - 1)) :
+    ∃ c : ℕ → ℝ, (∀ n, 0 < c n) ∧ Tendsto c atTop (𝓝 1) ∧
       ∀ {U : Set ℂ} {M_ρ : ℝ} {u : ℂ → ℂ},
         IsOpen U → closure (bernsteinEllipse ρ) ⊆ U →
         DifferentiableOn ℂ u U → (∀ t ∈ Icc (-1 : ℝ) 1, (u t).im = 0) →
@@ -932,16 +955,12 @@ theorem gegenbauerGaussQuad_error_neg {ρ lam : ℝ} (hρ : 1 < ρ)
             gegenbauerNormConst lam 0 *
               (c n * (D * |Real.Gamma lam| * M_ρ * Real.sqrt (ρ ^ 2 + ρ⁻¹ ^ 2) /
                 ((ρ - 1) ^ 2 * (1 - ρ⁻¹ ^ 2) ^ (-lam))) / ρ ^ n) := by
-  obtain ⟨D, hD, c, hc_pos, hc_lim, hinterp⟩ := gegenbauerGaussInterp_error_neg hρ hlam1 hlam2
-  refine ⟨D, hD, c, hc_pos, hc_lim, fun {U M_ρ u} hU hρU hu hu_real hM_ρ hu_ub n hn ↦ ?_⟩
-  have hu_cont : ContinuousOn (fun x : ℝ ↦ (u (x : ℂ)).re) (Icc (-1 : ℝ) 1) := by
-    refine Complex.continuous_re.comp_continuousOn ?_
-    exact hu.continuousOn.comp continuous_ofReal.continuousOn fun x hx ↦
-      hρU (subset_closure (ofReal_Icc_subset_bernsteinEllipse hρ ⟨x, hx, rfl⟩))
+  obtain ⟨c, hc_pos, hc_lim, hinterp⟩ :=
+    gegenbauerGaussInterp_error_neg hρ hlam1 hlam2 D hD_pos hD
+  refine ⟨c, hc_pos, hc_lim, fun {U M_ρ u} hU hρU hu hu_real hM_ρ hu_ub n hn ↦ ?_⟩
   rw [gegenbauerGaussQuad_def]
-  exact (abs_integral_sub_mul_weight_le_normConst_zero hlam1 hlam2.ne hu_cont
-    (gegenbauerGaussInterp lam n (fun t ↦ (u t).re))
-    (fun x hx ↦ hinterp hU hρU hu hu_real hM_ρ hu_ub n hn x hx)).2
+  exact quad_error_of_interp_error hρ hlam1 hlam2.ne _ hρU hu n
+    fun x hx ↦ hinterp hU hρU hu hu_real hM_ρ hu_ub n hn x hx
 
 /-- **Gegenbauer–Gauss–Lobatto quadrature exponential convergence** (Section 4.3, combining
 `(4.25)` with Theorem 4.3(a)). -/
@@ -962,14 +981,9 @@ theorem gegenbauerGaussLobattoQuad_error {ρ lam : ℝ} (hρ : 1 < ρ)
                 ((n : ℝ) ^ (lam + 1) / ρ ^ n)) := by
   obtain ⟨c, hc_pos, hc_lim, hinterp⟩ := gegenbauerGaussLobattoInterp_error hρ hlam
   refine ⟨c, hc_pos, hc_lim, fun {U M_ρ u} hU hρU hu hu_real hM_ρ hu_ub n hn ↦ ?_⟩
-  have hu_cont : ContinuousOn (fun x : ℝ ↦ (u (x : ℂ)).re) (Icc (-1 : ℝ) 1) := by
-    refine Complex.continuous_re.comp_continuousOn ?_
-    exact hu.continuousOn.comp continuous_ofReal.continuousOn fun x hx ↦
-      hρU (subset_closure (ofReal_Icc_subset_bernsteinEllipse hρ ⟨x, hx, rfl⟩))
   rw [gegenbauerGaussLobattoQuad_def]
-  exact (abs_integral_sub_mul_weight_le_normConst_zero hlam hne hu_cont
-    (gegenbauerGaussLobattoInterp lam n (fun t ↦ (u t).re))
-    (fun x hx ↦ hinterp hU hρU hu hu_real hM_ρ hu_ub n hn x hx)).2
+  exact quad_error_of_interp_error hρ hlam hne _ hρU hu n
+    fun x hx ↦ hinterp hU hρU hu hu_real hM_ρ hu_ub n hn x hx
 
 end Section43Quadrature
 

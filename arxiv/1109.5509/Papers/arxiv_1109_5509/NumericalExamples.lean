@@ -22,39 +22,39 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 # Section 4.4 Examples and Errata Counterexamples
 
 Formalizes the analytic test functions and exact Bernstein ellipse domains/bounds of Section 4.4
-(Examples 1 and 2, `\label{test1}`, `\label{achoos}`, `\label{test2}`, equations `(4.26)–(4.28)`)
+(Examples 1 and 2, equations `(4.26)–(4.28)`, `ExpConv-arXiv-Sept2011.tex:1177–1205`)
 of Xie, Wang, and Zhao (`arXiv:1109.5509`), instantiating Theorems 4.1, 4.2, and 4.3, together with
 explicit compiling counterexamples for the mathematical discrepancies documented in
 `README.md#formalization-notes`.
 
 ## Main declarations
 
-* `Papers.«arxiv-1109.5509».example1Fun`, `Papers.«arxiv-1109.5509».example2Fun`:
+* `Papers.arxiv_1109_5509.example1Fun`, `Papers.arxiv_1109_5509.example2Fun`:
   Section 4.4 test functions `(z^2 + 1)⁻¹` (`(4.26)`) and `((z^2 + 1)^2)⁻¹` (`(4.28)`).
-* `Papers.«arxiv-1109.5509».bernsteinSemiMinor_lt_one_iff`,
-  `Papers.«arxiv-1109.5509».closure_bernsteinEllipse_subset_compl_sq_add_one`:
-  analyticity ellipse condition `1 < ρ < 1 + √2` (`(4.27)` `\label{achoos}`).
-* `Papers.«arxiv-1109.5509».norm_example1Fun_le_on_boundary`,
-  `Papers.«arxiv-1109.5509».norm_example2Fun_le_on_boundary`:
+* `Papers.arxiv_1109_5509.bernsteinSemiMinor_lt_one_iff`,
+  `Papers.arxiv_1109_5509.closure_bernsteinEllipse_subset_compl_sq_add_one`:
+  analyticity ellipse condition `1 < ρ < 1 + √2` (eq. `(4.27)`, `ExpConv-arXiv-Sept2011.tex:1183`).
+* `Papers.arxiv_1109_5509.norm_example1Fun_le_on_boundary`,
+  `Papers.arxiv_1109_5509.norm_example2Fun_le_on_boundary`:
   sharp boundary maximum-modulus bounds on `∂E_ρ`.
-* `Papers.«arxiv-1109.5509».example1_gegenbauerGaussInterp_deriv_error`,
-  `Papers.«arxiv-1109.5509».example1_gegenbauerGaussLobattoInterp_deriv_error`,
-  `Papers.«arxiv-1109.5509».example2_gegenbauerGaussInterp_deriv_error`,
-  `Papers.«arxiv-1109.5509».example2_gegenbauerGaussLobattoInterp_deriv_error`:
+* `Papers.arxiv_1109_5509.example1_gegenbauerGaussInterp_deriv_error`,
+  `Papers.arxiv_1109_5509.example1_gegenbauerGaussLobattoInterp_deriv_error`,
+  `Papers.arxiv_1109_5509.example2_gegenbauerGaussInterp_deriv_error`,
+  `Papers.arxiv_1109_5509.example2_gegenbauerGaussLobattoInterp_deriv_error`:
   instantiations of Theorems 4.2 and 4.3(b) for Examples 1 and 2.
-* `Papers.«arxiv-1109.5509».erratum_eq_3_25_counterexample`,
-  `Papers.«arxiv-1109.5509».erratum_eq_4_23_counterexample`,
-  `Papers.«arxiv-1109.5509».erratum_remark_A2_constant_counterexample`,
-  `Papers.«arxiv-1109.5509».erratum_propadd1_neg_param_obstruction`:
+* `Papers.arxiv_1109_5509.erratum_eq_3_25_counterexample`,
+  `Papers.arxiv_1109_5509.erratum_eq_4_23_counterexample`,
+  `Papers.arxiv_1109_5509.erratum_remark_A2_constant_counterexample`,
+  `Papers.arxiv_1109_5509.erratum_propadd1_neg_param_obstruction`:
   compiling genuine-carrier counterexamples for `README.md#formalization-notes`.
 
 ## Source correspondence
 
 * `ExpConv-arXiv-Sept2011.tex` (`arXiv:1109.5509`):
-  - `\label{test1}`, `\label{achoos}`, `\label{test2}` (`eqs. (4.26)–(4.28)`): Section 4.4.
-  - `\label{cnlamdaz}` (`eq. (3.25)`), `\label{HermiteSPGGL4}` (`eq. (4.23)`),
-    `\label{propadd1}`, `\label{bestiim}`, `\label{bestiimaa}` (`eqs. (A.3)–(A.4)`):
-    errata counterexamples.
+  - Section 4.4 (`eqs. (4.26)–(4.28)`, `ExpConv-arXiv-Sept2011.tex:1177–1205`): Examples 1 and 2.
+  - Eqs. `(3.25)`, `(4.23)`, `(A.3)–(A.4)`, and Proposition A.1 (`ExpConv-arXiv-Sept2011.tex`):
+    `erratum_eq_3_25_counterexample`, `erratum_eq_4_23_counterexample`,
+    `erratum_remark_A2_constant_counterexample`, `erratum_propadd1_neg_param_obstruction`.
 -/
 
 public section
@@ -68,7 +68,8 @@ namespace Papers.arxiv_1109_5509
 
 section NumericalExamples
 
-/-- Section 4.4 Example 1 (`\label{test1}`, eq. `(4.26)`): `u(z) = (z ^ 2 + 1)⁻¹`. -/
+/-- Section 4.4 Example 1 (eq. `(4.26)`, `ExpConv-arXiv-Sept2011.tex:1178`): `u(z) = (z ^ 2 + 1)⁻¹`.
+-/
 @[expose] def example1Fun (z : ℂ) : ℂ :=
   (z ^ 2 + 1)⁻¹
 
@@ -90,7 +91,8 @@ theorem example1Fun_ofReal_re (t : ℝ) : (example1Fun (t : ℂ)).re = (t ^ 2 + 
     simp [example1Fun_def]
   rw [h, Complex.ofReal_re]
 
-/-- Section 4.4 Example 2 (`\label{test2}`, eq. `(4.28)`): `u(z) = ((z ^ 2 + 1) ^ 2)⁻¹`. -/
+/-- Section 4.4 Example 2 (eq. `(4.28)`, `ExpConv-arXiv-Sept2011.tex:1200`): `u(z) = ((z ^ 2 + 1) ^
+2)⁻¹`. -/
 @[expose] def example2Fun (z : ℂ) : ℂ :=
   ((z ^ 2 + 1) ^ 2)⁻¹
 
@@ -129,7 +131,7 @@ theorem differentiableOn_example2Fun :
   refine (((differentiable_pow 2).add_const 1).pow 2).differentiableOn.inv fun z hz ↦ ?_
   exact pow_ne_zero 2 hz
 
-/-- Admissible ellipse radius criterion (`\label{achoos}`, eq. `(4.27)`):
+/-- Admissible ellipse radius criterion (eq. `(4.27)`, `ExpConv-arXiv-Sept2011.tex:1183`):
 for `1 < ρ`, the minor semi-axis `(ρ - ρ⁻¹) / 2` satisfies `b < 1 ↔ ρ < 1 + √2`. -/
 theorem bernsteinSemiMinor_lt_one_iff {ρ : ℝ} (hρ : 1 < ρ) :
     bernsteinSemiMinor ρ < 1 ↔ ρ < 1 + Real.sqrt 2 := by
@@ -285,7 +287,7 @@ private lemma one_sub_bernsteinSemiMinor_sq_inv_nonneg {ρ : ℝ} (hρ : 1 < ρ)
     0 ≤ (1 - (bernsteinSemiMinor ρ) ^ 2)⁻¹ :=
   inv_nonneg.mpr (bernsteinSemiMinor_bounds hρ hρ2).2.2.le
 
-/-- **Example 1 (`\label{test1}`) Gegenbauer–Gauss interpolation bound** (Theorem 4.1(i)):
+/-- **Example 1 (`eq. (4.26)`) Gegenbauer–Gauss interpolation bound** (Theorem 4.1(i)):
 for `1 < ρ < 1 + √2` and `0 < λ`, the interpolation error for `u(x) = (x^2 + 1)⁻¹` decays with
 `M_ρ = (1 - (bernsteinSemiMinor ρ)^2)⁻¹`. -/
 theorem example1_gegenbauerGaussInterp_error_pos {ρ lam : ℝ} (hρ : 1 < ρ)
@@ -305,7 +307,7 @@ theorem example1_gegenbauerGaussInterp_error_pos {ρ lam : ℝ} (hρ : 1 < ρ)
     (fun z hz ↦ norm_example1Fun_le_on_boundary hρ hρ2 hz) n hn x hx
   simpa only [example1Fun_ofReal_re] using h1
 
-/-- **Example 1 (`\label{test1}`) Gegenbauer–Gauss nodal spectral differentiation bound**
+/-- **Example 1 (`eq. (4.26)`) Gegenbauer–Gauss nodal spectral differentiation bound**
 (Theorem 4.2): for `1 < ρ < 1 + √2` and `-1/2 < λ` (`λ ≠ 0`), nodal derivative errors for
 `u(x) = (x^2 + 1)⁻¹` satisfy `(4.10)` with `M_ρ = (1 - (bernsteinSemiMinor ρ)^2)⁻¹`. -/
 theorem example1_gegenbauerGaussInterp_deriv_error {ρ lam : ℝ} (hρ : 1 < ρ)
@@ -328,7 +330,7 @@ theorem example1_gegenbauerGaussInterp_deriv_error {ρ lam : ℝ} (hρ : 1 < ρ)
     (fun z hz ↦ norm_example1Fun_le_on_boundary hρ hρ2 hz) n hn j
   simpa only [example1Fun_ofReal_re] using h1
 
-/-- **Example 1 (`\label{test1}`) Gegenbauer–Gauss–Lobatto nodal spectral differentiation bound**
+/-- **Example 1 (`eq. (4.26)`) Gegenbauer–Gauss–Lobatto nodal spectral differentiation bound**
 (Theorem 4.3(b)): for `1 < ρ < 1 + √2` and `-1/2 < λ`, nodal derivative errors for
 `u(x) = (x^2 + 1)⁻¹` satisfy `(4.18)` with `M_ρ = (1 - (bernsteinSemiMinor ρ)^2)⁻¹`. -/
 theorem example1_gegenbauerGaussLobattoInterp_deriv_error {ρ lam : ℝ} (hρ : 1 < ρ)
@@ -350,7 +352,7 @@ theorem example1_gegenbauerGaussLobattoInterp_deriv_error {ρ lam : ℝ} (hρ : 
     (fun z hz ↦ norm_example1Fun_le_on_boundary hρ hρ2 hz) n hn j
   simpa only [example1Fun_ofReal_re] using h1
 
-/-- **Example 1 (`\label{test1}`) sharp Gegenbauer–Gauss–Lobatto spectral differentiation bound**
+/-- **Example 1 (`eq. (4.26)`) sharp Gegenbauer–Gauss–Lobatto spectral differentiation bound**
 (`O(n^{λ + 2} / ρ^n)`): reflects the shared `n^{λ + 2} / ρ^n` decay rate across both GG and GGL
 methods observed in Figure 4.1(a)–(b). -/
 theorem example1_gegenbauerGaussLobattoInterp_deriv_error_sharp {ρ lam : ℝ} (hρ : 1 < ρ)
@@ -368,7 +370,7 @@ theorem example1_gegenbauerGaussLobattoInterp_deriv_error_sharp {ρ lam : ℝ} (
     (fun z hz ↦ norm_example1Fun_le_on_boundary hρ hρ2 hz) n hn j
   simpa only [example1Fun_ofReal_re] using h1
 
-/-- **Example 2 (`\label{test2}`) Gegenbauer–Gauss interpolation bound** (Theorem 4.1(i)):
+/-- **Example 2 (`eq. (4.28)`) Gegenbauer–Gauss interpolation bound** (Theorem 4.1(i)):
 for `1 < ρ < 1 + √2` and `0 < λ`, the interpolation error for `u(x) = ((x^2 + 1)^2)⁻¹` decays
 with exponential rate `ρ^{-n}` and `M_ρ = ((1 - (bernsteinSemiMinor ρ)^2)⁻¹)^2`. -/
 theorem example2_gegenbauerGaussInterp_error_pos {ρ lam : ℝ} (hρ : 1 < ρ)
@@ -389,7 +391,7 @@ theorem example2_gegenbauerGaussInterp_error_pos {ρ lam : ℝ} (hρ : 1 < ρ)
     (fun z hz ↦ norm_example2Fun_le_on_boundary hρ hρ2 hz) n hn x hx
   simpa only [example2Fun_ofReal_re] using h1
 
-/-- **Example 2 (`\label{test2}`) Gegenbauer–Gauss nodal spectral differentiation bound**
+/-- **Example 2 (`eq. (4.28)`) Gegenbauer–Gauss nodal spectral differentiation bound**
 (Theorem 4.2): for `1 < ρ < 1 + √2` and `-1/2 < λ` (`λ ≠ 0`), nodal derivative errors for
 `u(x) = ((x^2 + 1)^2)⁻¹` decay at the same exponential rate `n^{λ + 2} / ρ^n` as Example 1. -/
 theorem example2_gegenbauerGaussInterp_deriv_error {ρ lam : ℝ} (hρ : 1 < ρ)
@@ -412,7 +414,7 @@ theorem example2_gegenbauerGaussInterp_deriv_error {ρ lam : ℝ} (hρ : 1 < ρ)
     (fun z hz ↦ norm_example2Fun_le_on_boundary hρ hρ2 hz) n hn j
   simpa only [example2Fun_ofReal_re] using h1
 
-/-- **Example 2 (`\label{test2}`) Gegenbauer–Gauss–Lobatto nodal spectral differentiation bound**
+/-- **Example 2 (`eq. (4.28)`) Gegenbauer–Gauss–Lobatto nodal spectral differentiation bound**
 (Theorem 4.3(b)): for `1 < ρ < 1 + √2` and `-1/2 < λ`, nodal derivative errors for
 `u(x) = ((x^2 + 1)^2)⁻¹` satisfy `(4.18)` with `M_ρ = ((1 - (bernsteinSemiMinor ρ)^2)⁻¹)^2`. -/
 theorem example2_gegenbauerGaussLobattoInterp_deriv_error {ρ lam : ℝ} (hρ : 1 < ρ)
@@ -435,7 +437,7 @@ theorem example2_gegenbauerGaussLobattoInterp_deriv_error {ρ lam : ℝ} (hρ : 
     (fun z hz ↦ norm_example2Fun_le_on_boundary hρ hρ2 hz) n hn j
   simpa only [example2Fun_ofReal_re] using h1
 
-/-- **Example 2 (`\label{test2}`) sharp Gegenbauer–Gauss–Lobatto spectral differentiation bound**
+/-- **Example 2 (`eq. (4.28)`) sharp Gegenbauer–Gauss–Lobatto spectral differentiation bound**
 (`O(n^{λ + 2} / ρ^n)`). -/
 theorem example2_gegenbauerGaussLobattoInterp_deriv_error_sharp {ρ lam : ℝ} (hρ : 1 < ρ)
     (hρ2 : ρ < 1 + Real.sqrt 2) (hlam : -1 / 2 < lam) :
@@ -457,7 +459,7 @@ end NumericalExamples
 
 section ErrataCounterexamples
 
-/-- **Counterexample to Eq. `(3.25)` (`\label{cnlamdaz}`)** as printed on line 721 of
+/-- **Counterexample to Eq. `(3.25)`** as printed on line 721 of
 `ExpConv-arXiv-Sept2011.tex`: at `λ = 1` and `w = 2` (`‖w‖ = 2 > 1`, `z = J(2) ∈ ∂E_2`), the
 ratio `C_n^1(z) / g_n^1` diverges in norm like `(2/3) 2^{n+1}` rather than converging to
 `(1 - w^{-2})^{-1} = 4/3`. (The repaired convergent form dividing by `g_n^λ w^n` is proved in
@@ -499,7 +501,7 @@ theorem erratum_eq_3_25_counterexample :
     exact tendsto_atTop_mono hlb (tendsto_pow_atTop_atTop_of_one_lt one_lt_two)
   exact not_tendsto_atTop_of_tendsto_nhds hnorm hdiv
 
-/-- **Counterexample to Eq. `(4.23)` (`\label{HermiteSPGGL4}`)** on lines 1141–1145 of
+/-- **Counterexample to Eq. `(4.23)`** on lines 1141–1145 of
 `ExpConv-arXiv-Sept2011.tex`: at `λ = 1/2` (and in fact for every `λ > -1/2`),
 `max_{|x|≤1} |[(1 - x^2) C_{n-1}^{λ+1}(x)]'|` grows at most as `O(n^{2λ + 2})`, so its ratio to
 `(2(λ + 1) / Γ(2λ + 4)) n^{2λ + 3}` converges to `0` rather than `1`. -/
@@ -516,7 +518,7 @@ theorem erratum_eq_4_23_counterexample :
   have heq : (0 : ℝ) = 1 := tendsto_nhds_unique h0 h1
   norm_num at heq
 
-/-- **Counterexample to Remark A.2 eqs. `(A.3)` & `(A.4)` (`\label{bestiim}`, `\label{bestiimaa}`)**
+/-- **Counterexample to Remark A.2 eqs. `(A.3)` & `(A.4)`**
 on lines 1344–1350 of `ExpConv-arXiv-Sept2011.tex`: for any `ρ > 1`, the constant function
 `u(z) = 1` satisfies every analyticity, real-valuedness, and bound hypothesis on `closure E_ρ`,
 yet `|û_0^{1/2}| = 1` (refuting `(A.4)` at `n = 0` for every constant `C`) and `û_n^{1/2} = 0` for
@@ -593,7 +595,7 @@ theorem erratum_remark_A2_constant_counterexample {ρ : ℝ} (hρ : 1 < ρ) :
   · rw [hlim_zero]
     exact (inv_pos.mpr hρ0).ne'.symm
 
-/-- **Obstruction in the proof of Proposition A.1 (`\label{propadd1}`, line 1302)** for
+/-- **Obstruction in the proof of Proposition A.1 (`ExpConv-arXiv-Sept2011.tex:1302`)** for
 `-1/2 < λ < 0`: the quoted Gottlieb–Shu intermediate bound contains `√λ` and `Γ(2λ)`, where
 `λ < 0` admits no real square root and `Γ(2λ) < 0`, so the bound is invalid as a positive real
 upper bound (repaired via analytic continuation in `gegenbauer_expansion_error_of_deriv_bound_neg`,

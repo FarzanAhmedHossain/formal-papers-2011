@@ -65,15 +65,15 @@ non-antipodal coordinate-swap witness on the `2`-sphere `S²` (`n = 2`).
 
 ## Source correspondence
 
-* Section 2, Corollary 2.2 (`Isometry_in_sphere.tex:129-134`):
+* Section 2, `Corolário 2.2` / Corollary 2.2 (`Isometry_in_sphere.tex:129-134`):
   `Papers.arxiv_1109_2866.exists_orthogonalGroup_unitSphereEquiv_eq`,
   `Papers.arxiv_1109_2866.exists_unique_orthogonalGroup_unitSphereEquiv_eq`,
   `Papers.arxiv_1109_2866.exists_mem_orthogonalGroup_toEuclideanLin_eq`,
   `Papers.arxiv_1109_2866.mdifferentiable_and_mfderiv_inner_eq_iff_exists_orthogonalGroup`, and
   the coordinate-free finite-dimensional version
   `exists_unique_linearIsometryEquiv_unitSphereEquiv_eq_of_mfderiv_inner_eq`
-  (with the tacit connectedness dimension bound `1 ≤ n` inherited from Lemma 1.1 made explicit and
-  shown sharp at `n = 0` by
+  (with the tacit connectedness dimension bound `1 ≤ n` inherited from `Lema 1.1` / Lemma 1.1 made
+  explicit and shown sharp at `n = 0` by
   `exists_mdifferentiable_sphere_zero_not_exists_orthogonalGroup`).
 -/
 
@@ -126,10 +126,12 @@ open Metric Module
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
   [Fact (finrank ℝ E = n + 1)]
 
-/-- Let `E` be an `(n + 1)`-dimensional real inner product space with `1 ≤ n`. Every differentiable
-self-map `φ` of the unit sphere `Metric.sphere (0 : E) 1` whose differential preserves the round
-Riemannian inner product on every tangent space extends to a unique linear isometric equivalence
-`e : E ≃ₗᵢ[ℝ] E` with `⇑e.unitSphereEquiv = φ`. -/
+/-- `Corolário 2.2` / Corollary 2.2 (`Isometry_in_sphere.tex:129-131`), coordinate-free form:
+let `E` be an `(n + 1)`-dimensional real inner product space with `1 ≤ n` (making explicit the
+paper's `ℕ = {1, 2, ...}` and connected-sphere convention). Every differentiable self-map `φ` of
+the unit sphere `Metric.sphere (0 : E) 1` whose differential preserves the round Riemannian inner
+product on every tangent space extends to a unique linear isometric equivalence `e : E ≃ₗᵢ[ℝ] E`
+with `⇑e.unitSphereEquiv = φ`. -/
 theorem exists_unique_linearIsometryEquiv_unitSphereEquiv_eq_of_mfderiv_inner_eq (hn : 1 ≤ n)
     {φ : sphere (0 : E) 1 → sphere (0 : E) 1}
     (hφ : MDifferentiable (𝓡 n) (𝓡 n) φ)
@@ -154,7 +156,8 @@ theorem exists_unique_linearIsometryEquiv_unitSphereEquiv_eq_of_mfderiv_inner_eq
     simpa only [LinearIsometryEquiv.coe_toLinearIsometry,
       LinearIsometry.toLinearIsometryEquiv_apply] using DFunLike.congr_fun heF v
 
-/-- Let `E` be an `(n + 1)`-dimensional real inner product space with `1 ≤ n`. Every differentiable
+/-- `Corolário 2.2` / Corollary 2.2 (`Isometry_in_sphere.tex:129-131`), coordinate-free form:
+let `E` be an `(n + 1)`-dimensional real inner product space with `1 ≤ n`. Every differentiable
 self-map `φ` of `Metric.sphere (0 : E) 1` whose differential preserves the round inner product on
 every tangent space arises as `⇑e.unitSphereEquiv` for some `e : E ≃ₗᵢ[ℝ] E`. -/
 theorem exists_linearIsometryEquiv_unitSphereEquiv_eq_of_mfderiv_inner_eq (hn : 1 ≤ n)
@@ -185,7 +188,8 @@ section EuclideanOrthogonalExtension
 
 attribute [local instance] TauCeti.finrank_euclideanSpace_fin_succ_fact
 
-/-- Every differentiable self-map `φ` of the `n`-dimensional Euclidean unit sphere
+/-- `Corolário 2.2` / Corollary 2.2 (`Isometry_in_sphere.tex:129-131`): every differentiable
+self-map `φ` of the `n`-dimensional Euclidean unit sphere
 `Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1` (`1 ≤ n`) whose differential preserves the
 round Riemannian inner product on every tangent space is the unit-sphere restriction of an
 orthogonal matrix `F : Matrix.orthogonalGroup (Fin (n + 1)) ℝ`. -/
@@ -210,7 +214,8 @@ theorem exists_orthogonalGroup_unitSphereEquiv_eq {n : ℕ} (hn : 1 ≤ n)
     LinearIsometry.toLinearIsometryEquiv_apply, ← LinearIsometry.coe_unitSphereMap_apply] using
     congrArg Subtype.val (congrFun hL x)
 
-/-- Every differentiable self-map `φ` of the `n`-dimensional Euclidean unit sphere
+/-- `Corolário 2.2` / Corollary 2.2 (`Isometry_in_sphere.tex:129-131`): every differentiable
+self-map `φ` of the `n`-dimensional Euclidean unit sphere
 `Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1` (`1 ≤ n`) whose differential preserves the
 round Riemannian inner product on every tangent space extends to a unique orthogonal matrix
 `F : Matrix.orthogonalGroup (Fin (n + 1)) ℝ` with
@@ -240,7 +245,8 @@ theorem exists_unique_orthogonalGroup_unitSphereEquiv_eq {n : ℕ} (hn : 1 ≤ n
       LinearIsometryEquiv.coe_unitSphereEquiv_apply] using hv_eq
   exact LinearIsometryEquiv.ext fun x ↦ DFunLike.congr_fun hlin x
 
-/-- Matrix-membership formulation: for `1 ≤ n`, every differentiable self-map `φ` of
+/-- `Corolário 2.2` / Corollary 2.2 (`Isometry_in_sphere.tex:129-131`), matrix-membership form:
+for `1 ≤ n`, every differentiable self-map `φ` of
 `Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1` whose differential preserves the round inner
 product on every tangent space agrees on the unit sphere with `Matrix.toEuclideanLin F` for some
 matrix `F ∈ Matrix.orthogonalGroup (Fin (n + 1)) ℝ`. -/
@@ -263,7 +269,8 @@ theorem exists_mem_orthogonalGroup_toEuclideanLin_eq {n : ℕ} (hn : 1 ≤ n)
   simpa only [LinearIsometryEquiv.coe_unitSphereEquiv_apply,
     Matrix.UnitaryGroup.toLinearIsometryEquiv_apply, Matrix.toLpLin_apply] using hx
 
-/-- Unique matrix-membership formulation: for `1 ≤ n`, every differentiable self-map `φ` of
+/-- `Corolário 2.2` / Corollary 2.2 (`Isometry_in_sphere.tex:129-131`), unique matrix-membership
+form: for `1 ≤ n`, every differentiable self-map `φ` of
 `Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1` whose differential preserves the round inner
 product on every tangent space agrees on the unit sphere with `Matrix.toEuclideanLin F` for a
 unique matrix `F : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ` in

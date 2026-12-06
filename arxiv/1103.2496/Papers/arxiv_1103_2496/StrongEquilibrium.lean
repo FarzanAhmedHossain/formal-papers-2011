@@ -43,7 +43,7 @@ bounds via the constrained strong price of anarchy and price of stability.
 
 ## Source correspondence
 
-* Section 2.3.1 (`\label{secrobust}`, lines 286–312 of `ISDG2010v3.tex`, `arXiv:1103.2496v1`):
+* Section 2.3.1 (lines 286–312 of `ISDG2010v3.tex`, `arXiv:1103.2496v1`):
   `coalitionDeviation`, `IsConstrainedKStrongEquilibrium`, `IsConstrainedStrongEquilibrium`,
   `thm_maxFace_isConstrainedStrongEquilibrium`, `thm_maxFace_strong_coalitionProof`,
   `cor_pureNash_eq_constrainedStrongEquilibrium`.
@@ -60,7 +60,7 @@ bounds via the constrained strong price of anarchy and price of stability.
 None.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_1103_2496
 
@@ -79,12 +79,12 @@ def coalitionDeviation [DecidableEq ι] (Dev : Finset ι) (α α' : ι → ℝ) 
 
 theorem coalitionDeviation_def [DecidableEq ι] (Dev : Finset ι) (α α' : ι → ℝ) :
     coalitionDeviation Dev α α' = fun i ↦ if i ∈ Dev then α' i else α i :=
-  rfl
+  by rfl
 
 @[simp, grind =]
 theorem coalitionDeviation_apply [DecidableEq ι] (Dev : Finset ι) (α α' : ι → ℝ) (i : ι) :
     coalitionDeviation Dev α α' i = if i ∈ Dev then α' i else α i :=
-  rfl
+  by rfl
 
 @[grind =]
 theorem coalitionDeviation_of_mem [DecidableEq ι] {Dev : Finset ι} {α α' : ι → ℝ} {i : ι}
@@ -212,7 +212,7 @@ theorem isConstrainedKStrongEquilibrium_def [DecidableEq ι]
         ∀ Dev : Finset ι, Dev.card = k → Dev.Nonempty →
           ∀ α' : ι → ℝ, coalitionDeviation Dev α α' ∈ capacityRegion C →
             ¬ ∀ i ∈ Dev, macPayoff C g i α < macPayoff C g i (coalitionDeviation Dev α α')) :=
-  rfl
+  by rfl
 
 @[simp, grind =]
 theorem isConstrainedKStrongEquilibrium_iff [DecidableEq ι]
@@ -222,7 +222,7 @@ theorem isConstrainedKStrongEquilibrium_iff [DecidableEq ι]
         ∀ Dev : Finset ι, Dev.card = k → Dev.Nonempty →
           ∀ α' : ι → ℝ, coalitionDeviation Dev α α' ∈ capacityRegion C →
             ¬ ∀ i ∈ Dev, macPayoff C g i α < macPayoff C g i (coalitionDeviation Dev α α') :=
-  Iff.rfl
+  by exact Iff.rfl
 
 /-- A rate profile $\alpha$ is a constrained strong equilibrium (Aumann 1959) if $\alpha \in
 \mathcal{C}$ and no nonempty coalition $Dev \subseteq \mathcal{N}$ of any size can feasibly deviate
@@ -241,7 +241,7 @@ theorem isConstrainedStrongEquilibrium_def [DecidableEq ι]
         ∀ Dev : Finset ι, Dev.Nonempty →
           ∀ α' : ι → ℝ, coalitionDeviation Dev α α' ∈ capacityRegion C →
             ¬ ∀ i ∈ Dev, macPayoff C g i α < macPayoff C g i (coalitionDeviation Dev α α')) :=
-  rfl
+  by rfl
 
 @[simp, grind =]
 theorem isConstrainedStrongEquilibrium_iff [DecidableEq ι]
@@ -251,7 +251,7 @@ theorem isConstrainedStrongEquilibrium_iff [DecidableEq ι]
         ∀ Dev : Finset ι, Dev.Nonempty →
           ∀ α' : ι → ℝ, coalitionDeviation Dev α α' ∈ capacityRegion C →
             ¬ ∀ i ∈ Dev, macPayoff C g i α < macPayoff C g i (coalitionDeviation Dev α α') :=
-  Iff.rfl
+  by exact Iff.rfl
 
 /-- A feasible profile $\alpha \in \mathcal{C}$ is a constrained strong equilibrium if and only if
 it is a constrained $k$-strong equilibrium for every coalition size $1 \le k \le |\mathcal{N}|$. -/
@@ -476,7 +476,7 @@ def socialWelfare [Fintype ι] (g : ι → ℝ → ℝ) (α : ι → ℝ) : ℝ 
 
 theorem socialWelfare_def [Fintype ι] (g : ι → ℝ → ℝ) (α : ι → ℝ) :
     socialWelfare g α = ∑ i : ι, g i (α i) :=
-  rfl
+  by rfl
 
 /-- A rate profile $\alpha$ is a social optimum in the capacity region $\mathcal{C}$ if
 $\alpha \in \mathcal{C}$ and $\alpha$ maximizes the social welfare $\sum_i g_i(\alpha_i)$ over
@@ -487,13 +487,13 @@ def IsSocialOptimum [Fintype ι] (C : Finset ι → ℝ) (g : ι → ℝ → ℝ
 theorem isSocialOptimum_def [Fintype ι] (C : Finset ι → ℝ) (g : ι → ℝ → ℝ) (α : ι → ℝ) :
     IsSocialOptimum C g α =
       (α ∈ capacityRegion C ∧ IsMaxOn (socialWelfare g) (capacityRegion C) α) :=
-  rfl
+  by rfl
 
 @[simp, grind =]
 theorem isSocialOptimum_iff [Fintype ι] {C : Finset ι → ℝ} {g : ι → ℝ → ℝ} {α : ι → ℝ} :
     IsSocialOptimum C g α ↔
       α ∈ capacityRegion C ∧ IsMaxOn (socialWelfare g) (capacityRegion C) α :=
-  Iff.rfl
+  by exact Iff.rfl
 
 /-- The constrained potential function $V(\alpha) = \mathbf{1}_{\mathcal{C}}(\alpha) \sum_{i=1}^N
 g_i(\alpha_i)$ for local interaction in the capacity region $\mathcal{C}$. -/
@@ -505,7 +505,7 @@ theorem constrainedPotential_def [Fintype ι]
     (C : Finset ι → ℝ) (g : ι → ℝ → ℝ) (α : ι → ℝ) :
     constrainedPotential C g α =
       by classical exact if α ∈ capacityRegion C then ∑ i : ι, g i (α i) else 0 :=
-  rfl
+  by rfl
 
 theorem constrainedPotential_of_mem [Fintype ι]
     {C : Finset ι → ℝ} {g : ι → ℝ → ℝ} {α : ι → ℝ} (hα : α ∈ capacityRegion C) :
@@ -771,7 +771,7 @@ theorem constrainedStrongPoA_def [Fintype ι] [DecidableEq ι]
     constrainedStrongPoA C g =
       sInf ((fun α ↦ ∑ i : ι, macPayoff C g i α) '' {α | IsConstrainedStrongEquilibrium C g α}) /
         sSup ((fun α ↦ ∑ i : ι, macPayoff C g i α) '' capacityRegion C) :=
-  rfl
+  by rfl
 
 /-- The optimistic price of anarchy of the best constrained strong equilibrium (price of stability,
 $\mathrm{PoS}$), defined as the ratio between the total payoff at the best constrained strong
@@ -786,7 +786,7 @@ theorem constrainedPoS_def [Fintype ι] [DecidableEq ι]
     constrainedPoS C g =
       sSup ((fun α ↦ ∑ i : ι, macPayoff C g i α) '' {α | IsConstrainedStrongEquilibrium C g α}) /
         sSup ((fun α ↦ ∑ i : ι, macPayoff C g i α) '' capacityRegion C) :=
-  rfl
+  by rfl
 
 /-- For the identity utility function
 $g_i(x) = x$, whenever the maximal face $\mathrm{Face}_{\max}(\mathcal{C})$ is nonempty, coincides
@@ -919,7 +919,8 @@ private lemma exists_mem_maxFace_ge [Fintype ι]
     rw [← bestReplyRate_eq_maxFeasibleRate hσ hP hh h0]
     exact bestReplyRate_mem_coupledActionSet hσ hP hh h0
   have hupd_K : Function.update β i y ∈ K := by
-    refine ⟨hy_mem.2, Set.mem_iInter.mpr fun k ↦ Set.mem_ofPred_eq.mpr ?_⟩
+    refine ⟨(mem_coupledActionSet_iff.mp hy_mem).2,
+      Set.mem_iInter.mpr fun k ↦ Set.mem_ofPred_eq.mpr ?_⟩
     by_cases hk : k = i
     · subst hk; rw [Function.update_self]; exact (hαβ k).trans hi_lt.le
     · rw [Function.update_of_ne hk]; exact hαβ k

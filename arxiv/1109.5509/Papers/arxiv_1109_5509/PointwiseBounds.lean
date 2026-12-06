@@ -11,7 +11,6 @@ module
 -/
 
 public import Papers.arxiv_1109_5509.EllipseAsymptotics
-public import Papers.arxiv_1109_5509.HermiteContour
 
 import PaperLib.Analysis.OrthogonalPolynomials.GegenbauerGenerating
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
@@ -25,30 +24,33 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
+import Papers.arxiv_1109_5509.HermiteContour
 
 /-!
 # Parity, Midpoint Evaluations, and Unconditional Sonin Bound
 
-Formalizes the parity identity `(2.5)` (`\label{PropG1}`), exact midpoint evaluations at `x = 0`,
-and an unconditional Sonin proof of the Nevai–Erdélyi–Magnus weighted bound `(2.8)`
-(`\label{sharpest}`) of Xie, Wang, and Zhao (`arXiv:1109.5509`) under standard Lean axioms.
+Formalizes the parity identity `(2.5)` (`ExpConv-arXiv-Sept2011.tex:259`), exact midpoint
+evaluations at `x = 0`, and an unconditional Sonin proof of the Nevai–Erdélyi–Magnus weighted
+bound `(2.8)` (`ExpConv-arXiv-Sept2011.tex:279`) of Xie, Wang, and Zhao (`arXiv:1109.5509`)
+under standard Lean axioms.
 
 ## Main declarations
 
-* `Papers.«arxiv-1109.5509».eval_neg_gegenbauerPoly`: parity identity `(2.5)` (`\label{PropG1}`).
-* `Papers.«arxiv-1109.5509».eval_zero_gegenbauerPoly_even`,
-  `Papers.«arxiv-1109.5509».eval_zero_gegenbauerPoly_odd`,
-  `Papers.«arxiv-1109.5509».eval_zero_derivative_gegenbauerPoly_even`,
-  `Papers.«arxiv-1109.5509».eval_zero_derivative_gegenbauerPoly_odd`: exact evaluations of
+* `Papers.arxiv_1109_5509.eval_neg_gegenbauerPoly`: parity identity `(2.5)`
+  (`ExpConv-arXiv-Sept2011.tex:259`).
+* `Papers.arxiv_1109_5509.eval_zero_gegenbauerPoly_even`,
+  `Papers.arxiv_1109_5509.eval_zero_gegenbauerPoly_odd`,
+  `Papers.arxiv_1109_5509.eval_zero_derivative_gegenbauerPoly_even`,
+  `Papers.arxiv_1109_5509.eval_zero_derivative_gegenbauerPoly_odd`: exact evaluations of
   `C_n^λ(0)` and `(C_n^λ)'(0)`.
-* `Papers.«arxiv-1109.5509».weighted_gegenbauerPoly_sq_le`: Nevai–Erdélyi–Magnus bound `(2.8)`
-  (`\label{sharpest}`) proved unconditionally via the Sonin method.
+* `Papers.arxiv_1109_5509.weighted_gegenbauerPoly_sq_le`: Nevai–Erdélyi–Magnus bound `(2.8)`
+  (`ExpConv-arXiv-Sept2011.tex:279`) proved unconditionally via the Sonin method.
 
 ## Source correspondence
 
 * `ExpConv-arXiv-Sept2011.tex` (`arXiv:1109.5509`):
-  - `\label{PropG1}` (`eq. (2.5)`): `eval_neg_gegenbauerPoly`.
-  - `\label{sharpest}` (`eq. (2.8)`): `weighted_gegenbauerPoly_sq_le`.
+  - Eq. `(2.5)` (`ExpConv-arXiv-Sept2011.tex:259`): `eval_neg_gegenbauerPoly`.
+  - Eq. `(2.8)` (`ExpConv-arXiv-Sept2011.tex:279`): `weighted_gegenbauerPoly_sq_le`.
 
 ## Formalization notes
 
@@ -66,7 +68,8 @@ namespace Papers.arxiv_1109_5509
 
 section ParityAndMidpoint
 
-/-- Parity identity `(2.5)` (`\label{PropG1}`): `C_n^λ(-x) = (-1)^n * C_n^λ(x)` for all `λ, x : ℝ`
+/-- Parity identity `(2.5)` (`ExpConv-arXiv-Sept2011.tex:259`): `C_n^λ(-x) = (-1)^n * C_n^λ(x)` for
+all `λ, x : ℝ`
 and `n : ℕ`, proved by strong induction from the three-term recurrence. -/
 theorem eval_neg_gegenbauerPoly (lam : ℝ) (n : ℕ) (x : ℝ) :
     (gegenbauerPoly ℝ lam n).eval (-x) = (-1 : ℝ) ^ n * (gegenbauerPoly ℝ lam n).eval x := by
@@ -1206,7 +1209,8 @@ private lemma weighted_sq_le_of_one_lt {lam : ℝ} (hlam : 1 < lam) {n : ℕ} (h
 
 end SoninODEAndBounds
 
-/-- Unconditional **Nevai–Erdélyi–Magnus weighted bound** `(2.8)` (`\label{sharpest}`):
+/-- Unconditional **Nevai–Erdélyi–Magnus weighted bound** `(2.8)`
+(`ExpConv-arXiv-Sept2011.tex:279`):
 for every `0 < λ`, `n : ℕ`, and `x ∈ [-1, 1]`,
 `(1 - x^2)^λ (C_n^λ(x))^2 ≤ (2 e (2 + √2 λ) / π) h_n^λ`. -/
 theorem weighted_gegenbauerPoly_sq_le {lam : ℝ} (hlam : 0 < lam) (n : ℕ) {x : ℝ}

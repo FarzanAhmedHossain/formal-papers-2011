@@ -19,18 +19,17 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
 /-!
-# Generalized Efron Inequality for `D`-Convex Hulls (Lemma 3.9)
+# Generalized Efron Inequality for `D`-Convex Hulls (Lemma 3.8)
 
 This module establishes Borel measurability of the geometric vertex count of `dConvexHull D N`
-and proves **Lemma 3.9** (`lemma:area:to:vertices:ext`, `main.tex:890-900`) by combining
-`efron_abstract_bound` (`Efron.lean`) with **Lemma 3.7** (`lemma_on_boundary`,
-`DirectionBoundary.lean`).
+and proves **Lemma 3.8** (`main.tex:890-900`) by combining `efron_abstract_bound` (`Efron.lean`)
+with **Lemma 3.7** (`lemma_on_boundary`, `DirectionBoundary.lean`).
 
 ## Main results
 
 * `measurable_polygonalVertices_dConvexHull_ncard`: Borel measurability of the polygonal vertex
   count of `dConvexHull D (Set.range ω)`.
-* `lemma_area_to_vertices_ext`: **Lemma 3.9** (`main.tex:890-900`).
+* `lemma_area_to_vertices_ext`: **Lemma 3.8** (`main.tex:890-900`).
 -/
 
 public section
@@ -917,7 +916,7 @@ theorem measurable_polygonalVertices_dConvexHull_ncard {D : Set Plane} (hD : IsD
         measurable_const.indicator (hA_meas j)
     exact ENNReal.measurable_toReal.comp hmeas_sum
 
-/-- **Lemma 3.9** (`lemma:area:to:vertices:ext`, `main.tex:890-900`):
+/-- **Lemma 3.8** (`main.tex:890-900`):
 Let `D` be a closed nonempty set of directions and `C` a bounded measurable convex body in the
 plane of positive area, such that for all `k : ℕ`, the expected area of `dConvexHull D N` of `k`
 i.i.d. uniform points from `C` is at least `(1 - f k) * volume.real C`. Then for every `n : ℕ`,
@@ -951,27 +950,38 @@ theorem lemma_area_to_vertices_ext {D C : Set Plane} (hD : IsDirectionSet D)
       have h1 := harea (n / 2)
       rw [harea0] at h1
       nlinarith
-    rw [expectedDConvexHullVertices_eq]
-    by_cases hint : Integrable
+    have hint_pair : Integrable
         (fun ω : Fin n → Plane ↦ ((polygonalVertices (dConvexHull D (Set.range ω))).ncard : ℝ))
-        (iidUniformMeasure C n)
-    · calc ∫ ω, ((polygonalVertices (dConvexHull D (Set.range ω))).ncard : ℝ)
-            ∂(iidUniformMeasure C n)
-          ≤ ∫ _ω, (5 * (n : ℝ)) ∂(iidUniformMeasure C n) := by
-            refine integral_mono hint (integrable_const _) fun ω ↦ ?_
-            have h37 := (lemma_on_boundary hD hclosed (Set.finite_range ω)).2.2
-            have hle_n : (Set.range ω ∩ frontier (dConvexHull D (Set.range ω))).ncard ≤ n :=
-              (Set.ncard_le_ncard inter_subset_left (Set.finite_range ω)).trans
-                (ncard_range_fin_le ω)
-            have hnat : (polygonalVertices (dConvexHull D (Set.range ω))).ncard ≤ 5 * n :=
-              h37.trans (Nat.mul_le_mul_left 5 hle_n)
-            exact_mod_cast hnat
-        _ = 5 * (n : ℝ) := by
-            rw [integral_const, measureReal_def, measure_univ, ENNReal.toReal_one, one_smul]
-        _ ≤ 5 * (n : ℝ) * f (n / 2) := by nlinarith [Nat.cast_nonneg (α := ℝ) n]
-    · rw [integral_undef hint]
-      have : 0 ≤ 5 * (n : ℝ) * f (n / 2) := by nlinarith [Nat.cast_nonneg (α := ℝ) n]
-      exact this
+        (iidUniformMeasure C n) := by
+      have hmeas_vtx : Measurable (fun ω : Fin n → Plane ↦
+          ((polygonalVertices (dConvexHull D (Set.range ω))).ncard : ℝ)) := by
+        rw [hDeq]
+        exact measurable_polygonalVertices_dConvexHull_pair_ncard hv₀_n n
+      refine Integrable.of_bound hmeas_vtx.aestronglyMeasurable (5 * (n : ℝ))
+        (ae_of_all _ fun ω ↦ ?_)
+      rw [Real.norm_of_nonneg (Nat.cast_nonneg _)]
+      have h37 := (lemma_on_boundary hD hclosed (Set.finite_range ω)).2.2
+      have hle_n : (Set.range ω ∩ frontier (dConvexHull D (Set.range ω))).ncard ≤ n :=
+        (Set.ncard_le_ncard inter_subset_left (Set.finite_range ω)).trans
+          (ncard_range_fin_le ω)
+      have hnat : (polygonalVertices (dConvexHull D (Set.range ω))).ncard ≤ 5 * n :=
+        h37.trans (Nat.mul_le_mul_left 5 hle_n)
+      exact_mod_cast hnat
+    rw [expectedDConvexHullVertices_eq]
+    calc ∫ ω, ((polygonalVertices (dConvexHull D (Set.range ω))).ncard : ℝ)
+          ∂(iidUniformMeasure C n)
+        ≤ ∫ _ω, (5 * (n : ℝ)) ∂(iidUniformMeasure C n) := by
+          refine integral_mono hint_pair (integrable_const _) fun ω ↦ ?_
+          have h37 := (lemma_on_boundary hD hclosed (Set.finite_range ω)).2.2
+          have hle_n : (Set.range ω ∩ frontier (dConvexHull D (Set.range ω))).ncard ≤ n :=
+            (Set.ncard_le_ncard inter_subset_left (Set.finite_range ω)).trans
+              (ncard_range_fin_le ω)
+          have hnat : (polygonalVertices (dConvexHull D (Set.range ω))).ncard ≤ 5 * n :=
+            h37.trans (Nat.mul_le_mul_left 5 hle_n)
+          exact_mod_cast hnat
+      _ = 5 * (n : ℝ) := by
+          rw [integral_const, measureReal_def, measure_univ, ENNReal.toReal_one, one_smul]
+      _ ≤ 5 * (n : ℝ) * f (n / 2) := by nlinarith [Nat.cast_nonneg (α := ℝ) n]
   -- Main case: `directionDensity D < π`
   cases n with
   | zero =>

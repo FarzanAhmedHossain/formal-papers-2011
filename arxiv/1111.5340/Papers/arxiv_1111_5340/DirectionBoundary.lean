@@ -22,10 +22,9 @@ import Mathlib.Tactic.Ring
 /-!
 # Boundary Complexity of Generalized `D`-Convex Hulls (Lemma 3.7)
 
-This module proves **Lemma 3.7** (`lemma:on:boundary`, `main.tex:845-851`): for every closed
-direction set `D` and every finite planar point set `S ⊆ ℝ²`, the generalized convex hull
-`C = dConvexHull D S` is a polygonal set with finite vertex set, zero boundary area, and
-`|polygonalVertices C| ≤ 5 * |S ∩ frontier C|`.
+This module proves **Lemma 3.7** (`main.tex:845-851`): for every closed direction set `D` and every
+finite planar point set `S ⊆ ℝ²`, the generalized convex hull `C = dConvexHull D S` is a polygonal
+set with finite vertex set, zero boundary area, and `|polygonalVertices C| ≤ 5 * |S ∩ frontier C|`.
 
 ## Main results
 
@@ -495,7 +494,7 @@ private theorem exists_nonpi_gap_in_cone {C : Set Plane} (hclosed : IsClosed C) 
         obtain ⟨θ, _, hθ⟩ := exists_unitDir_of_norm_eq_one hu₁'_n
         rw [hθ, planarRot_unitDir]; exact norm_unitDir _, hC⟩⟩
 
-/-! ### Class A / Class B vertex charging and Lemma 3.7 (`lemma:on:boundary`) -/
+/-! ### Class A / Class B vertex charging and Lemma 3.7 (`main.tex:845-851`) -/
 
 /-- A non-`S` vertex `v` is charged in Class A to `(s₁, u)` if `s₁ = v + t₁ • u ∈ S ∩ frontier C`,
 `segment ℝ v s₁ ⊆ C`, `u = -a₂` for an empty `D`-quadrant `(v + rightQuadrant a₁ a₂) ∩ C = ∅`,
@@ -1332,7 +1331,7 @@ theorem volume_frontier_dConvexHull_eq_zero {D S : Set Plane} (hD : IsDirectionS
       · have hv := (isDPair_iff.mp hp).1; rw [hDne] at hv; exact False.elim hv
     rw [huniv, frontier_univ, measure_empty]
 
-/-- **Lemma 3.7** (`lemma:on:boundary`, `main.tex:845-851`):
+/-- **Lemma 3.7** (`main.tex:845-851`):
 For every closed direction set `D` and every finite planar point set `S ⊆ ℝ²`, `C = dConvexHull D S`
 is a polygonal set whose geometric vertex set is finite and satisfies
 `|polygonalVertices C| ≤ 5 * |S ∩ frontier C|`. -/

@@ -11,10 +11,10 @@ module
 -/
 
 public import Papers.arxiv_1109_5509.EllipseAsymptotics
-public import Papers.arxiv_1109_5509.HermiteContour
 
 import PaperLib.Analysis.OrthogonalPolynomials.GegenbauerClassical
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
+import Papers.arxiv_1109_5509.HermiteContour
 
 /-!
 # Minimum-Modulus Bounds and Shared Polynomial/Contour Helpers on Bernstein Ellipses
@@ -26,20 +26,20 @@ Section 4 of Xie, Wang, and Zhao (`arXiv:1109.5509`) under standard Lean axioms.
 
 ## Main declarations
 
-* `Papers.«arxiv-1109.5509».exists_pos_inf_norm_eval_joukowsky`: strict positivity of
+* `Papers.arxiv_1109_5509.exists_pos_inf_norm_eval_joukowsky`: strict positivity of
   `inf_{z ∈ ∂E_ρ} ‖Q(z)‖` for any polynomial `Q` of degree `n + 1` with `n + 1` distinct roots in
   `[-1, 1]`.
-* `Papers.«arxiv-1109.5509».exists_pos_inf_norm_gegenbauerPoly_ellipse`: minimum-modulus bound on
+* `Papers.arxiv_1109_5509.exists_pos_inf_norm_gegenbauerPoly_ellipse`: minimum-modulus bound on
   `∂E_ρ` for `Q(z) = C_{n+1}^λ(z)` (`λ > -1/2`, `λ ≠ 0`).
-* `Papers.«arxiv-1109.5509».gegenbauerMinMod`,
-  `Papers.«arxiv-1109.5509».gegenbauerMinMod_spec`,
-  `Papers.«arxiv-1109.5509».gegenbauerMinMod_ratio_eventually_ge`: canonical minimum modulus and
+* `Papers.arxiv_1109_5509.gegenbauerMinMod`,
+  `Papers.arxiv_1109_5509.gegenbauerMinMod_spec`,
+  `Papers.arxiv_1109_5509.gegenbauerMinMod_ratio_eventually_ge`: canonical minimum modulus and
   asymptotic ratio lower bound from `(4.6)`.
 
 ## Source correspondence
 
 * `ExpConv-arXiv-Sept2011.tex` (`arXiv:1109.5509`):
-  - Section 4 (`\label{HermiteSP10}`, `\label{newconse}`, `\label{minCestGL}`):
+  - Section 4 (`eqs. (4.3), (4.6), (4.19)`, `ExpConv-arXiv-Sept2011.tex:909,947,1082`):
     `exists_pos_inf_norm_eval_joukowsky`, `exists_pos_inf_norm_gegenbauerPoly_ellipse`,
     `gegenbauerMinMod_ratio_eventually_ge`.
 

@@ -49,27 +49,32 @@ $l \ge 2$, verbatim $l = 1$ recurrences, and lowering orders over $\mathbb{C}$.
 
 ## Source correspondence
 
-- `arXiv:1104.1501v1`, Section 1 (p. 5) & Section 2 (p. 7): `Bernoulli.multiIndexSimplex`,
-  `Bernoulli.multiIndexSimplex_def`, `Bernoulli.mem_multiIndexSimplex`, `Bernoulli.multiAltSum`,
-  `Bernoulli.multiAltSum_def`, `Bernoulli.multiAltSum_zero_order`, `Bernoulli.map_multiAltSum`,
-  `Bernoulli.weightedAltSum`, `Bernoulli.weightedAltSum_def`, `Bernoulli.altPowerSum`,
-  `Bernoulli.altPowerSum_def`, `Bernoulli.weightedAltSum_one`, `Bernoulli.multiAltSum_one_order`,
+- `arXiv:1104.1501v1`, Section 1 (`main.tex:278-289`) & Section 2 (`main.tex:395-420`):
+  `Bernoulli.multiIndexSimplex`, `Bernoulli.multiIndexSimplex_def`,
+  `Bernoulli.mem_multiIndexSimplex`, `Bernoulli.multiAltSum`, `Bernoulli.multiAltSum_def`,
+  `Bernoulli.multiAltSum_zero_order`, `Bernoulli.map_multiAltSum`, `Bernoulli.weightedAltSum`,
+  `Bernoulli.weightedAltSum_def`, `Bernoulli.altPowerSum`, `Bernoulli.altPowerSum_def`,
+  `Bernoulli.weightedAltSum_one`, `Bernoulli.multiAltSum_one_order`,
   `Bernoulli.multiAltSum_zero_left`, `PowerSeries.coeff_pow_sum_C_mul_rescale_exp`,
   `Bernoulli.sum_multiIndexBox_pow_eq_sum_multiAltSum`
-- `arXiv:1104.1501v1`, Section 2, Theorem 2.1 (Eq. (1)) & Corollaries 2.2–2.3:
+- `arXiv:1104.1501v1`, Section 2, Theorem 2.1 (Eq. (1), `main.tex:298-306`) & Corollaries 2.2–2.3
+  (`main.tex:341-345,349-352`):
   `apostolGenocchi_mul_of_odd_complex`, `apostolGenocchi_mul_of_odd_complex_tsum`,
   `apostolGenocchi_one_mul_of_odd`, `apostolGenocchi_one_mul_of_odd_tsum`,
   `Polynomial.aeval_genocchi_mul_of_odd`, `Polynomial.eval_genocchi_mul_of_odd`
-- `arXiv:1104.1501v1`, Section 2, Theorem 2.4 & Corollaries 2.5–2.6:
+- `arXiv:1104.1501v1`, Section 2, Theorem 2.4 (`main.tex:354-358`) & Corollaries 2.5–2.6
+  (`main.tex:377-382,386-389`):
   `apostolGenocchi_mul_of_even_complex`, `apostolGenocchi_mul_of_even_complex_tsum`,
   `apostolGenocchi_one_mul_of_even_norlund`, `apostolGenocchi_one_mul_of_even_norlund_tsum`,
   `not_summable_norlundBernoulli_cor25_neg_one`, `Polynomial.aeval_genocchi_mul_of_even`,
   `Polynomial.eval_genocchi_mul_of_even`
-- `arXiv:1104.1501v1`, Section 2, Theorem 2.7 & Corollary 2.8:
+- `arXiv:1104.1501v1`, Section 2, Theorem 2.7 (`main.tex:395-399`) & Corollary 2.8
+  (`main.tex:428-434`):
   `Bernoulli.multiAltSum_eq_sum_apostolGenocchi`,
   `Bernoulli.multiAltSum_eq_sum_apostolGenocchi_complex`,
   `Bernoulli.multiAltSum_one_eq_sum_apostolGenocchi`
-- `arXiv:1104.1501v1`, Section 2, Theorems 2.9, 2.13, 2.15 & Corollaries 2.10–2.12, 2.14:
+- `arXiv:1104.1501v1`, Section 2, Theorems 2.9 (`main.tex:440-445`), 2.13 (`main.tex:490-494`),
+  2.15 (`main.tex:520-523`) & Corollaries 2.10–2.12 (`main.tex:468-488`), 2.14 (`main.tex:515-518`):
   `apostolGenocchiNumber_odd_pow_mul_sub`, `apostolGenocchiNumber_one_odd_pow_sub`,
   `apostolGenocchiNumber_one_order_odd_recurrence`, `genocchiNumber_odd_recurrence`,
   `apostolGenocchiNumber_even_pow_mul_sub`, `apostolGenocchiNumber_one_order_even_recurrence`,
@@ -98,7 +103,7 @@ $l \ge 2$, verbatim $l = 1$ recurrences, and lowering orders over $\mathbb{C}$.
   alongside the sharp all-slice identities and verbatim $l = 1$ specializations.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_1104_1501
 
@@ -112,6 +117,7 @@ namespace Bernoulli
 section MultipleAlternatingSums
 
 /-- The multi-index simplex $\{v : \mathrm{Fin}\,m \to \mathbb{N} \mid \sum_i v_i = l\}$. -/
+@[expose, nolint defsWithUnderscore]
 def multiIndexSimplex (m l : ℕ) : Finset (Fin m → ℕ) :=
   (Fintype.piFinset fun _ : Fin m ↦ Finset.range (l + 1)).filter fun v ↦ ∑ i, v i = l
 
@@ -159,6 +165,7 @@ private lemma multinomial_univ_single {m : ℕ} (j : Fin m) (c : ℕ) :
 
 /-- Luo's multiple alternating sum $Z_k^{(l)}(m; \lambda) = (-1)^l \sum_{v \in \mathcal{S}_{m, l}}
 \binom{l}{v_1, \dots, v_m} (-\lambda)^{r(v)} r(v)^k$ in a commutative ring $R$. -/
+@[expose, nolint defsWithUnderscore]
 def multiAltSum {R : Type*} [CommRing R] (k l m : ℕ) (lam : R) : R :=
   (-1 : R) ^ l * ∑ v ∈ multiIndexSimplex m l,
     (Nat.multinomial Finset.univ v : R) * (-lam) ^ _root_.Bernoulli.multiIndexWeight v *
@@ -184,6 +191,7 @@ theorem multiAltSum_def {R : Type*} [CommRing R] (k l m : ℕ) (lam : R) :
 
 /-- Weighted alternating power sum $Z_k(m; \lambda) = \sum_{j=0}^{m-1} (-1)^j \lambda^{j+1}
 (j + 1)^k$ in a commutative ring $R$. -/
+@[expose, nolint defsWithUnderscore]
 def weightedAltSum {R : Type*} [CommRing R] (k m : ℕ) (lam : R) : R :=
   ∑ j ∈ Finset.range m, (-1 : R) ^ j * lam ^ (j + 1) * ((j + 1 : ℕ) : R) ^ k
 
@@ -193,6 +201,7 @@ theorem weightedAltSum_def {R : Type*} [CommRing R] (k m : ℕ) (lam : R) :
       ∑ j ∈ Finset.range m, (-1 : R) ^ j * lam ^ (j + 1) * ((j + 1 : ℕ) : R) ^ k := rfl
 
 /-- Classical alternating power sum $Z_k(m) = \sum_{j=1}^m (-1)^{j+1} j^k \in \mathbb{Q}$. -/
+@[expose, nolint defsWithUnderscore]
 def altPowerSum (k m : ℕ) : ℚ := weightedAltSum k m (1 : ℚ)
 
 /-- Definitional formula for `Bernoulli.altPowerSum`. -/
@@ -333,7 +342,8 @@ private lemma sum_multiIndexBox_one {R : Type*} [CommRing R] [Algebra ℚ R] (d 
     one_mul, Bernoulli.multinomial_univ_single, Nat.cast_one, one_mul,
     Bernoulli.multiIndexWeight_single, mul_one]
 
-/-- Complex odd-multiplier multiplication formula for `Polynomial.apostolGenocchi`. -/
+/-- Complex odd-multiplier multiplication formula for `Polynomial.apostolGenocchi`
+(Theorem 2.1, Eq. (1), `main.tex:298-306`). -/
 theorem apostolGenocchi_mul_of_odd_complex {m : ℕ} (hm : Odd m) (n l : ℕ) (x lam : ℂ) :
     Polynomial.aeval ((m : ℂ) * x) (Polynomial.apostolGenocchi l lam n) =
       (m : ℂ) ^ ((n : ℤ) - (l : ℤ)) * ∑ v ∈ Bernoulli.multiIndexBox (m - 1) l,
@@ -342,7 +352,8 @@ theorem apostolGenocchi_mul_of_odd_complex {m : ℕ} (hm : Odd m) (n l : ℕ) (x
             (Polynomial.apostolGenocchi l (lam ^ m) n) :=
   Polynomial.aeval_apostolGenocchi_mul_of_odd hm n l x lam
 
-/-- Infinite-series (`tsum`) form of `apostolGenocchi_mul_of_odd_complex`. -/
+/-- Infinite-series (`tsum`) form of `apostolGenocchi_mul_of_odd_complex`
+(Theorem 2.1, Eq. (1), `main.tex:298-306`). -/
 theorem apostolGenocchi_mul_of_odd_complex_tsum {m : ℕ} (hm : Odd m) (n l : ℕ) (x lam : ℂ) :
     Polynomial.aeval ((m : ℂ) * x) (Polynomial.apostolGenocchi l lam n) =
       (m : ℂ) ^ ((n : ℤ) - (l : ℤ)) * ∑' v : Fin (m - 1) → ℕ,
@@ -351,7 +362,8 @@ theorem apostolGenocchi_mul_of_odd_complex_tsum {m : ℕ} (hm : Odd m) (n l : �
             (Polynomial.apostolGenocchi l (lam ^ m) n) :=
   Polynomial.aeval_apostolGenocchi_mul_of_odd_tsum hm n l x lam
 
-/-- Odd-multiplier multiplication formula for higher-order Genocchi polynomials ($\lambda = 1$). -/
+/-- Odd-multiplier multiplication formula for higher-order Genocchi polynomials ($\lambda = 1$)
+(Corollary 2.2, `main.tex:341-345`). -/
 theorem apostolGenocchi_one_mul_of_odd {m : ℕ} (hm : Odd m) (n l : ℕ) (x : ℂ) :
     Polynomial.aeval ((m : ℂ) * x) (Polynomial.apostolGenocchi l (1 : ℂ) n) =
       (m : ℂ) ^ ((n : ℤ) - (l : ℤ)) * ∑ v ∈ Bernoulli.multiIndexBox (m - 1) l,
@@ -360,7 +372,8 @@ theorem apostolGenocchi_one_mul_of_odd {m : ℕ} (hm : Odd m) (n l : ℕ) (x : �
             (Polynomial.apostolGenocchi l (1 : ℂ) n) := by
   simpa using apostolGenocchi_mul_of_odd_complex hm n l x (1 : ℂ)
 
-/-- Infinite-series (`tsum`) form of `apostolGenocchi_one_mul_of_odd`. -/
+/-- Infinite-series (`tsum`) form of `apostolGenocchi_one_mul_of_odd`
+(Corollary 2.2, `main.tex:341-345`). -/
 theorem apostolGenocchi_one_mul_of_odd_tsum {m : ℕ} (hm : Odd m) (n l : ℕ) (x : ℂ) :
     Polynomial.aeval ((m : ℂ) * x) (Polynomial.apostolGenocchi l (1 : ℂ) n) =
       (m : ℂ) ^ ((n : ℤ) - (l : ℤ)) * ∑' v : Fin (m - 1) → ℕ,
@@ -369,7 +382,8 @@ theorem apostolGenocchi_one_mul_of_odd_tsum {m : ℕ} (hm : Odd m) (n l : ℕ) (
             (Polynomial.apostolGenocchi l (1 : ℂ) n) := by
   simpa using apostolGenocchi_mul_of_odd_complex_tsum hm n l x (1 : ℂ)
 
-/-- Classical odd-multiplier multiplication formula for `Polynomial.genocchi` over $K$. -/
+/-- Classical odd-multiplier multiplication formula for `Polynomial.genocchi` over $K$
+(Corollary 2.3, `main.tex:349-352`). -/
 theorem Polynomial.aeval_genocchi_mul_of_odd {K : Type*} [Field K] [CharZero K] {m : ℕ}
     (hm : Odd m) (n : ℕ) (x : K) :
     Polynomial.aeval ((m : K) * x) (Polynomial.genocchi n) =
@@ -382,14 +396,16 @@ theorem Polynomial.aeval_genocchi_mul_of_odd {K : Type*} [Field K] [CharZero K] 
     (fun k : ℕ ↦ (-1 : K) ^ k * Polynomial.aeval (x + (k : K) / (m : K)) (Polynomial.genocchi n)),
     Nat.sub_add_cancel hm.pos]
 
-/-- Rational evaluation form of `Polynomial.aeval_genocchi_mul_of_odd`. -/
+/-- Rational evaluation form of `Polynomial.aeval_genocchi_mul_of_odd`
+(Corollary 2.3, `main.tex:349-352`). -/
 theorem Polynomial.eval_genocchi_mul_of_odd {m : ℕ} (hm : Odd m) (n : ℕ) (x : ℚ) :
     (Polynomial.genocchi n).eval ((m : ℚ) * x) =
       (m : ℚ) ^ ((n : ℤ) - 1) * ∑ k ∈ Finset.range m,
         (-1 : ℚ) ^ k * (Polynomial.genocchi n).eval (x + (k : ℚ) / (m : ℚ)) := by
   simpa using Polynomial.aeval_genocchi_mul_of_odd hm n x
 
-/-- Complex even-multiplier multiplication formula for `Polynomial.apostolGenocchi`. -/
+/-- Complex even-multiplier multiplication formula for `Polynomial.apostolGenocchi`
+(Theorem 2.4, `main.tex:354-358`). -/
 theorem apostolGenocchi_mul_of_even_complex {m : ℕ} (hm0 : 0 < m) (hm : Even m) (n l : ℕ)
     (x lam : ℂ) :
     Polynomial.aeval ((m : ℂ) * x) (Polynomial.apostolGenocchi l lam n) =
@@ -399,7 +415,8 @@ theorem apostolGenocchi_mul_of_even_complex {m : ℕ} (hm0 : 0 < m) (hm : Even m
             (Polynomial.higherOrderApostolBernoulli l (lam ^ m) n) :=
   Polynomial.aeval_apostolGenocchi_mul_of_even hm0 hm n l x lam
 
-/-- Infinite-series (`tsum`) form of `apostolGenocchi_mul_of_even_complex`. -/
+/-- Infinite-series (`tsum`) form of `apostolGenocchi_mul_of_even_complex`
+(Theorem 2.4, `main.tex:354-358`). -/
 theorem apostolGenocchi_mul_of_even_complex_tsum {m : ℕ} (hm0 : 0 < m) (hm : Even m) (n l : ℕ)
     (x lam : ℂ) :
     Polynomial.aeval ((m : ℂ) * x) (Polynomial.apostolGenocchi l lam n) =
@@ -409,7 +426,8 @@ theorem apostolGenocchi_mul_of_even_complex_tsum {m : ℕ} (hm0 : 0 < m) (hm : E
             (Polynomial.higherOrderApostolBernoulli l (lam ^ m) n) :=
   Polynomial.aeval_apostolGenocchi_mul_of_even_tsum hm0 hm n l x lam
 
-/-- Even-multiplier formula at $\lambda = 1$ via `Polynomial.norlundBernoulli` over $\mathbb{C}$. -/
+/-- Even-multiplier formula at $\lambda = 1$ via `Polynomial.norlundBernoulli` over $\mathbb{C}$
+(Corollary 2.5, `main.tex:377-382`). -/
 theorem apostolGenocchi_one_mul_of_even_norlund {m : ℕ} (hm0 : 0 < m) (hm : Even m) (n l : ℕ)
     (x : ℂ) :
     Polynomial.aeval ((m : ℂ) * x) (Polynomial.apostolGenocchi l (1 : ℂ) n) =
@@ -420,7 +438,8 @@ theorem apostolGenocchi_one_mul_of_even_norlund {m : ℕ} (hm0 : 0 < m) (hm : Ev
   simpa [Polynomial.higherOrderApostolBernoulli_one_right] using
     apostolGenocchi_mul_of_even_complex hm0 hm n l x (1 : ℂ)
 
-/-- Infinite-series (`tsum`) form of `apostolGenocchi_one_mul_of_even_norlund`. -/
+/-- Infinite-series (`tsum`) form of `apostolGenocchi_one_mul_of_even_norlund`
+(Corollary 2.5, `main.tex:377-382`). -/
 theorem apostolGenocchi_one_mul_of_even_norlund_tsum {m : ℕ} (hm0 : 0 < m) (hm : Even m) (n l : ℕ)
     (x : ℂ) :
     Polynomial.aeval ((m : ℂ) * x) (Polynomial.apostolGenocchi l (1 : ℂ) n) =
@@ -441,8 +460,9 @@ private lemma descPochhammer_eval_neg_one (k : ℕ) :
       pow_succ]; ring
 
 /-- At the non-natural complex order $\alpha = -1$ with even multiplier $m = 2$ and degree $n = 0$,
-the unrestricted multi-index summand for Nörlund Bernoulli polynomials is identically $1$ on
-$\mathrm{Fin}\,1 \to \mathbb{N}$ and fails to be summable for every $x \in \mathbb{C}$. -/
+the unrestricted multi-index summand for Nörlund Bernoulli polynomials in Corollary 2.5
+(`main.tex:377-382`) is identically $1$ on $\mathrm{Fin}\,1 \to \mathbb{N}$ and
+fails to be summable for every $x \in \mathbb{C}$. -/
 theorem not_summable_norlundBernoulli_cor25_neg_one (x : ℂ) :
     ¬ Summable (fun v : Fin 1 → ℕ ↦
       Bernoulli.genMultinomial (-1 : ℂ) v * (-1 : ℂ) ^ Bernoulli.multiIndexWeight v *
@@ -471,7 +491,7 @@ theorem not_summable_norlundBernoulli_cor25_neg_one (x : ℂ) :
   exact fun hs ↦ one_ne_zero (tendsto_const_nhds_iff.mp hs.tendsto_cofinite_zero)
 
 /-- Raabe-type even-multiplier multiplication formula connecting `Polynomial.genocchi` and
-`Polynomial.bernoulli` over any characteristic-zero field $K$:
+`Polynomial.bernoulli` over any characteristic-zero field $K$ (Corollary 2.6, `main.tex:386-389`):
 $G_n(m x) = -2 m^{n - 1} \sum_{k=0}^{m-1} (-1)^k B_n\bigl(x + \frac{k}{m}\bigr)$. -/
 theorem Polynomial.aeval_genocchi_mul_of_even {K : Type*} [Field K] [CharZero K] {m : ℕ}
     (hm0 : 0 < m) (hm : Even m) (n : ℕ) (x : K) :
@@ -486,7 +506,8 @@ theorem Polynomial.aeval_genocchi_mul_of_even {K : Type*} [Field K] [CharZero K]
     (fun k : ℕ ↦ (-1 : K) ^ k * Polynomial.aeval (x + (k : K) / (m : K)) (Polynomial.bernoulli n)),
     Nat.sub_add_cancel hm0]
 
-/-- Rational evaluation form of `Polynomial.aeval_genocchi_mul_of_even`. -/
+/-- Rational evaluation form of `Polynomial.aeval_genocchi_mul_of_even`
+(Corollary 2.6, `main.tex:386-389`). -/
 theorem Polynomial.eval_genocchi_mul_of_even {m : ℕ} (hm0 : 0 < m) (hm : Even m) (n : ℕ) (x : ℚ) :
     (Polynomial.genocchi n).eval ((m : ℚ) * x) =
       -2 * (m : ℚ) ^ ((n : ℤ) - 1) * ∑ k ∈ Finset.range m,
@@ -530,7 +551,7 @@ private lemma mul_sum_C_neg_pow_mul_rescale_exp {R : Type*} [CommRing R] [Algebr
       map_neg, map_one]; ring
 
 /-- Closed-form evaluation of `Bernoulli.multiAltSum` via higher-order Apostol–Genocchi polynomials
-and numbers over any characteristic-zero field $K$:
+and numbers over any characteristic-zero field $K$ (Theorem 2.7, `main.tex:395-399`):
 $Z_n^{(l)}(m; \lambda) = 2^{-l} \sum_{j=0}^l \binom{l}{j}
 \frac{(-1)^{j(m+1)} \lambda^{mj + l}}{(n + 1)_l}
 \sum_{k=0}^{n+l} \binom{n+l}{k} G_k^{(j)}(mj + l; \lambda)\, G_{n+l-k}^{(l-j)}(\lambda)$. -/
@@ -619,7 +640,8 @@ theorem multiAltSum_eq_sum_apostolGenocchi {K : Type*} [Field K] [CharZero K]
   rw [hconv]; dsimp only [T]
   rw [div_eq_mul_inv, ← hrat]; ring
 
-/-- Complex specialization of `Bernoulli.multiAltSum_eq_sum_apostolGenocchi`. -/
+/-- Complex specialization of `Bernoulli.multiAltSum_eq_sum_apostolGenocchi`
+(Theorem 2.7, `main.tex:395-399`). -/
 theorem multiAltSum_eq_sum_apostolGenocchi_complex (m n l : ℕ) (lam : ℂ) :
     multiAltSum n l m lam = (2 : ℂ) ^ (-(l : ℤ)) * ∑ j ∈ Finset.range (l + 1),
       (l.choose j : ℂ) * ((-1 : ℂ) ^ (j * (m + 1)) * lam ^ (m * j + l) /
@@ -629,7 +651,8 @@ theorem multiAltSum_eq_sum_apostolGenocchi_complex (m n l : ℕ) (lam : ℂ) :
           apostolGenocchiNumber (l - j) lam (n + l - k) :=
   multiAltSum_eq_sum_apostolGenocchi m n l lam
 
-/-- Specialization of `Bernoulli.multiAltSum_eq_sum_apostolGenocchi` at $\lambda = 1$. -/
+/-- Specialization of `Bernoulli.multiAltSum_eq_sum_apostolGenocchi` at $\lambda = 1$
+(Corollary 2.8, `main.tex:428-434`). -/
 theorem multiAltSum_one_eq_sum_apostolGenocchi {K : Type*} [Field K] [CharZero K] (m n l : ℕ) :
     multiAltSum n l m (1 : K) = (2 : K) ^ (-(l : ℤ)) * ∑ j ∈ Finset.range (l + 1),
       (l.choose j : K) * ((-1 : K) ^ (j * (m + 1)) / (ascPochhammer K l).eval ((n : K) + 1)) *
@@ -693,8 +716,8 @@ private lemma mul_sum_multiIndexBox_appell {K : Type*} [Field K] [CharZero K] {m
         mul_zero]
   rw [hzero, zero_add]
 
-/-- Sharp odd-multiplier Howard-type recurrence for higher-order Apostol–Genocchi numbers over $K$.
--/
+/-- Sharp odd-multiplier Howard-type recurrence for higher-order Apostol–Genocchi numbers over $K$
+(Theorem 2.9, `main.tex:440-445`). -/
 theorem apostolGenocchiNumber_odd_pow_mul_sub {K : Type*} [Field K] [CharZero K] {m : ℕ}
     (hm : Odd m) (n l : ℕ) (lam : K) :
     (m : K) ^ n * apostolGenocchiNumber l (lam ^ m) n -
@@ -711,7 +734,8 @@ theorem apostolGenocchiNumber_odd_pow_mul_sub {K : Type*} [Field K] [CharZero K]
   rw [mul_sum_multiIndexBox_appell hmK (apostolGenocchiNumber l (lam ^ m)) n l lam] at hmul
   linear_combination -hmul
 
-/-- Specialization of `apostolGenocchiNumber_odd_pow_mul_sub` at $\lambda = 1$ for odd $m$. -/
+/-- Specialization of `apostolGenocchiNumber_odd_pow_mul_sub` at $\lambda = 1$ for odd $m$
+(Corollary 2.10, `main.tex:468-473`). -/
 theorem apostolGenocchiNumber_one_odd_pow_sub {K : Type*} [Field K] [CharZero K] {m : ℕ}
     (hm : Odd m) (n l : ℕ) :
     ((m : K) ^ n - (m : K) ^ l) * apostolGenocchiNumber l (1 : K) n =
@@ -720,7 +744,8 @@ theorem apostolGenocchiNumber_one_odd_pow_sub {K : Type*} [Field K] [CharZero K]
             (l.choose j : K) * (-1 : K) ^ j * Bernoulli.multiAltSum (n - k) j (m - 1) (1 : K) :=
   by simpa [sub_mul] using apostolGenocchiNumber_odd_pow_mul_sub hm n l (1 : K)
 
-/-- Order-$1$ odd-multiplier Howard-type recurrence for Apostol–Genocchi numbers over $K$. -/
+/-- Order-$1$ odd-multiplier Howard-type recurrence for Apostol–Genocchi numbers over $K$
+(Corollary 2.11, `main.tex:474-480`). -/
 theorem apostolGenocchiNumber_one_order_odd_recurrence {K : Type*} [Field K] [CharZero K] {m : ℕ}
     (hm : Odd m) (n : ℕ) (lam : K) :
     (m : K) ^ n * apostolGenocchiNumber 1 (lam ^ m) n - (m : K) * apostolGenocchiNumber 1 lam n =
@@ -732,7 +757,8 @@ theorem apostolGenocchiNumber_one_order_odd_recurrence {K : Type*} [Field K] [Ch
     neg_neg] at h
   exact h
 
-/-- Howard's odd-multiplier recurrence for classical Genocchi numbers. -/
+/-- Howard's odd-multiplier recurrence for classical Genocchi numbers
+(Corollary 2.12, `main.tex:484-488`). -/
 theorem genocchiNumber_odd_recurrence {m : ℕ} (hm : Odd m) (n : ℕ) :
     ((m : ℚ) ^ n - (m : ℚ)) * genocchiNumber n =
       ∑ k ∈ Finset.range (n + 1), (n.choose k : ℚ) * (m : ℚ) ^ k * genocchiNumber k *
@@ -740,7 +766,7 @@ theorem genocchiNumber_odd_recurrence {m : ℕ} (hm : Odd m) (n : ℕ) :
   simpa [sub_mul] using apostolGenocchiNumber_one_order_odd_recurrence hm n (1 : ℚ)
 
 /-- Sharp even-multiplier Howard-type recurrence relating higher-order Apostol–Genocchi and
-Apostol–Bernoulli numbers over $K$. -/
+Apostol–Bernoulli numbers over $K$ (Theorem 2.13, `main.tex:490-494`). -/
 theorem apostolGenocchiNumber_even_pow_mul_sub {K : Type*} [Field K] [CharZero K] {m : ℕ}
     (hm0 : 0 < m) (hm : Even m) (n l : ℕ) (lam : K) :
     (m : K) ^ l * apostolGenocchiNumber l lam n -
@@ -760,7 +786,8 @@ theorem apostolGenocchiNumber_even_pow_mul_sub {K : Type*} [Field K] [CharZero K
     at hmul
   linear_combination hmul
 
-/-- Order-$1$ even-multiplier recurrence for Apostol–Genocchi and Apostol–Bernoulli numbers. -/
+/-- Order-$1$ even-multiplier recurrence for Apostol–Genocchi and Apostol–Bernoulli numbers
+(Theorem 2.13 / Corollary 2.14 at order $l = 1$, `main.tex:490-518`). -/
 theorem apostolGenocchiNumber_one_order_even_recurrence {K : Type*} [Field K] [CharZero K]
     {m : ℕ} (hm0 : 0 < m) (hm : Even m) (n : ℕ) (lam : K) :
     (m : K) * apostolGenocchiNumber 1 lam n +
@@ -773,7 +800,8 @@ theorem apostolGenocchiNumber_one_order_even_recurrence {K : Type*} [Field K] [C
     one_mul, Bernoulli.multiAltSum_one_order, neg_one_mul, mul_neg, Finset.sum_neg_distrib] at h
   linear_combination h
 
-/-- Specialization of `apostolGenocchiNumber_even_pow_mul_sub` at $\lambda = 1$. -/
+/-- Specialization of `apostolGenocchiNumber_even_pow_mul_sub` at $\lambda = 1$
+(Corollary 2.14, `main.tex:515-518`). -/
 theorem apostolGenocchiNumber_one_even_pow_sub {K : Type*} [Field K] [CharZero K] {m : ℕ}
     (hm0 : 0 < m) (hm : Even m) (n l : ℕ) :
     (m : K) ^ l * apostolGenocchiNumber l (1 : K) n -
@@ -783,14 +811,16 @@ theorem apostolGenocchiNumber_one_even_pow_sub {K : Type*} [Field K] [CharZero K
             (l.choose j : K) * (-1 : K) ^ j * Bernoulli.multiAltSum (n - k) j (m - 1) (1 : K) :=
   by simpa using apostolGenocchiNumber_even_pow_mul_sub hm0 hm n l (1 : K)
 
-/-- Classical even-multiplier recurrence expressing Genocchi numbers via Bernoulli numbers. -/
+/-- Classical even-multiplier recurrence expressing Genocchi numbers via Bernoulli numbers
+(Corollary 2.14 at order $l = 1$, `main.tex:515-518`). -/
 theorem genocchiNumber_even_recurrence {m : ℕ} (hm0 : 0 < m) (hm : Even m) (n : ℕ) :
     (m : ℚ) * genocchiNumber n + 2 * (m : ℚ) ^ n * _root_.bernoulli n =
       2 * ∑ k ∈ Finset.range (n + 1), (n.choose k : ℚ) * (m : ℚ) ^ k * _root_.bernoulli k *
         Bernoulli.altPowerSum (n - k) (m - 1) := by
   simpa using apostolGenocchiNumber_one_order_even_recurrence hm0 hm n (1 : ℚ)
 
-/-- Complex lowering-order recurrence for higher-order Apostol–Genocchi numbers ($n, k \ge 1$). -/
+/-- Complex lowering-order recurrence for higher-order Apostol–Genocchi numbers ($n, k \ge 1$;
+Theorem 2.15, `main.tex:520-523`). -/
 theorem apostolGenocchiNumber_lowering_order_complex {n k : ℕ} (hn : 1 ≤ n) (hk : 1 ≤ k)
     (lam : ℂ) :
     apostolGenocchiNumber (n + 1) lam k =
@@ -848,7 +878,8 @@ private lemma apostolGenocchiNumber_two_order_two {K : Type*} [Field K] [CharZer
   field_simp [hlam1]; ring
 
 /-- At odd $m = 3$, $n = 2$, $l = 2$, and $\lambda = 2 / 3 \in \mathbb{C}$, the difference
-$3^2 G_2^{(2)}((2 / 3)^3) - 3^2 G_2^{(2)}(2 / 3)$ differs from the single-slice sum. -/
+$3^2 G_2^{(2)}((2 / 3)^3) - 3^2 G_2^{(2)}(2 / 3)$ differs from the single-slice sum of
+Theorem 2.9 (`main.tex:440-445`). -/
 theorem counterexample_thm29_single_slice :
     (3 : ℂ) ^ 2 * apostolGenocchiNumber 2 ((2 / 3 : ℂ) ^ 3) 2 -
         (3 : ℂ) ^ 2 * apostolGenocchiNumber 2 (2 / 3 : ℂ) 2 ≠
@@ -869,7 +900,8 @@ theorem counterexample_thm29_single_slice :
   rw [Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_one, hg0, hg1, hg2L, hg2R,
     Nat.sub_self, hz]; norm_num [Nat.choose]
 
-/-- At odd $m = 3$, $n = 2$, and $l = 1$, omitting $3^k$ yields $-2$ against $-6$. -/
+/-- At odd $m = 3$, $n = 2$, and $l = 1$, omitting $3^k$ in Corollary 2.10 (`main.tex:468-473`)
+yields $-2$ against $-6$. -/
 theorem counterexample_cor210_stated :
     ((3 : ℚ) ^ 2 - (3 : ℚ) ^ 1) * apostolGenocchiNumber 1 (1 : ℚ) 2 ≠
       (-1 : ℚ) ^ (1 - 1 : ℕ) * ∑ k ∈ Finset.range 3, (Nat.choose 2 k : ℚ) *
@@ -879,8 +911,9 @@ theorem counterexample_cor210_stated :
     Finset.sum_range_zero, genocchiNumber_zero, genocchiNumber_one, genocchiNumber_two]
   norm_num [Nat.choose]
 
-/-- Even with $3^k$ included, at odd $m = 3$, $n = 3$, $l = 2$, the single-slice sum at
-$\lambda = 1$ vanishes whereas $(3^3 - 3^2) G_3^{(2)}(1) = -108$. -/
+/-- Even with $3^k$ included, at odd $m = 3$, $n = 3$, $l = 2$, the single-slice sum of
+Corollary 2.10 (`main.tex:468-473`) at $\lambda = 1$ vanishes whereas
+$(3^3 - 3^2) G_3^{(2)}(1) = -108$. -/
 theorem counterexample_cor210_single_slice :
     ((3 : ℚ) ^ 3 - (3 : ℚ) ^ 2) * apostolGenocchiNumber 2 (1 : ℚ) 3 ≠
       (-1 : ℚ) ^ (2 - 1 : ℕ) * ∑ k ∈ Finset.range 4, (Nat.choose 3 k : ℚ) * (3 : ℚ) ^ k *
@@ -900,8 +933,8 @@ theorem counterexample_cor210_single_slice :
     hg0, hg1, apostolGenocchiNumber_two_one_two, apostolGenocchiNumber_two_one_three]
   simp only [show 3 - 2 = 1 from rfl, Nat.sub_self, hz1, hz0]; norm_num
 
-/-- At even $m = 2$, $n = 1$, $l = 2$, and $\lambda = 1 \in \mathbb{C}$, the single-slice sum
-vanishes whereas the left-hand side equals $8$. -/
+/-- At even $m = 2$, $n = 1$, $l = 2$, and $\lambda = 1 \in \mathbb{C}$, the single-slice sum of
+Theorem 2.13 (`main.tex:490-494`) vanishes whereas the left-hand side equals $8$. -/
 theorem counterexample_thm213_single_slice :
     (2 : ℂ) ^ 2 * apostolGenocchiNumber 2 (1 : ℂ) 1 -
         (-2 : ℂ) ^ 2 * (2 : ℂ) ^ 1 * higherOrderApostolBernoulliNumber 2 ((1 : ℂ) ^ 2) 1 ≠
@@ -928,8 +961,8 @@ theorem counterexample_thm213_single_slice :
   simp only [one_pow, Finset.sum_range_succ, Nat.sub_zero, Nat.sub_self, hg1, hb0, hb1, hz1, hz0]
   norm_num [Nat.choose]
 
-/-- At even $m = 2$, $n = 1$, and $l = 1$, writing $B_n^{(l)}$ for $B_k^{(l)}$ yields $-3 \neq 0$.
--/
+/-- At even $m = 2$, $n = 1$, and $l = 1$, writing $B_n^{(l)}$ for $B_k^{(l)}$ in Corollary 2.14
+(`main.tex:515-518`) yields $-3 \neq 0$. -/
 theorem counterexample_cor214_stated :
     (2 : ℚ) ^ 1 * apostolGenocchiNumber 1 (1 : ℚ) 1 -
         (-2 : ℚ) ^ 1 * (2 : ℚ) ^ 1 * higherOrderApostolBernoulliNumber 1 (1 : ℚ) 1 ≠

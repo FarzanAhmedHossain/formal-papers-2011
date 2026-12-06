@@ -20,23 +20,25 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 /-!
 # Differentiated Hermite Contour Integrals and Higher-Order Derivative Bounds
 
-Formalizes the differentiated Hermite contour integral representation (`eq. (4.14)`,
-`\label{Hermiteaa}`) and the general `k`-th order derivative error estimate on `[-1, 1]` for any
+Formalizes the differentiated Hermite contour integral representation (eq. `(4.14)`,
+`ExpConv-arXiv-Sept2011.tex:1030–1032`) and the general `k`-th order derivative error estimate on
+`[-1, 1]` for any
 nodal polynomial `Q` of degree `n + 1` with `n + 1` distinct roots in `[-1, 1]` (used in Remarks
 4.2 and 4.3 of Xie, Wang, and Zhao, `arXiv:1109.5509`) under standard Lean axioms.
 
 ## Main declarations
 
-* `Papers.«arxiv-1109.5509».hermite_ellipse_deriv_sub_interp`: differentiated Hermite contour
+* `Papers.arxiv_1109_5509.hermite_ellipse_deriv_sub_interp`: differentiated Hermite contour
   integral representation for `(u - I_n u)'(x₀)` on `[-1, 1]` (`eq. (4.14)`).
-* `Papers.«arxiv-1109.5509».abs_iteratedDeriv_sub_interp_le_of_ellipse`: general `k`-th order
+* `Papers.arxiv_1109_5509.abs_iteratedDeriv_sub_interp_le_of_ellipse`: general `k`-th order
   derivative error bound on `[-1, 1]` for arbitrary nodal polynomials `Q`.
 
 ## Source correspondence
 
 * `ExpConv-arXiv-Sept2011.tex` (`arXiv:1109.5509`):
-  - `\label{Hermiteaa}` (`eq. (4.14)`): `hermite_ellipse_deriv_sub_interp`.
-  - `\label{highorderderiv}`, `\label{GGLrem}`: `abs_iteratedDeriv_sub_interp_le_of_ellipse`.
+  - Eq. `(4.14)` (`ExpConv-arXiv-Sept2011.tex:1030–1032`): `hermite_ellipse_deriv_sub_interp`.
+  - Remarks 4.2 and 4.3 (`ExpConv-arXiv-Sept2011.tex:1029–1049,1150–1152`):
+    `abs_iteratedDeriv_sub_interp_le_of_ellipse`.
 
 ## Formalization notes
 
@@ -509,7 +511,8 @@ private lemma norm_ellipseErrInt_le {ρ : ℝ} (hρ : 1 < ρ) {Q : ℝ[X]}
             (|P.eval x₀| / (bernsteinDist ρ) ^ s') := by positivity
         linarith
 
-/-- **Differentiated Hermite contour integral** (`eq. (4.14)`, `\label{Hermiteaa}`) for any
+/-- **Differentiated Hermite contour integral** (eq. `(4.14)`, `ExpConv-arXiv-Sept2011.tex:1030`)
+for any
 nodal polynomial `Q` of degree `n + 1` with `n + 1` distinct roots in `[-1, 1]`. -/
 theorem hermite_ellipse_deriv_sub_interp {ρ : ℝ} (hρ : 1 < ρ) {U : Set ℂ} (hU : IsOpen U)
     (hρU : closure (bernsteinEllipse ρ) ⊆ U) {u : ℂ → ℂ} (hu : DifferentiableOn ℂ u U)

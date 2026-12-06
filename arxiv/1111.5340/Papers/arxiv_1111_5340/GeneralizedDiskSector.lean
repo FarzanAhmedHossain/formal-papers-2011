@@ -27,7 +27,7 @@ import Mathlib.Tactic.Ring
 
 This module provides the geometric capture lemma (`mem_dConvexHull_sector_safe`), the cap-sector
 intersection count (`card_sectors_inter_cap_le`), and elementary logarithmic bounds used in the
-proof of **Theorem 3.14** (`GeneralizedDiskHull.lean`).
+proof of **Theorem 3.13** (`GeneralizedDiskHull.lean`).
 
 ## Main results
 

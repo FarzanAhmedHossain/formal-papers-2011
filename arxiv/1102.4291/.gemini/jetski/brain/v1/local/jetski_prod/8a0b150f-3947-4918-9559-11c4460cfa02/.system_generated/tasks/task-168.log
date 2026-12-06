@@ -1,0 +1,14 @@
+✔ [13620/13624] Built Papers.arxiv_1102_4291.Counterexamples (13s)
+✖ [13622/13624] Building Papers.arxiv_1102_4291.Criteria (14s)
+trace: .> LEAN_PATH=/paperlib/.lake/packages/Cli/.lake/build/lib/lean:/paperlib/.lake/packages/batteries/.lake/build/lib/lean:/paperlib/.lake/packages/Qq/.lake/build/lib/lean:/paperlib/.lake/packages/aesop/.lake/build/lib/lean:/paperlib/.lake/packages/proofwidgets/.lake/build/lib/lean:/paperlib/.lake/packages/importGraph/.lake/build/lib/lean:/paperlib/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/paperlib/.lake/packages/plausible/.lake/build/lib/lean:/paperlib/.lake/packages/mathlib/.lake/build/lib/lean:/paperlib/.lake/packages/TauCeti/.lake/build/lib/lean:/paperlib/.lake/packages/cslib/.lake/build/lib/lean:/paperlib/.lake/packages/cslib-frontier/.lake/build/lib/lean:/paperlib/.lake/build/lib/lean:/work/paper/.lake/build/lib/lean /opt/elan/toolchains/leanprover--lean4---v4.36.0/bin/lean /work/paper/Papers/arxiv_1102_4291/Criteria.lean -o /work/paper/.lake/build/lib/lean/Papers/arxiv_1102_4291/Criteria.olean -i /work/paper/.lake/build/lib/lean/Papers/arxiv_1102_4291/Criteria.ilean -c /work/paper/.lake/build/ir/Papers/arxiv_1102_4291/Criteria.c --setup /work/paper/.lake/build/ir/Papers/arxiv_1102_4291/Criteria.setup.json --json
+error: Papers/arxiv_1102_4291/Criteria.lean:814:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Some required targets logged failures:
+- Papers.arxiv_1102_4291.Criteria
+error: build failed

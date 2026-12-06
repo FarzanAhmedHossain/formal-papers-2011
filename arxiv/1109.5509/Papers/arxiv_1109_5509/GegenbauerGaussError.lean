@@ -12,30 +12,34 @@ module
 
 public import Papers.arxiv_1109_5509.EllipseMinimumModulus
 
+import Papers.arxiv_1109_5509.HermiteContour
+
 /-!
 # Gegenbauer–Gauss Interpolation and Nodal Spectral Differentiation Error Estimates
 
-Formalizes Theorems 4.1 (`\label{theorem3.1}`, eqs. `(4.1)–(4.2)`) and 4.2
-(`\label{Th:spectraldiff}`, eqs. `(4.10)–(4.11)`) of Xie, Wang, and Zhao (`arXiv:1109.5509`)
+Formalizes Theorems 4.1 (eqs. `(4.1)–(4.2)`, `ExpConv-arXiv-Sept2011.tex:885–906`) and 4.2
+(eqs. `(4.10)–(4.11)`, `ExpConv-arXiv-Sept2011.tex:988–1007`) of Xie, Wang, and Zhao
+(`arXiv:1109.5509`)
 under standard Lean axioms.
 
 ## Main declarations
 
-* `Papers.«arxiv-1109.5509».gegenbauerGaussInterp_error_pos`,
-  `Papers.«arxiv-1109.5509».gegenbauerGaussInterp_error_pos_eventually`: Theorem 4.1(i)
+* `Papers.arxiv_1109_5509.gegenbauerGaussInterp_error_pos`,
+  `Papers.arxiv_1109_5509.gegenbauerGaussInterp_error_pos_eventually`: Theorem 4.1(i)
   (`0 < λ`, eq. `(4.1)`).
-* `Papers.«arxiv-1109.5509».gegenbauerGaussInterp_error_neg`: Theorem 4.1(ii)
+* `Papers.arxiv_1109_5509.gegenbauerGaussInterp_error_neg`: Theorem 4.1(ii)
   (`-1/2 < λ < 0`, eq. `(4.2)`).
-* `Papers.«arxiv-1109.5509».gegenbauerGaussInterp_deriv_at_node_error`,
-  `Papers.«arxiv-1109.5509».gegenbauerGaussInterp_deriv_at_node_error_eventually`: Theorem 4.2
+* `Papers.arxiv_1109_5509.gegenbauerGaussInterp_deriv_at_node_error`,
+  `Papers.arxiv_1109_5509.gegenbauerGaussInterp_deriv_at_node_error_eventually`: Theorem 4.2
   (eqs. `(4.10)–(4.11)`).
 
 ## Source correspondence
 
 * `ExpConv-arXiv-Sept2011.tex` (`arXiv:1109.5509`):
-  - `\label{theorem3.1}` (`eqs. (4.1)–(4.2)`): `gegenbauerGaussInterp_error_pos`,
+  - Theorem 4.1 (`eqs. (4.1)–(4.2)`, `ExpConv-arXiv-Sept2011.tex:885–906`):
+    `gegenbauerGaussInterp_error_pos`,
     `gegenbauerGaussInterp_error_pos_eventually`, `gegenbauerGaussInterp_error_neg`.
-  - `\label{Th:spectraldiff}` (`eqs. (4.10)–(4.11)`):
+  - Theorem 4.2 (`eqs. (4.10)–(4.11)`, `ExpConv-arXiv-Sept2011.tex:988–1007`):
     `gegenbauerGaussInterp_deriv_at_node_error`,
     `gegenbauerGaussInterp_deriv_at_node_error_eventually`.
 
@@ -94,7 +98,7 @@ end Helpers
 
 section Theorem41AndTheorem42
 
-/-- **Theorem 4.1(i)** (`\label{theorem3.1}`, eq. `(4.1)`, `c ≅ 1` sequence form):
+/-- **Theorem 4.1(i)** (eq. `(4.1)`, `ExpConv-arXiv-Sept2011.tex:885–896`, `c ≅ 1` sequence form):
 for `ρ > 1` and `λ > 0`, there is a positive sequence `c n → 1` independent of `u`, `M_ρ`, and `x`
 bounding the Gegenbauer–Gauss interpolation error uniformly on `[-1, 1]` for all `n ≥ 1`. -/
 theorem gegenbauerGaussInterp_error_pos {ρ lam : ℝ} (hρ : 1 < ρ) (hlam : 0 < lam) :
@@ -182,7 +186,7 @@ theorem gegenbauerGaussInterp_error_pos {ρ lam : ℝ} (hρ : 1 < ρ) (hlam : 0 
     _ ≤ c n * _ := mul_le_mul_of_nonneg_right (hAB n hn) hfac_nn
     _ = _ := by ring
 
-/-- **Theorem 4.1(i)** (`\label{theorem3.1}`, eq. `(4.1)`, asymptotic `1 + η` form):
+/-- **Theorem 4.1(i)** (eq. `(4.1)`, `ExpConv-arXiv-Sept2011.tex:885–896`, asymptotic `1 + η` form):
 for `ρ > 1`, `λ > 0`, and `η > 0`, there is `N ≥ 1` independent of `u`, `M_ρ`, and `x` such that
 the error bound holds with leading factor `1 + η` for all `n ≥ N`. -/
 theorem gegenbauerGaussInterp_error_pos_eventually {ρ lam η : ℝ} (hρ : 1 < ρ)
@@ -225,13 +229,17 @@ theorem gegenbauerGaussInterp_error_pos_eventually {ρ lam η : ℝ} (hρ : 1 < 
           (Real.Gamma (2 * lam) * (ρ - 1) ^ 2 * (1 + ρ⁻¹ ^ 2) ^ (-lam))) *
           ((n : ℝ) ^ lam / ρ ^ n) := by ring
 
-/-- **Theorem 4.1(ii)** (`\label{theorem3.1}`, eq. `(4.2)`):
-for `ρ > 1` and `-1/2 < λ < 0`, there exist `D > 0` (from `(2.7)` / `\label{Gegenmaxim}`) and a
-positive sequence `c n → 1` independent of `u`, `M_ρ`, and `x` such that the error decays as
-`O(ρ^{-n})` uniformly on `[-1, 1]` for all `n ≥ 1`. -/
+/-- **Theorem 4.1(ii)** (eq. `(4.2)`, `ExpConv-arXiv-Sept2011.tex:885–906`):
+for `ρ > 1`, `-1/2 < λ < 0`, and any `ρ`-independent constant `D > 0` satisfying Szegő's bound
+`|C_n^λ(x)| ≤ D n^{λ - 1}` for all `n ≥ 1` and `x ∈ [-1, 1]` (eq. `(2.7)`,
+`ExpConv-arXiv-Sept2011.tex:269`; provided by `exists_const_abs_gegenbauerPoly_eval_le`), there
+exists a positive sequence `c n → 1` independent of `u`, `M_ρ`, and `x` such that the error decays
+as `O(ρ^{-n})` uniformly on `[-1, 1]` for all `n ≥ 1`. -/
 theorem gegenbauerGaussInterp_error_neg {ρ lam : ℝ} (hρ : 1 < ρ)
-    (hlam1 : -1 / 2 < lam) (hlam2 : lam < 0) :
-    ∃ D > 0, ∃ c : ℕ → ℝ, (∀ n, 0 < c n) ∧ Tendsto c atTop (𝓝 1) ∧
+    (hlam1 : -1 / 2 < lam) (hlam2 : lam < 0) (D : ℝ) (hD_pos : 0 < D)
+    (hD : ∀ n : ℕ, 1 ≤ n → ∀ x ∈ Icc (-1 : ℝ) 1,
+      |(gegenbauerPoly ℝ lam n).eval x| ≤ D * (n : ℝ) ^ (lam - 1)) :
+    ∃ c : ℕ → ℝ, (∀ n, 0 < c n) ∧ Tendsto c atTop (𝓝 1) ∧
       ∀ {U : Set ℂ} {M_ρ : ℝ} {u : ℂ → ℂ},
         IsOpen U → closure (bernsteinEllipse ρ) ⊆ U →
         DifferentiableOn ℂ u U → (∀ t ∈ Icc (-1 : ℝ) 1, (u t).im = 0) →
@@ -245,7 +253,6 @@ theorem gegenbauerGaussInterp_error_neg {ρ lam : ℝ} (hρ : 1 < ρ)
   have h1mr : 0 < 1 - ρ⁻¹ ^ 2 := by nlinarith [inv_nonneg.mpr hρ0.le]
   have hΓlam_pos : 0 < |Real.Gamma lam| :=
     abs_pos.mpr (gamma_ne_zero_of_neg_half_lt hlam1 hlam2.ne)
-  obtain ⟨D, hD, hD_bound⟩ := exists_const_abs_gegenbauerPoly_eval_le hlam1 hlam2
   let B : ℕ → ℝ := fun n ↦
     gegenbauerMinMod ρ lam n /
       ((n : ℝ) ^ (lam - 1) * ρ ^ (n + 1) / |Real.Gamma lam| * (1 - ρ⁻¹ ^ 2) ^ (-lam))
@@ -261,7 +268,7 @@ theorem gegenbauerGaussInterp_error_neg {ρ lam : ℝ} (hρ : 1 < ρ)
     simpa only [B, hnot, ↓reduceIte] using hn
   obtain ⟨hc_pos, hc_lim, h1B⟩ :=
     tendsto_c_ratio_seq (fun _ _ ↦ one_pos) hB_pos tendsto_const_nhds hB_ev
-  refine ⟨D, hD, c, hc_pos, hc_lim, fun {U M_ρ u} hU hρU hu hu_real hM_ρ hu_ub n hn x hx ↦ ?_⟩
+  refine ⟨c, hc_pos, hc_lim, fun {U M_ρ u} hU hρU hu hu_real hM_ρ hu_ub n hn x hx ↦ ?_⟩
   obtain ⟨hm_pos, hm_lb⟩ := gegenbauerMinMod_spec hρ hlam1 hlam2.ne n
   have hn_pos : (0 : ℝ) < (n : ℝ) := Nat.cast_pos.mpr hn
   have hmain := abs_sub_interp_le_of_ellipse hρ hU hρU hu hu_real
@@ -270,10 +277,10 @@ theorem gegenbauerGaussInterp_error_neg {ρ lam : ℝ} (hρ : 1 < ρ)
     (eval_gegenbauerPoly_gegenbauerGaussNodes hlam1 n) hm_pos hm_lb hM_ρ hu_ub hx
   change |(u (x : ℂ)).re - (gegenbauerGaussInterp lam n (fun t ↦ (u t).re)).eval x| ≤ _ at hmain
   have hnum_le : |(gegenbauerPoly ℝ lam (n + 1)).eval x| ≤ D * (n : ℝ) ^ (lam - 1) := by
-    have h1 := hD_bound (n + 1) (by omega) x hx
+    have h1 := hD (n + 1) (by omega) x hx
     have h2 : ((n + 1 : ℕ) : ℝ) ^ (lam - 1) ≤ (n : ℝ) ^ (lam - 1) :=
       Real.rpow_le_rpow_of_nonpos hn_pos (by push_cast; linarith) (by linarith)
-    exact h1.trans (mul_le_mul_of_nonneg_left h2 hD.le)
+    exact h1.trans (mul_le_mul_of_nonneg_left h2 hD_pos.le)
   have hden_eq : gegenbauerMinMod ρ lam n =
       B n * ((n : ℝ) ^ (lam - 1) * ρ ^ (n + 1) / |Real.Gamma lam| * (1 - ρ⁻¹ ^ 2) ^ (-lam)) := by
     dsimp [B]; exact (div_mul_cancel₀ _ (by positivity)).symm
@@ -304,7 +311,8 @@ theorem gegenbauerGaussInterp_error_neg {ρ lam : ℝ} (hρ : 1 < ρ)
     _ ≤ c n * _ := mul_le_mul_of_nonneg_right (h1B n hn) hfac_nn
     _ = _ := by ring
 
-/-- **Theorem 4.2** (`\label{Th:spectraldiff}`, eqs. `(4.10)–(4.11)`, `c ≅ 1` sequence form):
+/-- **Theorem 4.2** (eqs. `(4.10)–(4.11)`, `ExpConv-arXiv-Sept2011.tex:988–1007`,
+`c ≅ 1` sequence form):
 for `ρ > 1`, `λ > -1/2` (`λ ≠ 0`), there is a positive sequence `c n → 1` independent of `u`,
 `M_ρ`, and the node index `j` bounding `|(u - I_n u)'(x_j)|` for all `n ≥ 1` and all
 Gegenbauer–Gauss nodes `x_j`. -/
@@ -417,7 +425,8 @@ theorem gegenbauerGaussInterp_deriv_at_node_error {ρ lam : ℝ} (hρ : 1 < ρ)
     _ ≤ c n * _ := mul_le_mul_of_nonneg_right (hAB n hn) hfac_nn
     _ = _ := by dsimp [b_num]; ring
 
-/-- **Theorem 4.2** (`\label{Th:spectraldiff}`, eqs. `(4.10)–(4.11)`, asymptotic `1 + η` form):
+/-- **Theorem 4.2** (eqs. `(4.10)–(4.11)`, `ExpConv-arXiv-Sept2011.tex:988–1007`,
+asymptotic `1 + η` form):
 for `ρ > 1`, `λ > -1/2` (`λ ≠ 0`), and `η > 0`, there exists `N ≥ 1` independent of `u`, `M_ρ`,
 and `j` such that the nodal spectral differentiation error bound holds with leading factor `1 + η`
 for all `n ≥ N`. -/

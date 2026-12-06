@@ -20,25 +20,29 @@ import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 /-!
 # Uniform Derivative Error Estimates for Gegenbauer–Gauss Interpolation
 
-Formalizes Remark 4.2 (`\label{highorderderiv}`, equations `(4.14)–(4.16)`) of Xie, Wang, and
+Formalizes Remark 4.2 (equations `(4.14)–(4.16)`, `ExpConv-arXiv-Sept2011.tex:1029–1049`) of Xie,
+Wang, and
 Zhao (`arXiv:1109.5509`) on uniform higher-order derivative error bounds `O(n^{λ + 2k} / ρ^n)`
 over `[-1, 1]` for Gegenbauer–Gauss interpolation under standard Lean axioms.
 
 ## Main declarations
 
-* `Papers.«arxiv-1109.5509».hermite_ellipse_deriv_sub_gegenbauerGaussInterp`: differentiated
+* `Papers.arxiv_1109_5509.hermite_ellipse_deriv_sub_gegenbauerGaussInterp`: differentiated
   Hermite contour integral for Gegenbauer–Gauss interpolation (`eq. (4.14)`).
-* `Papers.«arxiv-1109.5509».gegenbauerGaussInterp_iteratedDeriv_error_Icc`: uniform `k`-th
+* `Papers.arxiv_1109_5509.gegenbauerGaussInterp_iteratedDeriv_error_Icc`: uniform `k`-th
   derivative error bound on `[-1, 1]` (`eq. (4.16)`).
-* `Papers.«arxiv-1109.5509».gegenbauerGaussInterp_deriv_error_Icc`: uniform first-derivative
+* `Papers.arxiv_1109_5509.gegenbauerGaussInterp_deriv_error_Icc`: uniform first-derivative
   error bound on `[-1, 1]` (`eq. (4.15)`).
 
 ## Source correspondence
 
 * `ExpConv-arXiv-Sept2011.tex` (`arXiv:1109.5509`):
-  - `\label{Hermiteaa}` (`eq. (4.14)`): `hermite_ellipse_deriv_sub_gegenbauerGaussInterp`.
-  - `\label{diffestestaaa}` (`eq. (4.15)`): `gegenbauerGaussInterp_deriv_error_Icc`.
-  - `\label{diffestestaaab}` (`eq. (4.16)`): `gegenbauerGaussInterp_iteratedDeriv_error_Icc`.
+  - Eq. `(4.14)` (`ExpConv-arXiv-Sept2011.tex:1030–1032`):
+    `hermite_ellipse_deriv_sub_gegenbauerGaussInterp`.
+  - Remark 4.2 (`eq. (4.15)`, `ExpConv-arXiv-Sept2011.tex:1041–1043`):
+    `gegenbauerGaussInterp_deriv_error_Icc`.
+  - Remark 4.2 (`eq. (4.16)`, `ExpConv-arXiv-Sept2011.tex:1045–1047`):
+    `gegenbauerGaussInterp_iteratedDeriv_error_Icc`.
 
 -/
 
@@ -54,7 +58,7 @@ namespace Papers.arxiv_1109_5509
 section Remark42
 
 /-- **Differentiated Hermite contour integral for Gegenbauer–Gauss interpolation**
-(`eq. (4.14)`, `\label{Hermiteaa}`). -/
+(Remark 4.2, eq. `(4.14)`, `ExpConv-arXiv-Sept2011.tex:1030–1032`). -/
 theorem hermite_ellipse_deriv_sub_gegenbauerGaussInterp {ρ lam : ℝ} (hρ : 1 < ρ)
     (hlam : -1 / 2 < lam) (hne : lam ≠ 0) {U : Set ℂ} (hU : IsOpen U)
     (hρU : closure (bernsteinEllipse ρ) ⊆ U) {u : ℂ → ℂ} (hu : DifferentiableOn ℂ u U)
@@ -76,10 +80,11 @@ theorem hermite_ellipse_deriv_sub_gegenbauerGaussInterp {ρ lam : ℝ} (hρ : 1 
     (injective_gegenbauerGaussNodes hlam n) (gegenbauerGaussNodes_mem_Icc hlam n)
     (eval_gegenbauerPoly_gegenbauerGaussNodes hlam n) hx
 
-/-- **Remark 4.2 higher-order derivative estimate** (`eq. (4.16)`, `\label{diffestestaaab}`):
-for `ρ > 1`, `λ > -1/2` (`λ ≠ 0`), and `k ≥ 1`, there exists `C > 0` independent of `u`, `M_ρ`,
-`n`, and `x` such that `‖(u - I_n u)^{(k)}‖_{L^∞([-1,1])} ≤ C M_ρ n^{λ + 2k} / ρ^n`
-for all `n ≥ 1`. -/
+/-- **Remark 4.2 higher-order derivative estimate** (`eq. (4.16)`,
+`ExpConv-arXiv-Sept2011.tex:1029–1047`): for `ρ > 1`, `λ > -1/2` (`λ ≠ 0`), and `k ≥ 1`, there
+exists `C > 0`
+independent of `u`, `M_ρ`, `n`, and `x` such that
+`‖(u - I_n u)^{(k)}‖_{L^∞([-1,1])} ≤ C M_ρ n^{λ + 2k} / ρ^n` for all `n ≥ 1`. -/
 theorem gegenbauerGaussInterp_iteratedDeriv_error_Icc {ρ lam : ℝ} (hρ : 1 < ρ)
     (hlam : -1 / 2 < lam) (hne : lam ≠ 0) {k : ℕ} (hk : 1 ≤ k) :
     ∃ C > 0,
@@ -427,9 +432,11 @@ theorem gegenbauerGaussInterp_iteratedDeriv_error_Icc {ρ lam : ℝ} (hρ : 1 < 
         mul_le_mul_of_nonneg_left hmain_bound hM_ρ
     _ = C * M_ρ * ((n : ℝ) ^ (lam + 2 * (k : ℝ)) / ρ ^ n) := by ring
 
-/-- **Remark 4.2 first-derivative uniform estimate** (`eq. (4.15)`, `\label{diffestestaaa}`):
-for `ρ > 1` and `λ > -1/2` (`λ ≠ 0`), there exists `C > 0` independent of `u`, `M_ρ`, `n`, and
-`x` such that `‖(u - I_n u)'‖_{L^∞([-1,1])} ≤ C M_ρ n^{λ + 2} / ρ^n` for all `n ≥ 1`. -/
+/-- **Remark 4.2 first-derivative uniform estimate** (`eq. (4.15)`,
+`ExpConv-arXiv-Sept2011.tex:1029–1043`): for `ρ > 1` and `λ > -1/2` (`λ ≠ 0`), there exists `C > 0`
+independent
+of `u`, `M_ρ`, `n`, and `x` such that `‖(u - I_n u)'‖_{L^∞([-1,1])} ≤ C M_ρ n^{λ + 2} / ρ^n` for
+all `n ≥ 1`. -/
 theorem gegenbauerGaussInterp_deriv_error_Icc {ρ lam : ℝ} (hρ : 1 < ρ)
     (hlam : -1 / 2 < lam) (hne : lam ≠ 0) :
     ∃ C > 0,

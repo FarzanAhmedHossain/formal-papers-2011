@@ -11,7 +11,7 @@ module
 -/
 
 public import Mathlib.Order.LiminfLimsup
-public import Papers.arxiv_1109_5509.HermiteContour
+public import Papers.arxiv_1109_5509.Defs
 
 import PaperLib.Analysis.OrthogonalPolynomials.Jacobi
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
@@ -19,12 +19,14 @@ import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Topology.Algebra.Polynomial
 import Papers.arxiv_1109_5509.AnalyticExpansionNeg
 import Papers.arxiv_1109_5509.GegenbauerGaussError
+import Papers.arxiv_1109_5509.HermiteContour
 import Papers.arxiv_1109_5509.OrthogonalityAndContour
 
 /-!
 # Exponential Decay of Legendre Coefficients on Bernstein Ellipses (Remark A.2)
 
-Formalizes Remark A.2 (`\label{Augadd2}`, eqs. `(A.3)–(A.4)`) of Xie, Wang, and Zhao
+Formalizes Remark A.2 (eqs. `(A.3)–(A.4)`, `ExpConv-arXiv-Sept2011.tex:1335–1355`) of Xie, Wang, and
+Zhao
 (`arXiv:1109.5509`) under standard Lean axioms: for any function `u` holomorphic on an open
 neighborhood of `closure (bernsteinEllipse ρ)` (`ρ > 1`), real-valued on `[-1, 1]`, and bounded by
 `M_ρ` on `∂E_ρ`, the Legendre Fourier coefficients satisfy `|û_n^{1/2}| ≤ C(ρ) M_ρ n / ρ^{n+1}`
@@ -32,21 +34,22 @@ for all `n ≥ 1`, and `limsup_{n→∞} |û_n^{1/2}|^{1/n} ≤ ρ^{-1}`.
 
 ## Main declarations
 
-* `Papers.«arxiv-1109.5509».legendreFourierCoeff_le_of_ellipse`:
+* `Papers.arxiv_1109_5509.legendreFourierCoeff_le_of_ellipse`:
   Remark A.2 Legendre coefficient bound (`eq. (A.4)` for `n ≥ 1`).
-* `Papers.«arxiv-1109.5509».limsup_legendreFourierCoeff_rpow_le`:
+* `Papers.arxiv_1109_5509.limsup_legendreFourierCoeff_rpow_le`:
   corrected Remark A.2 limsup bound (`eq. (A.3)` inequality form).
 
 ## Source correspondence
 
 * `ExpConv-arXiv-Sept2011.tex` (`arXiv:1109.5509`):
-  - `\label{Augadd2}`, `\label{bestiim}`, `\label{bestiimaa}` (`eqs. (A.3)–(A.4)`):
+  - Remark A.2 (`eqs. (A.3)–(A.4)`, `ExpConv-arXiv-Sept2011.tex:1335–1355`):
     `legendreFourierCoeff_le_of_ellipse`, `limsup_legendreFourierCoeff_rpow_le`.
 
 ## Formalization notes
 
-* In Remark A.2, eq. `(A.3)` (`\label{bestiim}`) asserts equality `limsup |û_n|^{1/n} = ρ⁻¹`, and
-  eq. `(A.4)` (`\label{bestiimaa}`) writes `∀ n ≥ 0`; for `u(z) = 1`, `û_n = 0` for `n ≥ 1` while
+* In Remark A.2 (`ExpConv-arXiv-Sept2011.tex:1344–1350`), eq. `(A.3)` asserts equality
+  `limsup |û_n|^{1/n} = ρ⁻¹`, and eq. `(A.4)` writes `∀ n ≥ 0`; for `u(z) = 1`, `û_n = 0` for `n ≥
+  1` while
   `û_0 = 1`, refuting both the strict equality in `(A.3)` and the `n = 0` case of `(A.4)`. The
   universal statements are `limsup |û_n|^{1/n} ≤ ρ⁻¹` and `|û_n| ≤ C(ρ) M_ρ n / ρ^{n+1}` for
   `n ≥ 1`.
@@ -129,7 +132,8 @@ private lemma intervalIntegrable_mul_legendreWeight {f : ℝ → ℝ}
   refine (hf.intervalIntegrable_of_Icc (by norm_num)).congr fun t _ ↦ ?_
   simp [sub_self, Real.rpow_zero]
 
-/-- **Remark A.2 Legendre coefficient decay bound** (`\label{Augadd2}`, eq. `(A.4)` for `n ≥ 1`):
+/-- **Remark A.2 Legendre coefficient decay bound** (eq. `(A.4)` for `n ≥ 1`,
+`ExpConv-arXiv-Sept2011.tex:1335–1350`):
 for `ρ > 1`, there exists `C(ρ) > 0` such that for any function `u` holomorphic on an open
 neighborhood `U ⊇ closure (bernsteinEllipse ρ)`, real-valued on `[-1, 1]`, and bounded by
 `‖u z‖ ≤ M_ρ` on `∂E_ρ`, the Legendre Fourier coefficients satisfy
@@ -364,7 +368,8 @@ theorem legendreFourierCoeff_le_of_ellipse {ρ : ℝ} (hρ : 1 < ρ) :
           exact mul_le_mul_of_nonneg_right
             (mul_le_mul_of_nonneg_right (le_max_right C₁ C₂) hM_ρ) (by positivity)
 
-/-- **Corrected Remark A.2 limsup bound** (`\label{Augadd2}`, eq. `(A.3)`): for any function `u`
+/-- **Corrected Remark A.2 limsup bound** (eq. `(A.3)`, `ExpConv-arXiv-Sept2011.tex:1335–1346`): for
+any function `u`
 holomorphic on an open neighborhood of `closure (bernsteinEllipse ρ)` (`ρ > 1`), real-valued on
 `[-1, 1]`, and bounded on `∂E_ρ`, the Legendre Fourier coefficients satisfy
 `limsup_{n → ∞} |û_n^{1/2}|^{1/n} ≤ ρ^{-1}`. -/

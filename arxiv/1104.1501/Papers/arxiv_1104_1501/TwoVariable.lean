@@ -44,23 +44,26 @@ Apostol-Genocchi polynomials of higher order"* (`arXiv:1104.1501v1`), building o
 
 ## Source correspondence
 
-- `arXiv:1104.1501v1`, Section 1 (pp. 3–4): `exists_pos_hasSum_apostolGenocchi`,
-  `exists_pos_hasSum_apostolGenocchiNumber`, `hasSum_apostolGenocchi_one`,
-  `Complex.exp_pi_mul_I_add_one_and_norm_lt_two_pi`,
+- `arXiv:1104.1501v1`, Section 1 (`main.tex:232-276`, pp. 3–4):
+  `exists_pos_hasSum_apostolGenocchi`, `exists_pos_hasSum_apostolGenocchiNumber`,
+  `hasSum_apostolGenocchi_one`, `Complex.exp_pi_mul_I_add_one_and_norm_lt_two_pi`,
   `not_summable_apostolGenocchi_one_of_pi_lt_norm`, `quadApostolGenocchiNumber`,
   `PowerSeries.quadApostolGenocchiSeries`, `PowerSeries.mul_quadApostolGenocchiSeries`,
   `quadApostolGenocchiParam`, `quadApostolGenocchiParam_one_one`,
   `PowerSeries.quadApostolGenocchiParamSeries`, `PowerSeries.mul_quadApostolGenocchiParamSeries`,
   `quadApostolGenocchiNumber_one_three`
-- `arXiv:1104.1501v1`, Section 4 (pp. 10–11, Theorem 4.1 and Remark 4.2):
-  `PowerSeries.hermiteApostolGenocchiSeries`, `PowerSeries.mul_hermiteApostolGenocchiSeries`,
-  `PowerSeries.mul_hermiteApostolGenocchiSeries_of_odd`, `hermiteApostolGenocchiPoly`,
-  `hermiteApostolGenocchiPoly_zero_right`, `hermiteApostolGenocchiPoly_eq_sum`,
-  `unnormalizedHermiteGenocchi`, `hermiteApostolGenocchiPoly_eq_factorial_mul_unnormalized`,
-  `counterexample_thm41_unnormalized`, `hermiteApostolGenocchiPoly_mul_of_odd`,
-  `hermiteApostolGenocchiPoly_mul_of_odd_unnormalized`, `hermiteApostolGenocchiPoly_mul_of_odd_Ioi`,
-  `hermiteApostolGenocchiPoly_mul_sq_of_odd`, `unnormalizedHermiteGenocchi_mul_sq_of_odd`,
-  `hermiteApostolGenocchiPoly_one_three_one_two`, `hermiteApostolGenocchiPoly_one_three_three_two`
+- `arXiv:1104.1501v1`, Section 4 (`main.tex:662-702`, pp. 10–11):
+  - Two-variable definitions (`main.tex:677,693`): `PowerSeries.hermiteApostolGenocchiSeries`,
+    `PowerSeries.mul_hermiteApostolGenocchiSeries`,
+    `PowerSeries.mul_hermiteApostolGenocchiSeries_of_odd`, `hermiteApostolGenocchiPoly`,
+    `hermiteApostolGenocchiPoly_zero_right`, `hermiteApostolGenocchiPoly_eq_sum`,
+    `unnormalizedHermiteGenocchi`, `hermiteApostolGenocchiPoly_eq_factorial_mul_unnormalized`
+  - Theorem 4.1 (`main.tex:671-674`): `counterexample_thm41_unnormalized`,
+    `hermiteApostolGenocchiPoly_mul_of_odd`, `hermiteApostolGenocchiPoly_mul_of_odd_unnormalized`,
+    `hermiteApostolGenocchiPoly_mul_of_odd_Ioi`, `hermiteApostolGenocchiPoly_one_three_one_two`,
+    `hermiteApostolGenocchiPoly_one_three_three_two`
+  - Remark 4.2 (`main.tex:699-702`): `hermiteApostolGenocchiPoly_mul_sq_of_odd`,
+    `unnormalizedHermiteGenocchi_mul_sq_of_odd`
 
 ## Formalization notes
 
@@ -80,7 +83,7 @@ Apostol-Genocchi polynomials of higher order"* (`arXiv:1104.1501v1`), building o
   `unnormalizedHermiteGenocchi_mul_sq_of_odd`).
 -/
 
-@[expose] public section
+public section
 
 open Finset
 open scoped PowerSeries
@@ -399,6 +402,7 @@ variable {K : Type*} [Field K] [CharZero K]
 /-- Quadratic-exponential Apostol–Genocchi numbers
 ${}_{H}G_n(\lambda) = \sum_{s=0}^{\lfloor n / 2 \rfloor}
 \frac{n!\, G_{n - 2s}^{(1)}(\lambda)\, G_s^{(1)}(\lambda)}{s!\,(n - 2s)!} \in K$. -/
+@[expose, nolint defsWithUnderscore]
 noncomputable def quadApostolGenocchiNumber (lam : K) (n : ℕ) : K :=
   ∑ s ∈ range (n / 2 + 1), (n.factorial : K) * apostolGenocchiNumber 1 lam (n - 2 * s) *
     apostolGenocchiNumber 1 lam s / ((s.factorial : K) * ((n - 2 * s).factorial : K))
@@ -411,6 +415,7 @@ theorem quadApostolGenocchiNumber_def (lam : K) (n : ℕ) :
 /-- Two-parameter quadratic-exponential Apostol–Genocchi numbers
 ${}_{H}G_n(a, b; \lambda) = (ab)^{-1} \sum_{s=0}^{\lfloor n / 2 \rfloor}
 \frac{n!\, a^{n - 2s} b^s G_{n - 2s}^{(1)}(\lambda)\, G_s^{(1)}(\lambda)}{s!\,(n - 2s)!} \in K$. -/
+@[expose, nolint defsWithUnderscore]
 noncomputable def quadApostolGenocchiParam (a b lam : K) (n : ℕ) : K :=
   (a * b)⁻¹ * ∑ s ∈ range (n / 2 + 1),
     (n.factorial : K) * a ^ (n - 2 * s) * b ^ s * apostolGenocchiNumber 1 lam (n - 2 * s) *
@@ -432,6 +437,7 @@ namespace PowerSeries
 
 /-- Formal exponential generating series
 $\sum_{n=0}^\infty {}_{H}G_n(\lambda) \frac{X^n}{n!} \in K\llbracket X \rrbracket$. -/
+@[expose, nolint defsWithUnderscore]
 noncomputable def quadApostolGenocchiSeries (lam : K) : K⟦X⟧ :=
   mk fun n ↦ quadApostolGenocchiNumber lam n / (n.factorial : K)
 
@@ -446,6 +452,7 @@ theorem coeff_quadApostolGenocchiSeries (lam : K) (n : ℕ) :
 
 /-- Formal exponential generating series
 $\sum_{n=0}^\infty {}_{H}G_n(a, b; \lambda) \frac{X^n}{n!} \in K\llbracket X \rrbracket$. -/
+@[expose, nolint defsWithUnderscore]
 noncomputable def quadApostolGenocchiParamSeries (a b lam : K) : K⟦X⟧ :=
   mk fun n ↦ quadApostolGenocchiParam a b lam n / (n.factorial : K)
 
@@ -527,6 +534,7 @@ namespace PowerSeries
 
 /-- Formal exponential generating series
 $\mathcal{G}_H(x, y, X; \lambda) = K_G(\lambda, X) \exp(x X) \exp(y X^2)$. -/
+@[expose, nolint defsWithUnderscore]
 noncomputable def hermiteApostolGenocchiSeries (lam x y : K) : K⟦X⟧ :=
   _root_.PowerSeries.apostolGenocchiKernel lam *
     _root_.PowerSeries.rescale x (_root_.PowerSeries.exp K) *
@@ -584,6 +592,7 @@ end PowerSeries
 open Papers.arxiv_1104_1501.PowerSeries
 
 /-- The $n$-th two-variable Hermite–Apostol–Genocchi polynomial $G_n(x, y, \lambda) \in K$. -/
+@[expose, nolint defsWithUnderscore]
 noncomputable def hermiteApostolGenocchiPoly (lam : K) (n : ℕ) (x y : K) : K :=
   (n.factorial : K) * PowerSeries.coeff n (PowerSeries.hermiteApostolGenocchiSeries lam x y)
 
@@ -629,6 +638,7 @@ theorem hermiteApostolGenocchiPoly_eq_sum (lam : K) (n : ℕ) (x y : K) :
 
 /-- Un-normalized two-variable Hermite–Apostol–Genocchi sum
 $\sum_{s=0}^{\lfloor n / 2 \rfloor} \frac{y^s G_{n - 2s}^{(1)}(x; \lambda)}{s!\,(n - 2s)!}$. -/
+@[expose, nolint defsWithUnderscore]
 noncomputable def unnormalizedHermiteGenocchi (lam : K) (n : ℕ) (x y : K) : K :=
   ∑ s ∈ range (n / 2 + 1), y ^ s * aeval x (apostolGenocchi 1 lam (n - 2 * s)) /
     ((s.factorial : K) * ((n - 2 * s).factorial : K))
@@ -644,8 +654,9 @@ theorem hermiteApostolGenocchiPoly_eq_factorial_mul_unnormalized (lam : K) (n : 
       (n.factorial : K) * unnormalizedHermiteGenocchi lam n x y :=
   hermiteApostolGenocchiPoly_eq_sum lam n x y
 
-/-- Odd multiplication formula for two-variable Hermite–Apostol–Genocchi polynomials: for odd
-$m \ge 1$, $G_n(m x, p y, \lambda) = m^{n - 1} \sum_{k=0}^{m-1} \lambda^k (-1)^k
+/-- Odd multiplication formula for two-variable Hermite–Apostol–Genocchi polynomials
+(Theorem 4.1, `main.tex:671-674`): for odd $m \ge 1$,
+$G_n(m x, p y, \lambda) = m^{n - 1} \sum_{k=0}^{m-1} \lambda^k (-1)^k
 G_n\bigl(x + \frac{k}{m}, \frac{p y}{m^2}, \lambda^m\bigr)$. -/
 theorem hermiteApostolGenocchiPoly_mul_of_odd {m : ℕ} (hm : Odd m) (n : ℕ) (x y p lam : K) :
     hermiteApostolGenocchiPoly lam n ((m : K) * x) (p * y) =
@@ -670,7 +681,8 @@ theorem hermiteApostolGenocchiPoly_mul_of_odd {m : ℕ} (hm : Odd m) (n : ℕ) (
   rw [hc, zpow_sub₀ hmK, zpow_natCast, zpow_one]; field_simp [hmK]
 
 /-- Odd multiplication formula for `hermiteApostolGenocchiPoly` in terms of
-`unnormalizedHermiteGenocchi` with the explicit $n!$ prefactor. -/
+`unnormalizedHermiteGenocchi` with the explicit $n!$ prefactor (Theorem 4.1, `main.tex:671-674`).
+-/
 theorem hermiteApostolGenocchiPoly_mul_of_odd_unnormalized {m : ℕ} (hm : Odd m) (n : ℕ)
     (x y p lam : K) :
     hermiteApostolGenocchiPoly lam n ((m : K) * x) (p * y) =
@@ -684,7 +696,8 @@ theorem hermiteApostolGenocchiPoly_mul_of_odd_unnormalized {m : ℕ} (hm : Odd m
       rw [hermiteApostolGenocchiPoly_eq_factorial_mul_unnormalized]; ring
   rw [hermiteApostolGenocchiPoly_mul_of_odd hm n x y p lam, hsum]; ring
 
-/-- Quadratic-scaling odd multiplication formula ($p = m^2$) for `hermiteApostolGenocchiPoly`:
+/-- Quadratic-scaling odd multiplication formula ($p = m^2$) for `hermiteApostolGenocchiPoly`
+(Remark 4.2, `main.tex:699-702`):
 $G_n(m x, m^2 y, \lambda) = m^{n - 1} \sum_{l=0}^{m-1} (-1)^l \lambda^l
 G_n\bigl(x + \frac{l}{m}, y, \lambda^m\bigr)$. -/
 theorem hermiteApostolGenocchiPoly_mul_sq_of_odd {m : ℕ} (hm : Odd m) (n : ℕ) (x y lam : K) :
@@ -696,7 +709,8 @@ theorem hermiteApostolGenocchiPoly_mul_sq_of_odd {m : ℕ} (hm : Odd m) (n : ℕ
   exact congrArg ((m : K) ^ ((n : ℤ) - 1) * ·) (sum_congr rfl fun l _ ↦ by
     rw [mul_div_cancel_left₀ y hm2, mul_comm (lam ^ l)])
 
-/-- Quadratic-scaling odd multiplication formula ($p = m^2$) for `unnormalizedHermiteGenocchi`. -/
+/-- Quadratic-scaling odd multiplication formula ($p = m^2$) for `unnormalizedHermiteGenocchi`
+(Remark 4.2, `main.tex:699-702`). -/
 theorem unnormalizedHermiteGenocchi_mul_sq_of_odd {m : ℕ} (hm : Odd m) (n : ℕ) (x y lam : K) :
     unnormalizedHermiteGenocchi lam n ((m : K) * x) ((m : K) ^ 2 * y) =
       (m : K) ^ ((n : ℤ) - 1) * ∑ l ∈ range m, (-1 : K) ^ l * lam ^ l *
@@ -717,7 +731,8 @@ end FieldIdentities
 section ComplexSpecializationAndBenchmarks
 
 /-- Positive-real/complex specialization of `hermiteApostolGenocchiPoly_mul_of_odd` for
-$x, y \in (0, \infty)$ (`Set.Ioi (0 : ℝ)`), odd $m \ge 1$, and $p, \lambda \in \mathbb{C}$. -/
+$x, y \in (0, \infty)$ (`Set.Ioi (0 : ℝ)`), odd $m \ge 1$, and $p, \lambda \in \mathbb{C}$
+(Theorem 4.1, `main.tex:671-674`). -/
 theorem hermiteApostolGenocchiPoly_mul_of_odd_Ioi {m : ℕ} (hm : Odd m) (n : ℕ)
     (x y : Set.Ioi (0 : ℝ)) (p lam : ℂ) :
     hermiteApostolGenocchiPoly lam n ((m : ℂ) * ((x : ℝ) : ℂ)) (p * ((y : ℝ) : ℂ)) =
@@ -726,8 +741,8 @@ theorem hermiteApostolGenocchiPoly_mul_of_odd_Ioi {m : ℕ} (hm : Odd m) (n : �
           (p * ((y : ℝ) : ℂ) / (m : ℂ) ^ 2) :=
   hermiteApostolGenocchiPoly_mul_of_odd hm n ((x : ℝ) : ℂ) ((y : ℝ) : ℂ) p lam
 
-/-- Counterexample showing that omitting $n!$ on the right-hand side of the two-variable odd
-multiplication formula fails on positive real inputs ($x = y = 1$, $m = p = \lambda = 1$, $n = 2$:
+/-- Counterexample showing that omitting $n!$ on the right-hand side of Theorem 4.1
+(`main.tex:671-697`) fails on positive real inputs ($x = y = 1$, $m = p = \lambda = 1$, $n = 2$:
 $1 \neq 1 / 2$). -/
 theorem counterexample_thm41_unnormalized :
     let x : ℝ := 1; let y : ℝ := 1

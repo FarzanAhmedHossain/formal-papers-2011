@@ -39,17 +39,17 @@ $\mathrm{Face}_{\max}(\mathcal{C})$ of the AWGN capacity region together with Pa
 
 ## Source correspondence
 
-* Section 2.2 (`\label{payoffsSection}`, lines 246–262 of `ISDG2010v3.tex`, `arXiv:1103.2496v1`):
+* Section 2.2 (lines 246–262 of `ISDG2010v3.tex`, `arXiv:1103.2496v1`):
   `coupledActionSet`, `coupledActionSet_eq_Icc`, `macPayoff`.
-* Section 2.2 (`\label{lembr1}`, lines 263–269): `maxFeasibleRate`, `bestReplyRate`,
+* Section 2.2, Lemma 1 and Eq. (5) (lines 263–269): `maxFeasibleRate`, `bestReplyRate`,
   `bestReplyRate_eq_maxFeasibleRate`, `lem_bestReply_unique_argmax`.
-* Section 2.2 (`\label{ne}`, lines 270–281): `prop_nashEquilibria_eq_maxFace`,
+* Section 2.2, Proposition 1 (lines 270–281): `prop_nashEquilibria_eq_maxFace`,
   `prop_nashEquilibria_paretoOptimal`, `convex_setOf_isConstrainedPureNash`,
   `isCompact_setOf_isConstrainedPureNash`, `maxFace_fin2_eq_setOf_minGuaranteedRate_le`.
 
 ## Formalization Notes
 
-* In `\label{ne}` (line 271), the displayed Nash equilibrium set omits explicit membership
+* In Proposition 1 (line 271), the displayed Nash equilibrium set omits explicit membership
   $\alpha \in \mathcal{C}$, which is stated in the proof on line 275. For $N = 2$ users,
   $\alpha_i \ge r_{i,\mathcal{N}}$ and $\sum_i \alpha_i = C_{\mathcal{N}}$ imply
   $\alpha \in \mathcal{C}$ (`maxFace_fin2_eq_setOf_minGuaranteedRate_le`), whereas for $N \ge 3$
@@ -57,7 +57,7 @@ $\mathrm{Face}_{\max}(\mathcal{C})$ of the AWGN capacity region together with Pa
   (`counterexample_prop1_fin3_outside_capacityRegion`).
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_1103_2496
 
@@ -77,13 +77,13 @@ def coupledActionSet [DecidableEq ι] (C : Finset ι → ℝ) (i : ι) (α : ι 
 theorem coupledActionSet_def [DecidableEq ι] (C : Finset ι → ℝ) (i : ι) (α : ι → ℝ) :
     coupledActionSet C i α =
       {y ∈ Set.Icc 0 (C {i}) | Function.update α i y ∈ capacityRegion C} :=
-  rfl
+  by rfl
 
 @[simp, grind =]
 theorem mem_coupledActionSet_iff [DecidableEq ι] {C : Finset ι → ℝ} {i : ι} {α : ι → ℝ} {y : ℝ} :
     y ∈ coupledActionSet C i α ↔
       (0 ≤ y ∧ y ≤ C {i}) ∧ Function.update α i y ∈ capacityRegion C :=
-  Iff.rfl
+  by exact Iff.rfl
 
 /-- If $\alpha \in \mathcal{C}$, then player $i$'s own rate $\alpha_i$ belongs to the coupled
 action set $\mathcal{A}_i(\alpha_{-i})$. -/
@@ -120,7 +120,7 @@ theorem maxFeasibleRate_def [Fintype ι] [DecidableEq ι]
       (Finset.univ.filter fun Ω : Finset ι ↦ i ∈ Ω).inf'
         ⟨{i}, Finset.mem_filter.mpr ⟨Finset.mem_univ _, Finset.mem_singleton_self i⟩⟩
         (fun Ω ↦ C Ω - ∑ k ∈ Ω.erase i, α k) :=
-  rfl
+  by rfl
 
 theorem maxFeasibleRate_le_of_mem [Fintype ι] [DecidableEq ι]
     {C : Finset ι → ℝ} {i : ι} {α : ι → ℝ} {Ω : Finset ι} (hi : i ∈ Ω) :
@@ -203,7 +203,7 @@ theorem bestReplyRate_def [Fintype ι] [DecidableEq ι]
     bestReplyRate P h σ₀sq i α =
       max (minGuaranteedRate P h σ₀sq i Finset.univ)
         (maxFeasibleRate (subsetCapacity P h σ₀sq) i α) :=
-  rfl
+  by rfl
 
 /-- Whenever the opponents' profile $(0, \alpha_{-i})$ is feasible in the AWGN capacity region, the
 minimum guaranteed rate $r_{i,\mathcal{N}}$ is bounded above by the maximum feasible rate
@@ -257,7 +257,7 @@ noncomputable def macPayoff (C : Finset ι → ℝ) (g : ι → ℝ → ℝ) (i 
 
 theorem macPayoff_def (C : Finset ι → ℝ) (g : ι → ℝ → ℝ) (i : ι) (α : ι → ℝ) :
     macPayoff C g i α = by classical exact if α ∈ capacityRegion C then g i (α i) else 0 :=
-  rfl
+  by rfl
 
 theorem macPayoff_of_mem {C : Finset ι → ℝ} {g : ι → ℝ → ℝ} {i : ι} {α : ι → ℝ}
     (hα : α ∈ capacityRegion C) :
@@ -330,7 +330,7 @@ theorem isConstrainedPureNash_iff [DecidableEq ι] {C : Finset ι → ℝ} {g : 
     IsConstrainedPureNash C g α ↔
       α ∈ capacityRegion C ∧
         ∀ i : ι, ∀ y : ℝ, macPayoff C g i (Function.update α i y) ≤ macPayoff C g i α :=
-  Iff.rfl
+  by exact Iff.rfl
 
 /-- A rate profile $\alpha$ is Pareto optimal in the capacity region $\mathcal{C}$ if $\alpha \in
 \mathcal{C}$ and no feasible profile $\beta \in \mathcal{C}$ weakly improves every user's payoff
@@ -348,7 +348,7 @@ theorem isParetoOptimalInRegion_iff {C : Finset ι → ℝ} {g : ι → ℝ → 
         ¬ ∃ β ∈ capacityRegion C,
           (∀ i, macPayoff C g i α ≤ macPayoff C g i β) ∧
             ∃ i, macPayoff C g i α < macPayoff C g i β :=
-  Iff.rfl
+  by exact Iff.rfl
 
 /-- Tight-coalition closure under union for submodular AWGN capacities: if $\alpha \in \mathcal{C}$
 saturates the capacity constraints of coalitions $A$ and $B$, then $\alpha$ also saturates the

@@ -72,7 +72,7 @@ vacuous; we exhibit a constant map on `S⁰` demonstrating that the dimension bo
 
 ## Source correspondence
 
-* Section 1, Lemma 1.1 (`Isometry_in_sphere.tex:73-79`):
+* Section 1, `Lema 1.1` / Lemma 1.1 (TeX label `pres_angulo`, `Isometry_in_sphere.tex:73-79`):
   `Papers.arxiv_1109_2866.preservesInner_of_mfderiv_inner_eq` and
   `Papers.arxiv_1109_2866.preservesInner_of_mfderiv_inner_eq_of_finrank` (with the tacit
   connectedness dimension bound `1 ≤ n` made explicit and shown sharp at `n = 0` by
@@ -585,9 +585,11 @@ private lemma dist_comp_le_of_mfderiv_inner_eq (hn : 1 ≤ n)
     linarith
   nlinarith [dist_nonneg (x := φ p) (y := φ q), dist_nonneg (x := p) (y := q)]
 
-/-- Let `E` be an `(n + 1)`-dimensional real inner product space with `1 ≤ n`. Every differentiable
-self-map `φ` of the unit sphere `Metric.sphere (0 : E) 1` whose differential preserves the round
-Riemannian inner product on every tangent space preserves the ambient inner product globally. -/
+/-- `Lema 1.1` / Lemma 1.1 (TeX label `pres_angulo`, `Isometry_in_sphere.tex:73-75`): let `E` be an
+`(n + 1)`-dimensional real inner product space with `1 ≤ n` (making explicit the paper's
+`ℕ = {1, 2, ...}` and connected-sphere convention). Every differentiable self-map `φ` of the unit
+sphere `Metric.sphere (0 : E) 1` whose differential preserves the round Riemannian inner product on
+every tangent space preserves the ambient inner product globally. -/
 theorem preservesInner_of_mfderiv_inner_eq_of_finrank (hn : 1 ≤ n)
     {φ : sphere (0 : E) 1 → sphere (0 : E) 1}
     (hφ : MDifferentiable (𝓡 n) (𝓡 n) φ)
@@ -619,7 +621,8 @@ section EuclideanSphere
 
 attribute [local instance] TauCeti.finrank_euclideanSpace_fin_succ_fact
 
-/-- Every differentiable self-map `φ` of the `n`-dimensional Euclidean unit sphere
+/-- `Lema 1.1` / Lemma 1.1 (TeX label `pres_angulo`, `Isometry_in_sphere.tex:73-75`): every
+differentiable self-map `φ` of the `n`-dimensional Euclidean unit sphere
 `Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1` (`1 ≤ n`) whose differential preserves the
 round Riemannian inner product on every tangent space preserves the ambient inner product
 globally. -/

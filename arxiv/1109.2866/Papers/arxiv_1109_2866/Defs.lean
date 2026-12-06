@@ -52,13 +52,13 @@ sphere is represented canonically by `Metric.sphere (0 : E) 1`.
 
 ## Source correspondence
 
-* Section 1, Definition 1.1 (`Isometry_in_sphere.tex:63-65`):
+* Section 1, `Definição 1.1` / Definition 1.1 (`Isometry_in_sphere.tex:63-65`):
   `Papers.arxiv_1109_2866.IsLinearIsometry` and
   `Papers.arxiv_1109_2866.linearMap_isLinearIsometry_iff`.
-* Section 1, Definition 1.2 (`Isometry_in_sphere.tex:66-68`):
+* Section 1, `Definição 1.2` / Definition 1.2 (`Isometry_in_sphere.tex:66-68`):
   `Papers.arxiv_1109_2866.PreservesInner`.
-* Section 1, Definition 1.3 (`Isometry_in_sphere.tex:69-71`):
-  represented canonically by `Metric.sphere (0 : E) 1` together with
+* Section 1, `Definição 1.3` / Definition 1.3 (`Isometry_in_sphere.tex:69-71`):
+  represented canonically by Mathlib's `Metric.sphere (0 : E) 1` together with
   `LinearIsometry.unitSphereMap` and `LinearIsometryEquiv.unitSphereEquiv`.
 -/
 
@@ -68,8 +68,9 @@ namespace Papers.arxiv_1109_2866
 
 /-! ### Linear isometries as unbundled maps -/
 
-/-- A map `f : E → F` between seminormed `𝕜`-modules is a `𝕜`-linear isometry if `f` is
-`𝕜`-linear and preserves norms of differences `‖f x - f y‖ = ‖x - y‖` for all `x, y : E`. -/
+/-- `Definição 1.1` / Definition 1.1 (`Isometry_in_sphere.tex:63-65`): a map `f : E → F` between
+seminormed `𝕜`-modules is a `𝕜`-linear isometry if `f` is `𝕜`-linear and preserves norms of
+differences `‖f x - f y‖ = ‖x - y‖` for all `x, y : E`. -/
 def IsLinearIsometry (𝕜 : Type*) {E F : Type*} [Semiring 𝕜]
     [SeminormedAddCommGroup E] [SeminormedAddCommGroup F] [Module 𝕜 E] [Module 𝕜 F]
     (f : E → F) : Prop :=
@@ -214,8 +215,9 @@ variable {𝕜 E F : Type*} [Semiring 𝕜]
 variable [SeminormedAddCommGroup E] [SeminormedAddCommGroup F]
 variable [Module 𝕜 E] [Module 𝕜 F]
 
-/-- A `𝕜`-linear map `f : E →ₗ[𝕜] F` is a `𝕜`-linear isometry if and only if
-`‖f x - f y‖ = ‖x - y‖` for all `x, y : E`. -/
+/-- `Definição 1.1` / Definition 1.1 (`Isometry_in_sphere.tex:63-65`): a `𝕜`-linear map
+`f : E →ₗ[𝕜] F` is a `𝕜`-linear isometry if and only if `‖f x - f y‖ = ‖x - y‖` for all
+`x, y : E`. -/
 theorem linearMap_isLinearIsometry_iff (f : E →ₗ[𝕜] F) :
     IsLinearIsometry 𝕜 f ↔ ∀ x y : E, ‖f x - f y‖ = ‖x - y‖ :=
   ⟨fun h ↦ h.norm_sub_eq, fun h ↦ ⟨f.isLinear, h⟩⟩
@@ -245,9 +247,9 @@ end LinearMapBridge
 
 /-! ### Inner-product-preserving maps between subsets -/
 
-/-- A map `f : A → B` between subsets `A : Set E` and `B : Set F` of `𝕜`-inner product spaces
-preserves the inner product if `⟪(f x : F), (f y : F)⟫_𝕜 = ⟪(x : E), (y : E)⟫_𝕜` for all
-`x, y : A`. -/
+/-- `Definição 1.2` / Definition 1.2 (`Isometry_in_sphere.tex:66-68`): a map `f : A → B` between
+subsets `A : Set E` and `B : Set F` of `𝕜`-inner product spaces preserves the inner product if
+`⟪(f x : F), (f y : F)⟫_𝕜 = ⟪(x : E), (y : E)⟫_𝕜` for all `x, y : A`. -/
 def PreservesInner (𝕜 : Type*) {E F : Type*} [RCLike 𝕜]
     [SeminormedAddCommGroup E] [InnerProductSpace 𝕜 E]
     [SeminormedAddCommGroup F] [InnerProductSpace 𝕜 F]
@@ -360,8 +362,9 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
 variable [SeminormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 variable [SeminormedAddCommGroup F] [InnerProductSpace 𝕜 F]
 
-/-- Restricting a bundled linear isometry `L : E →ₗᵢ[𝕜] F` to the unit sphere yields an
-inner-product-preserving map `Metric.sphere (0 : E) 1 → Metric.sphere (0 : F) 1`. -/
+/-- Restricting a bundled linear isometry `L : E →ₗᵢ[𝕜] F` to the unit sphere
+`Metric.sphere (0 : E) 1` (`Definição 1.3` / Definition 1.3, `Isometry_in_sphere.tex:69-71`) yields
+an inner-product-preserving map `Metric.sphere (0 : E) 1 → Metric.sphere (0 : F) 1`. -/
 theorem preservesInner_unitSphereMap (L : E →ₗᵢ[𝕜] F) :
     PreservesInner 𝕜 L.unitSphereMap :=
   fun x y ↦ by simp only [LinearIsometry.coe_unitSphereMap_apply, L.inner_map_map]

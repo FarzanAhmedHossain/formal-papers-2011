@@ -19,9 +19,9 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
 /-!
-# Lower Bound for the 45-Degree Rotated Rectilinear Hull in the Unit Square (Corollary 3.15)
+# Lower Bound for the 45-Degree Rotated Rectilinear Hull in the Unit Square (Corollary 3.14)
 
-This module proves **Corollary 3.15** (`main.tex:1287-1293`): for the 45-degree rotated
+This module proves **Corollary 3.14** (`main.tex:1287-1293`): for the 45-degree rotated
 rectilinear direction set `𝒟_{xy}'` (`rotatedRectilinearDirections`), the expected number of
 vertices of `𝒟_{xy}'-𝒞ℋ(N)` for `n` i.i.d. uniform points in `unitSquare` is `Ω(√n)`.
 
@@ -30,7 +30,7 @@ vertices of `𝒟_{xy}'-𝒞ℋ(N)` for `n` i.i.d. uniform points in `unitSquare
 * `isDirectionSet_rotatedRectilinearDirections`, `isClosed_rotatedRectilinearDirections`,
   `nonempty_rotatedRectilinearDirections`, `directionDensity_rotatedRectilinearDirections`:
   basic properties of `rotatedRectilinearDirections`.
-* `corollary_rotated_square_lower_bound`: **Corollary 3.15** (`main.tex:1287-1293`).
+* `corollary_rotated_square_lower_bound`: **Corollary 3.14** (`main.tex:1287-1293`).
 -/
 
 public section
@@ -498,9 +498,9 @@ private theorem ae_avoid_horizontal_line (n : ℕ) (c : ℝ) :
     (isClosed_eq (PiLp.continuous_apply 2 _ 1) continuous_const).measurableSet
   rw [hpre, hmp.measure_preimage hmeas.nullMeasurableSet, hnull]
 
-/-! ### Corollary 3.15 (`main.tex:1287-1293`) -/
+/-! ### Corollary 3.14 (`main.tex:1287-1293`) -/
 
-/-- **Corollary 3.15** (`main.tex:1287-1293`):
+/-- **Corollary 3.14** (`main.tex:1287-1293`):
 Let `𝒟_{xy}'` (`rotatedRectilinearDirections`) be the 45-degree rotation of the rectilinear
 direction set, and let `N` be `n ≥ 1` points chosen uniformly and independently from `unitSquare`.
 Then the expected number of vertices of `𝒟_{xy}'-𝒞ℋ(N)` is `Ω(√n)`. -/

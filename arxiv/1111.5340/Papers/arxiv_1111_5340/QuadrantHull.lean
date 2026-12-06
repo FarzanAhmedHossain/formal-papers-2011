@@ -763,7 +763,7 @@ private theorem expectedQuadrantBoundaryCount_unitHypercube_eq {d : ℕ}
       exact Set.eq_empty_iff_forall_notMem.mp hs (ω j) ⟨hz', ⟨j, rfl⟩⟩
   rw [himg, Set.ncard_image_of_injective _ (add_left_injective a)]
 
-/-- **Theorem 4.5** (`theorem:main`, `main.tex:1404-1411`):
+/-- **Theorem 4.5** (`main.tex:1404-1411`):
 For every dimension `d ≥ 1`, there exists a constant `C > 0` (depending only on `d`) such that for
 every axis-parallel unit hypercube `unitHypercube a ⊆ ℝᵈ` and every `n ≥ 1`, the expected number
 of points of an i.i.d. uniform sample `S` of size `n` lying on the boundary of `𝒬_{sc}-co(S)` is

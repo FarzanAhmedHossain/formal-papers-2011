@@ -69,7 +69,7 @@ We establish four main components:
 
 ## Source correspondence
 
-* Section 1, Lemma 1.2 (`Isometry_in_sphere.tex:81-97`):
+* Section 1, `Lema 1.2` / Lemma 1.2 (TeX label `pres_dist_1`, `Isometry_in_sphere.tex:81-97`):
   `Papers.arxiv_1109_2866.isLinearIsometry_of_norm_sub_eq_of_map_zero` and
   `Papers.arxiv_1109_2866.isLinearIsometry_of_norm_sub_eq_of_map_zero_between` (proved in full
   generality for arbitrary real inner product spaces without completeness, separability, or
@@ -82,7 +82,8 @@ We establish four main components:
   `Papers.arxiv_1109_2866.norm_radialSphereExtension_sub_eq`,
   `Papers.arxiv_1109_2866.isLinearIsometry_radialSphereExtension`, and
   `Papers.arxiv_1109_2866.radialSphereLinearIsometry`.
-* Section 2, Theorem 2.1 (`Isometry_in_sphere.tex:102-127`):
+* Section 2, `Teorema 2.1` / Theorem 2.1 (TeX label `teo_principal`,
+  `Isometry_in_sphere.tex:102-127`):
   `Papers.arxiv_1109_2866.exists_isLinearIsometry_restrict_eq`, together with uniqueness and
   bundled upgrades `Papers.arxiv_1109_2866.exists_unique_isLinearIsometry_restrict_eq`,
   `Papers.arxiv_1109_2866.exists_linearIsometry_unitSphereMap_eq`, and
@@ -99,8 +100,9 @@ namespace Papers.arxiv_1109_2866
 
 section OriginFixingIsometry
 
-/-- Every origin-fixing map `f : E → F` between real inner product spaces that preserves norms of
-differences `‖f x - f y‖ = ‖x - y‖` is an `ℝ`-linear isometry. Neither surjectivity, completeness,
+/-- `Lema 1.2` / Lemma 1.2 (TeX label `pres_dist_1`, `Isometry_in_sphere.tex:81-83`): every
+origin-fixing map `f : E → F` between real inner product spaces that preserves norms of differences
+`‖f x - f y‖ = ‖x - y‖` is an `ℝ`-linear isometry. Neither surjectivity, completeness,
 separability, nor finite dimensionality is required. -/
 theorem isLinearIsometry_of_norm_sub_eq_of_map_zero_between
     {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -124,8 +126,9 @@ theorem isLinearIsometry_of_norm_sub_eq_of_map_zero_between
   · simpa using hcomb v 1 w
   · simpa [hzero] using hcomb 0 c w
 
-/-- Every origin-fixing self-map `F : E → E` of a real inner product space that preserves norms of
-differences `‖F x - F y‖ = ‖x - y‖` is an `ℝ`-linear isometry. -/
+/-- `Lema 1.2` / Lemma 1.2 (TeX label `pres_dist_1`, `Isometry_in_sphere.tex:81-83`): every
+origin-fixing self-map `F : E → E` of a real inner product space that preserves norms of differences
+`‖F x - F y‖ = ‖x - y‖` is an `ℝ`-linear isometry. -/
 theorem isLinearIsometry_of_norm_sub_eq_of_map_zero
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     {F : E → E} (hdist : ∀ x y : E, ‖F x - F y‖ = ‖x - y‖) (hzero : F 0 = 0) :
@@ -204,7 +207,8 @@ section RadialExtensionNormed
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- Positively homogeneous radial extension of a unit-sphere self-map
+/-- `Teorema 2.1` / Theorem 2.1 (TeX label `teo_principal`, `Isometry_in_sphere.tex:106-112`):
+positively homogeneous radial extension of a unit-sphere self-map
 `φ : Metric.sphere (0 : E) 1 → Metric.sphere (0 : E) 1` to the ambient normed real vector space `E`,
 mapping `0` to `0` and `x ≠ 0` to `‖x‖ • φ (‖x‖⁻¹ • x)`. -/
 noncomputable def radialSphereExtension
@@ -369,8 +373,9 @@ theorem unitSphereMap_radialSphereLinearIsometry
   ext x
   simp
 
-/-- Every inner-product-preserving self-map `φ` of the unit sphere `Metric.sphere (0 : E) 1` of a
-real inner product space `E` is the restriction of an `ℝ`-linear isometry `F : E → E`. -/
+/-- `Teorema 2.1` / Theorem 2.1 (TeX label `teo_principal`, `Isometry_in_sphere.tex:102-104`): every
+inner-product-preserving self-map `φ` of the unit sphere `Metric.sphere (0 : E) 1` of a real inner
+product space `E` is the restriction of an `ℝ`-linear isometry `F : E → E`. -/
 theorem exists_isLinearIsometry_restrict_eq
     {φ : Metric.sphere (0 : E) 1 → Metric.sphere (0 : E) 1}
     (hφ : PreservesInner ℝ φ) :
@@ -379,8 +384,9 @@ theorem exists_isLinearIsometry_restrict_eq
   ⟨radialSphereExtension φ, isLinearIsometry_radialSphereExtension hφ,
     radialSphereExtension_coe_sphere φ⟩
 
-/-- Every inner-product-preserving self-map `φ` of the unit sphere `Metric.sphere (0 : E) 1` of a
-real inner product space `E` extends to a unique `ℝ`-linear isometry `F : E → E`. -/
+/-- `Teorema 2.1` / Theorem 2.1 (TeX label `teo_principal`, `Isometry_in_sphere.tex:102-104`): every
+inner-product-preserving self-map `φ` of the unit sphere `Metric.sphere (0 : E) 1` of a real inner
+product space `E` extends to a unique `ℝ`-linear isometry `F : E → E`. -/
 theorem exists_unique_isLinearIsometry_restrict_eq
     {φ : Metric.sphere (0 : E) 1 → Metric.sphere (0 : E) 1}
     (hφ : PreservesInner ℝ φ) :
@@ -398,16 +404,18 @@ theorem exists_unique_isLinearIsometry_restrict_eq
   simpa only [LinearIsometry.coe_toLinearMap, IsLinearIsometry.coe_toLinearIsometry,
     coe_radialSphereLinearIsometry] using DFunLike.congr_fun hL v
 
-/-- Every inner-product-preserving self-map `φ` of `Metric.sphere (0 : E) 1` arises as
-`F.unitSphereMap` for a bundled linear isometry `F : E →ₗᵢ[ℝ] E`. -/
+/-- `Teorema 2.1` / Theorem 2.1 (TeX label `teo_principal`, `Isometry_in_sphere.tex:102-104`): every
+inner-product-preserving self-map `φ` of `Metric.sphere (0 : E) 1` arises as `F.unitSphereMap` for a
+bundled linear isometry `F : E →ₗᵢ[ℝ] E`. -/
 theorem exists_linearIsometry_unitSphereMap_eq
     {φ : Metric.sphere (0 : E) 1 → Metric.sphere (0 : E) 1}
     (hφ : PreservesInner ℝ φ) :
     ∃ F : E →ₗᵢ[ℝ] E, F.unitSphereMap = φ :=
   ⟨radialSphereLinearIsometry hφ, unitSphereMap_radialSphereLinearIsometry hφ⟩
 
-/-- Every inner-product-preserving self-map `φ` of `Metric.sphere (0 : E) 1` arises as
-`F.unitSphereMap` for a unique bundled linear isometry `F : E →ₗᵢ[ℝ] E`. -/
+/-- `Teorema 2.1` / Theorem 2.1 (TeX label `teo_principal`, `Isometry_in_sphere.tex:102-104`): every
+inner-product-preserving self-map `φ` of `Metric.sphere (0 : E) 1` arises as `F.unitSphereMap` for a
+unique bundled linear isometry `F : E →ₗᵢ[ℝ] E`. -/
 theorem exists_unique_linearIsometry_unitSphereMap_eq
     {φ : Metric.sphere (0 : E) 1 → Metric.sphere (0 : E) 1}
     (hφ : PreservesInner ℝ φ) :

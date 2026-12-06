@@ -2,7 +2,7 @@
 
 ## Formalization Notes
 
-This file records the four statement discrepancies identified in `ExpConv-arXiv-Sept2011.tex` (`arXiv:1109.5509v1`, 26 September 2011) during formalization under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), together with compiling counterexamples and amended statements. Minor tacit non-degeneracy hypotheses (such as `0 < x` and `x ∉ ℤ` at Gamma poles in `(2.9)–(2.10)`, and the paper's standing `λ ≠ 0` hypothesis from Section 2) are incorporated directly in the corresponding theorems without separate listing.
+This file records the four statement discrepancies identified in `ExpConv-arXiv-Sept2011.tex` (`arXiv:1109.5509v1`, 26 September 2011) during formalization under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), together with compiling counterexamples and amended statements. Minor tacit non-degeneracy hypotheses (such as `0 < x` and `x ∉ ℤ` at Gamma poles in `(2.9)–(2.10)`, `1 ≤ n` in Theorems 4.1–4.3, `λ ≠ 1` in `(3.26)`, real-valuedness on `[-1, 1]`, and the paper's standing `λ ≠ 0` hypothesis from Section 2) are incorporated directly in the corresponding theorems without separate listing.
 
 ### 1. Missing $w^n$ Factor in Eq. `(3.25)` (line 721)
 
@@ -61,7 +61,7 @@ Scope boundaries and statement notes:
 
 ## Module Map
 
-All modules live under `Papers/arxiv_1109_5509/` and are exported by `Papers/arxiv_1109_5509.lean`:
+All modules live under `Papers/arxiv_1109_5509/`:
 
 | Module | Mathematical Content & Source Correspondence |
 |:--- |:--- |

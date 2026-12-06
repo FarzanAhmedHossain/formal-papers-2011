@@ -21,33 +21,36 @@ import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 /-!
 # Stirling Bounds and Gegenbauer Coefficient Asymptotics
 
-Formalizes Section 2.2 Stirling bounds (`\label{stirling}`), Section 3.2 coefficient asymptotics
-and monotonicity (Lemma 3.2 `\label{lm:asympgk}`, Lemma 3.3 `\label{lemma1.5}`), and the binomial
+Formalizes Section 2.2 Stirling bounds (eq. `(2.11)`), Section 3.2 coefficient asymptotics
+and monotonicity (Lemma 3.2, eq. `(3.9)`, and Lemma 3.3, eqs. `(3.10)–(3.13)`), and the binomial
 generating series of Gegenbauer coefficients of Xie, Wang, and Zhao (`arXiv:1109.5509`) under
 standard Lean axioms.
 
 ## Main declarations
 
-* `Papers.«arxiv-1109.5509».stirling_gamma_add_one_bounds`:
-  two-sided Stirling bounds for `Γ(x + 1)` on `[1, ∞)` (`\label{stirling}`).
-* `Papers.«arxiv-1109.5509».gegenbauerCoeff_gamma_bounds`:
-  Lemma 3.2 (`\label{lm:asympgk}`) two-sided asymptotic bounds for `Γ(λ) g_k^λ / (k + λ)^{λ - 1}`.
-* `Papers.«arxiv-1109.5509».gegenbauerRatioDiff_strictMono_of_one_lt`,
-  `Papers.«arxiv-1109.5509».abs_gegenbauerCoeff_strictAnti_of_lt_one`,
-  `Papers.«arxiv-1109.5509».neg_gegenbauerRatioDiff_strictMono_of_lt_one`,
-  `Papers.«arxiv-1109.5509».abs_gegenbauerRatioDiff_mul_coeff_lt_one`:
-  Lemma 3.3 (`\label{lemma1.5}`) monotonicity and product bounds for `g_k^λ` and `d_{n,k}^λ`.
-* `Papers.«arxiv-1109.5509».hasSum_gegenbauerCoeff_zpow`,
-  `Papers.«arxiv-1109.5509».summable_abs_gegenbauerCoeff_rpow`,
-  `Papers.«arxiv-1109.5509».tsum_gegenbauerCoeff_rpow_eq`:
+* `Papers.arxiv_1109_5509.stirling_gamma_add_one_bounds`:
+  two-sided Stirling bounds for `Γ(x + 1)` on `[1, ∞)` (eq. `(2.11)`).
+* `Papers.arxiv_1109_5509.gegenbauerCoeff_gamma_bounds`:
+  Lemma 3.2 (`ExpConv-arXiv-Sept2011.tex:481–486`) two-sided asymptotic bounds for `Γ(λ) g_k^λ / (k
+  + λ)^{λ - 1}`.
+* `Papers.arxiv_1109_5509.gegenbauerRatioDiff_strictMono_of_one_lt`,
+  `Papers.arxiv_1109_5509.abs_gegenbauerCoeff_strictAnti_of_lt_one`,
+  `Papers.arxiv_1109_5509.neg_gegenbauerRatioDiff_strictMono_of_lt_one`,
+  `Papers.arxiv_1109_5509.abs_gegenbauerRatioDiff_mul_coeff_lt_one`:
+  Lemma 3.3 (`ExpConv-arXiv-Sept2011.tex:493–513`) monotonicity and product bounds for `g_k^λ` and
+  `d_{n,k}^λ`.
+* `Papers.arxiv_1109_5509.hasSum_gegenbauerCoeff_zpow`,
+  `Papers.arxiv_1109_5509.summable_abs_gegenbauerCoeff_rpow`,
+  `Papers.arxiv_1109_5509.tsum_gegenbauerCoeff_rpow_eq`:
   binomial series identities for `∑ g_k^λ w^{-2k} = (1 - w^{-2})^{-λ}`.
 
 ## Source correspondence
 
 * `ExpConv-arXiv-Sept2011.tex` (`arXiv:1109.5509`):
-  - `\label{stirling}`: `stirling_gamma_add_one_bounds`.
-  - `\label{lm:asympgk}`: `gegenbauerCoeff_gamma_bounds`.
-  - `\label{lemma1.5}`: `gegenbauerRatioDiff_strictMono_of_one_lt`,
+  - Section 2.2 (`eq. (2.11)`, `ExpConv-arXiv-Sept2011.tex:311`): `stirling_gamma_add_one_bounds`.
+  - Lemma 3.2 (`eq. (3.9)`, `ExpConv-arXiv-Sept2011.tex:481–486`): `gegenbauerCoeff_gamma_bounds`.
+  - Lemma 3.3 (`eqs. (3.10)–(3.13)`, `ExpConv-arXiv-Sept2011.tex:493–513`):
+    `gegenbauerRatioDiff_strictMono_of_one_lt`,
     `abs_gegenbauerCoeff_strictAnti_of_lt_one`,
     `neg_gegenbauerRatioDiff_strictMono_of_lt_one`,
     `abs_gegenbauerRatioDiff_mul_coeff_lt_one`.
@@ -367,7 +370,7 @@ private lemma stirlingLogRem_bounds {x : ℝ} (hx : 0 < x) :
   exact ⟨ge_of_tendsto' hlim_sub fun N ↦ (hsum N).1,
     le_of_tendsto_of_tendsto' hlim_sub hlim_rhs fun N ↦ (hsum N).2⟩
 
-/-- Stirling's two-sided inequalities (`eq. (2.11)`, `\label{stirling}`):
+/-- Stirling's two-sided inequalities (eq. `(2.11)`, `ExpConv-arXiv-Sept2011.tex:311`):
 `√(2π) x^{x + 1/2} e^{-x} ≤ Γ(x + 1) ≤ √(2π) x^{x + 1/2} e^{-x} e^{1/(12x)}` for `x ≥ 1`. -/
 theorem stirling_gamma_add_one_bounds {x : ℝ} (hx : 1 ≤ x) :
     Real.sqrt (2 * Real.pi) * x ^ (x + 1 / 2) * Real.exp (-x) ≤ Real.Gamma (x + 1) ∧
@@ -400,7 +403,8 @@ end StirlingBounds
 
 section GegenbauerCoeffAsymptotics
 
-/-- Lemma 3.2 (`\label{lm:asympgk}`, eq. `(3.9)`): for `λ > -1/2`, `λ ≠ 0`, `k ≥ 1`, and
+/-- Lemma 3.2 (eq. `(3.9)`, `ExpConv-arXiv-Sept2011.tex:481–486`): for `λ > -1/2`, `λ ≠ 0`, `k ≥ 1`,
+and
 `k + λ ≥ 1`,
 `exp(-1/(12k)) (1 + λ/k)^{k + 1/2} e^{-λ} ≤ Γ(λ) g_k^λ / (k + λ)^{λ - 1}` and
 `Γ(λ) g_k^λ / (k + λ)^{λ - 1} ≤ exp(1/(12(k + λ))) (1 + λ/k)^{k + 1/2} e^{-λ}`. -/
@@ -511,7 +515,8 @@ theorem gegenbauerCoeff_strictMono_of_one_lt {lam : ℝ} (hlam : 1 < lam) :
   rw [← hrec] at hlt
   exact lt_of_mul_lt_mul_left hlt hk_pos.le
 
-/-- Lemma 3.3(i) (`\label{lemma1.5}`, eq. `(3.10)`): for `λ > 1` and `1 ≤ k₁ < k₂ ≤ n`,
+/-- Lemma 3.3(i) (eq. `(3.10)`, `ExpConv-arXiv-Sept2011.tex:493–513`): for `λ > 1` and `1 ≤ k₁ < k₂
+≤ n`,
 `0 < d_{n,k₁}^λ < d_{n,k₂}^λ < 1`. -/
 theorem gegenbauerRatioDiff_strictMono_of_one_lt {lam : ℝ} (hlam : 1 < lam) (n : ℕ)
     {k₁ k₂ : ℕ} (hk₁ : 1 ≤ k₁) (hk₁₂ : k₁ < k₂) (hk₂n : k₂ ≤ n) :
@@ -528,7 +533,8 @@ theorem gegenbauerRatioDiff_strictMono_of_one_lt {lam : ℝ} (hlam : 1 < lam) (n
     exact div_lt_div_of_pos_right (hmono (by omega)) hgn_pos
   · rw [sub_lt_self_iff]; exact div_pos (hpos (n - k₂)) hgn_pos
 
-/-- Lemma 3.3(ii) first chain (`\label{lemma1.5}`, eq. `(3.11)`): for `-1/2 < λ < 1` with `λ ≠ 0`,
+/-- Lemma 3.3(ii) first chain (eq. `(3.11)`, `ExpConv-arXiv-Sept2011.tex:493–513`): for `-1/2 < λ <
+1` with `λ ≠ 0`,
 `|g_k^λ|` is strictly decreasing in `k`. -/
 theorem abs_gegenbauerCoeff_strictAnti_of_lt_one {lam : ℝ} (hlam1 : -1 / 2 < lam)
     (hlam2 : lam < 1) (hne : lam ≠ 0) :
@@ -544,7 +550,8 @@ theorem abs_gegenbauerCoeff_strictAnti_of_lt_one {lam : ℝ} (hlam1 : -1 / 2 < l
   rw [← hrec] at hlt
   exact lt_of_mul_lt_mul_left hlt (by positivity)
 
-/-- Lemma 3.3(ii) second chain (`\label{lemma1.5}`, eq. `(3.12)`): for `-1/2 < λ < 1` with `λ ≠ 0`
+/-- Lemma 3.3(ii) second chain (eq. `(3.12)`, `ExpConv-arXiv-Sept2011.tex:493–513`): for `-1/2 < λ <
+1` with `λ ≠ 0`
 and `1 ≤ k₁ < k₂ ≤ n - 1`, `0 < -d_{n,k₁}^λ < -d_{n,k₂}^λ`. -/
 theorem neg_gegenbauerRatioDiff_strictMono_of_lt_one {lam : ℝ} (hlam1 : -1 / 2 < lam)
     (hlam2 : lam < 1) (hne : lam ≠ 0) {n k₁ k₂ : ℕ} (hk₁ : 1 ≤ k₁) (hk₁₂ : k₁ < k₂)
@@ -589,7 +596,8 @@ theorem abs_gegenbauerCoeff_add_eq_prod {lam : ℝ} (hlam : -1 / 2 < lam) {r : �
     rw [show r + (m + 1) = (r + m) + 1 by omega, ← mul_div_assoc]
     exact eq_div_of_mul_eq h1.ne' ((mul_comm _ _).trans (hrec.trans (mul_comm _ _)))
 
-/-- Lemma 3.3(ii) third inequality (`\label{lemma1.5}`, eq. `(3.13)`): for `-1/2 < λ < 1` with
+/-- Lemma 3.3(ii) third inequality (eq. `(3.13)`, `ExpConv-arXiv-Sept2011.tex:493–513`): for `-1/2 <
+λ < 1` with
 `λ ≠ 0`, `n ≥ 3`, and `1 ≤ k ≤ n - 1`, `|d_{n,k}^λ g_k^λ| < 1`. -/
 theorem abs_gegenbauerRatioDiff_mul_coeff_lt_one {lam : ℝ} (hlam1 : -1 / 2 < lam)
     (hlam2 : lam < 1) (hne : lam ≠ 0) {n k : ℕ} (hn : 3 ≤ n) (hk1 : 1 ≤ k)

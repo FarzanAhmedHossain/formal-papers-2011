@@ -23,24 +23,26 @@ import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 /-!
 # Incomplete Gamma and Shifted Power-Exponential Integral Estimates
 
-Auxiliary analytic estimates used in the proof of Theorem 3.1(i) (`\label{thm3.1}`, proof
-display `\label{temp0}`) of Xie, Wang, and Zhao (`arXiv:1109.5509`) under standard Lean axioms.
+Auxiliary analytic estimates used in the proof of Theorem 3.1(i)
+(`ExpConv-arXiv-Sept2011.tex:550–615`,
+integral comparison display at line 603) of Xie, Wang, and Zhao (`arXiv:1109.5509`) under standard
+Lean axioms.
 
 ## Main declarations
 
-* `Papers.«arxiv-1109.5509».summable_shifted_rpow_exp`:
+* `Papers.arxiv_1109_5509.summable_shifted_rpow_exp`:
   summability of `j ↦ (c + (j + 1))^p * exp(-α * (j + 1))`.
-* `Papers.«arxiv-1109.5509».shifted_rpow_exp_sum_le_integral`:
+* `Papers.arxiv_1109_5509.shifted_rpow_exp_sum_le_integral`:
   integral comparison `∑_{j=0}^∞ (c + j + 1)^p e^{-α(j+1)} ≤ ∫_0^∞ (c + u)^p e^{-α u} du`
   under `p ≤ α (c + 1)`.
-* `Papers.«arxiv-1109.5509».shifted_rpow_exp_integral_le`:
+* `Papers.arxiv_1109_5509.shifted_rpow_exp_integral_le`:
   upper bound `∫_0^∞ (m + λ + u)^{λ - 1} ρ^{-2u} du ≤ ⌊λ⌋! (m + λ)^{⌊λ⌋} ρ^2 / (2 ln ρ)^λ`.
 
 ## Source correspondence
 
 * `ExpConv-arXiv-Sept2011.tex` (`arXiv:1109.5509`):
-  - `\label{incompleteGamma}` (`eq. (2.12)`), `\label{incompleteGammaP1}` (`eq. (2.13)`), and
-    Theorem 3.1(i) (`\label{thm3.1}`, `\label{temp0}`):
+  - Section 2.2 (`eqs. (2.12)–(2.13)`, `ExpConv-arXiv-Sept2011.tex:316–321`) and
+    Theorem 3.1(i) (`ExpConv-arXiv-Sept2011.tex:550–615`):
     `shifted_rpow_exp_sum_le_integral`, `shifted_rpow_exp_integral_le`.
 
 -/
@@ -708,7 +710,8 @@ theorem summable_shifted_rpow_exp {p α c : ℝ} (hp : 0 < p) (hα : 0 < α) (hc
   rw [intervalIntegral.integral_const, smul_eq_mul, hsub1, one_mul] at hc_int
   exact hc_int
 
-/-- Series-to-integral bound (Theorem 3.1(i), `\label{temp0}`): for `0 < p`, `0 < α`, `2 < c`,
+/-- Series-to-integral bound (Theorem 3.1(i), `ExpConv-arXiv-Sept2011.tex:603–605`): for `0 < p`, `0
+< α`, `2 < c`,
 `p < c + 1`, and `p ≤ α (c + 1)`,
 `∑_{j=0}^∞ (c + j + 1)^p e^{-α(j+1)} ≤ ∫_0^∞ (c + u)^p e^{-α u} du`. -/
 theorem shifted_rpow_exp_sum_le_integral {p α c : ℝ} (hp : 0 < p) (hα : 0 < α)
@@ -826,7 +829,8 @@ theorem shifted_rpow_exp_sum_le_integral {p α c : ℝ} (hp : 0 < p) (hα : 0 < 
   exact htail_sum.tsum_le_tsum (fun j ↦ hterm_le (j + 1))
     ((summable_nat_add_iff 2).mpr hhasSum_int.summable)
 
-/-- Incomplete Gamma upper bound (Theorem 3.1(i), `\label{temp0}`): for `1 < ρ`, `1 < λ`, and
+/-- Incomplete Gamma upper bound (Theorem 3.1(i), `ExpConv-arXiv-Sept2011.tex:605–613`): for `1 <
+ρ`, `1 < λ`, and
 `1 ≤ m`,
 `∫_0^∞ (m + λ + u)^{λ - 1} e^{-(2 ln ρ) u} du ≤ ⌊λ⌋! (m + λ)^{⌊λ⌋} ρ^2 / (2 ln ρ)^λ`. -/
 theorem shifted_rpow_exp_integral_le {ρ lam : ℝ} (hρ : 1 < ρ) (hlam : 1 < lam)
@@ -912,20 +916,11 @@ theorem shifted_rpow_exp_integral_le {ρ lam : ℝ} (hρ : 1 < ρ) (hlam : 1 < l
           (∫ y in Set.Ioi (α * c), Real.exp (-y) * y ^ p) ≤
             ∫ y in Set.Ioi (α * c), Real.exp (-y) * y ^ N := by
         refine MeasureTheory.setIntegral_mono_on ?_ ?_ measurableSet_Ioi fun y hy ↦ ?_
-        · have hΓ := Real.Gamma_eq_integral (show 0 < lam by linarith)
-          have hint0 : IntegrableOn (fun t : ℝ ↦ Real.exp (-t) * t ^ p) (Set.Ioi 0) volume := by
-            by_contra hnot
-            dsimp [p] at hnot
-            rw [MeasureTheory.integral_undef hnot] at hΓ
-            exact (Real.Gamma_pos_of_pos (by linarith)).ne' hΓ
+        · have hint0 : IntegrableOn (fun t : ℝ ↦ Real.exp (-t) * t ^ p) (Set.Ioi 0) volume := by
+            simpa [p] using Real.GammaIntegral_convergent (show 0 < lam by linarith)
           exact hint0.mono_set (Set.Ioi_subset_Ioi (by positivity))
         · have hint0 : IntegrableOn (fun t : ℝ ↦ Real.exp (-t) * t ^ N) (Set.Ioi 0) volume := by
-            have hΓ := Real.Gamma_eq_integral (show 0 < (N : ℝ) + 1 by positivity)
-            have hint1 : IntegrableOn (fun t : ℝ ↦ Real.exp (-t) * t ^ (((N : ℝ) + 1) - 1))
-                (Set.Ioi 0) volume := by
-              by_contra hnot
-              rw [MeasureTheory.integral_undef hnot] at hΓ
-              exact (Real.Gamma_pos_of_pos (by positivity)).ne' hΓ
+            have hint1 := Real.GammaIntegral_convergent (show 0 < (N : ℝ) + 1 by positivity)
             simpa [Real.rpow_natCast] using hint1
           exact hint0.mono_set (Set.Ioi_subset_Ioi (by positivity))
         · have hy1 : 1 ≤ y := hac1.trans (le_of_lt hy)
@@ -960,10 +955,7 @@ theorem shifted_rpow_exp_integral_le {ρ lam : ℝ} (hρ : 1 < ρ) (hlam : 1 < l
     · push Not at hac1
       have hΓ := Real.Gamma_eq_integral (show 0 < lam by linarith)
       have hint0 : IntegrableOn (fun t : ℝ ↦ Real.exp (-t) * t ^ p) (Set.Ioi 0) volume := by
-        by_contra hnot
-        dsimp [p] at hnot
-        rw [MeasureTheory.integral_undef hnot] at hΓ
-        exact (Real.Gamma_pos_of_pos (by linarith)).ne' hΓ
+        simpa [p] using Real.GammaIntegral_convergent (show 0 < lam by linarith)
       have hle_gamma :
           (∫ y in Set.Ioi (α * c), Real.exp (-y) * y ^ p) ≤ Real.Gamma lam := by
         rw [hΓ]

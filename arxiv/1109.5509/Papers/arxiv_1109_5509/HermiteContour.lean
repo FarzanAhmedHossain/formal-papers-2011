@@ -10,12 +10,16 @@ module
    endorsement by the original authors is implied. See README.md.
 -/
 
+public import PaperLib.Analysis.Complex.LogarithmicPotential.Basic
+public import PaperLib.NumericalAnalysis.Approximation.Joukowsky
+public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.Complex.CauchyIntegral
+public import Mathlib.LinearAlgebra.Lagrange
 public import Mathlib.MeasureTheory.Integral.CircleIntegral
-public import Papers.arxiv_1109_5509.Defs
 
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import Papers.arxiv_1109_5509.Defs
 
 /-!
 # Hermite's Contour Integral on Bernstein Ellipses and Error Bounds
@@ -25,29 +29,29 @@ Formalizes Hermite's contour integral representation on the Bernstein ellipse $\
 pointwise interpolation and nodal-derivative contour error bounds of Xie, Wang, and Zhao
 (`arXiv:1109.5509`):
 
-* `Papers.«arxiv-1109.5509».cauchy_integral_bernsteinEllipse`: Cauchy's integral formula on
+* `Papers.arxiv_1109_5509.cauchy_integral_bernsteinEllipse`: Cauchy's integral formula on
   $\partial\mathcal{E}_\rho$ parameterized by $w = \rho e^{i\theta}$.
-* `Papers.«arxiv-1109.5509».integral_poly_div_bernsteinEllipse_eq_zero`: vanishing of the contour
+* `Papers.arxiv_1109_5509.integral_poly_div_bernsteinEllipse_eq_zero`: vanishing of the contour
   integral of $P(z) / (Q(z)(z - x_0))$ when $\deg P \le n$ and $\deg Q = n + 1$ has all roots in
   $[-1, 1]$.
-* `Papers.«arxiv-1109.5509».hermite_ellipse_sub_interp`: Hermite's contour integral for the
+* `Papers.arxiv_1109_5509.hermite_ellipse_sub_interp`: Hermite's contour integral for the
   interpolation error $(u - I_n u)(x_0)$ (`eq. (2.19)`).
-* `Papers.«arxiv-1109.5509».hermite_ellipse_deriv_sub_interp_at_node`: Hermite's contour integral
+* `Papers.arxiv_1109_5509.hermite_ellipse_deriv_sub_interp_at_node`: Hermite's contour integral
   for the nodal derivative error $(u - I_n u)'(x_j)$ (`eq. (2.20)`).
-* `Papers.«arxiv-1109.5509».abs_sub_interp_le_of_ellipse`,
-  `Papers.«arxiv-1109.5509».abs_deriv_sub_interp_at_node_le_of_ellipse`: general contour error
+* `Papers.arxiv_1109_5509.abs_sub_interp_le_of_ellipse`,
+  `Papers.arxiv_1109_5509.abs_deriv_sub_interp_at_node_le_of_ellipse`: general contour error
   bounds for interpolation and nodal spectral differentiation (`eq. (4.3)`, `eq. (4.12)`,
   `eq. (4.20)`, `eq. (4.21)`).
 
 ## Source correspondence
 
 * `ExpConv-arXiv-Sept2011.tex` (`arXiv:1109.5509`):
-  - `\label{Berellips}`, `\label{Lehp}`, `\label{drho}`: Bernstein ellipse parameterization and
+  - Eqs. `(2.15), (2.17), (2.18)` (`ExpConv-arXiv-Sept2011.tex:338,364,368`): Bernstein ellipse
+    parameterization and
     perimeter/distance bounds.
-  - `\label{Hermite}` (`eq. (2.19)`): `hermite_ellipse_sub_interp`.
-  - `\label{HermiteSP}` (`eq. (2.20)`): `hermite_ellipse_deriv_sub_interp_at_node`.
-  - `\label{HermiteSP10}` (`eq. (4.3)`), `\label{HermiteSP10a}` (`eq. (4.12)`),
-    `\label{HermiteSPGGL1}` (`eq. (4.20)`), `\label{HermiteSPGGL3}` (`eq. (4.21)`):
+  - Eq. `(2.19)` (`ExpConv-arXiv-Sept2011.tex:385`): `hermite_ellipse_sub_interp`.
+  - Eq. `(2.20)` (`ExpConv-arXiv-Sept2011.tex:392`): `hermite_ellipse_deriv_sub_interp_at_node`.
+  - Eqs. `(4.3), (4.12), (4.20), (4.21)` (`ExpConv-arXiv-Sept2011.tex:909,1010,1093,1118`):
     `abs_sub_interp_le_of_ellipse`, `abs_deriv_sub_interp_at_node_le_of_ellipse`.
 
 ## Formalization notes
@@ -666,8 +670,9 @@ theorem integral_poly_div_bernsteinEllipse_eq_zero {ρ : ℝ} (hρ : 1 < ρ) {n 
     linarith
   rw [le_div_iff₀ hR0] at h1; rw [div_lt_iff₀ (half_pos hpos)] at hR_gt; nlinarith
 
-/-- **Hermite's contour integral on the Bernstein ellipse (`eq. (2.19)`)** for the Lagrange
-interpolation remainder `(u - I_n u)(x_0)` on `[-1, 1]`. -/
+/-- **Hermite's contour integral on the Bernstein ellipse** (eq. `(2.19)`,
+`ExpConv-arXiv-Sept2011.tex:385`) for
+the Lagrange interpolation remainder `(u - I_n u)(x_0)` on `[-1, 1]`. -/
 theorem hermite_ellipse_sub_interp {ρ : ℝ} (hρ : 1 < ρ) {U : Set ℂ} (hU : IsOpen U)
     (hρU : closure (bernsteinEllipse ρ) ⊆ U) {u : ℂ → ℂ} (hu : DifferentiableOn ℂ u U)
     (hu_real : ∀ t ∈ Icc (-1 : ℝ) 1, (u t).im = 0) {n : ℕ} {Q : ℝ[X]}
@@ -697,8 +702,9 @@ theorem hermite_ellipse_sub_interp {ρ : ℝ} (hρ : 1 < ρ) {U : Set ℂ} (hU :
     rw [ofReal_poly_eval, hQ_fac]
   rw [hQx₀, hQ_fac _, mul_div_mul_left _ _ (ofReal_ne_zero.mpr hlc)]; ring
 
-/-- **Hermite's contour integral for nodal derivatives (`eq. (2.20)`)** at every node `x j` of
-`Q_{n+1}`. -/
+/-- **Hermite's contour integral for nodal derivatives** (eq. `(2.20)`,
+`ExpConv-arXiv-Sept2011.tex:392`) at
+every node `x j` of `Q_{n+1}`. -/
 theorem hermite_ellipse_deriv_sub_interp_at_node {ρ : ℝ} (hρ : 1 < ρ) {U : Set ℂ} (hU : IsOpen U)
     (hρU : closure (bernsteinEllipse ρ) ⊆ U) {u : ℂ → ℂ} (hu : DifferentiableOn ℂ u U)
     (hu_real : ∀ t ∈ Icc (-1 : ℝ) 1, (u t).im = 0) {n : ℕ} {Q : ℝ[X]}
@@ -826,7 +832,8 @@ theorem hermite_ellipse_deriv_sub_interp_at_node {ρ : ℝ} (hρ : 1 < ρ) {U : 
   refine intervalIntegral.integral_congr fun θ _ ↦ ?_
   rw [hQ_deriv_eq, hQ_fac _, mul_div_mul_left _ _ (ofReal_ne_zero.mpr hlc)]
 
-/-- **Pointwise interpolation error bound on the Bernstein ellipse** (`eq. (4.3)`, `eq. (4.20)`). -/
+/-- **Pointwise interpolation error bound on the Bernstein ellipse** (eqs. `(4.3)`, `(4.20)`,
+`ExpConv-arXiv-Sept2011.tex:909,1093`). -/
 theorem abs_sub_interp_le_of_ellipse {ρ : ℝ} (hρ : 1 < ρ) {U : Set ℂ} (hU : IsOpen U)
     (hρU : closure (bernsteinEllipse ρ) ⊆ U) {u : ℂ → ℂ} (hu : DifferentiableOn ℂ u U)
     (hu_real : ∀ t ∈ Icc (-1 : ℝ) 1, (u t).im = 0) {n : ℕ} {Q : ℝ[X]}
@@ -843,7 +850,8 @@ theorem abs_sub_interp_le_of_ellipse {ρ : ℝ} (hρ : 1 < ρ) {U : Set ℂ} (hU
     hermite_ellipse_sub_interp hρ hU hρU hu hu_real hQ_deg hx_inj hx_Icc hx_root hx₀]
   exact norm_two_pi_I_inv_mul_integral_ellipse_le hρ hm_Q hQ_lb hM_ρ hu_ub hx₀
 
-/-- **Nodal derivative error bound on the Bernstein ellipse** (`eq. (4.12)`, `eq. (4.21)`). -/
+/-- **Nodal derivative error bound on the Bernstein ellipse** (eqs. `(4.12)`, `(4.21)`,
+`ExpConv-arXiv-Sept2011.tex:1010,1118`). -/
 theorem abs_deriv_sub_interp_at_node_le_of_ellipse {ρ : ℝ} (hρ : 1 < ρ) {U : Set ℂ}
     (hU : IsOpen U) (hρU : closure (bernsteinEllipse ρ) ⊆ U) {u : ℂ → ℂ}
     (hu : DifferentiableOn ℂ u U) (hu_real : ∀ t ∈ Icc (-1 : ℝ) 1, (u t).im = 0)

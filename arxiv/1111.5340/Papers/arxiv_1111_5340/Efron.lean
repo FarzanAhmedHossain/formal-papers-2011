@@ -26,9 +26,9 @@ import Mathlib.Topology.Algebra.Monoid
 # Measurability, Integrability, and Efron's Theorem (Lemma 2.1)
 
 This module establishes Borel measurability and integrability of the random hull areas and
-vertex/boundary counts appearing in Har-Peled (`arXiv:1111.5340`), proves a unified product-measure
-splitting lemma and abstract Efron inequality, and deduces **Lemma 2.1**
-(`lemma:area:to:vertices`, `main.tex:341-350`, Efron's Theorem).
+vertex/boundary counts appearing in Har-Peled (`arXiv:1111.5340v1`), proves a unified
+product-measure splitting lemma and abstract Efron inequality, and deduces **Lemma 2.1**
+(`main.tex:341-350`, Efron's Theorem).
 
 ## Main results
 
@@ -38,7 +38,7 @@ splitting lemma and abstract Efron inequality, and deduces **Lemma 2.1**
   `k`-point subsample of `ω`.
 * `efron_abstract_bound`: unified Efron inequality linking expected hull volume to expected
   boundary/vertex count.
-* `lemma_area_to_vertices`: **Lemma 2.1** (`lemma:area:to:vertices`, `main.tex:341-350`).
+* `lemma_area_to_vertices`: **Lemma 2.1** (`main.tex:341-350`).
 -/
 
 public section
@@ -743,7 +743,7 @@ theorem efron_abstract_bound {d m k : ℕ} {C : Set (EuclideanSpace ℝ (Fin d))
           (1 - (∫ η, volume.real (C ∩ H (Set.range η)) ∂μK) / volume.real C) := by
         simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
 
-/-- **Lemma 2.1** (`lemma:area:to:vertices`, `main.tex:341-350`, Efron's Theorem):
+/-- **Lemma 2.1** (`main.tex:341-350`, Efron's Theorem):
 Let `C` be a bounded measurable convex set in the plane of positive area, such that the expected
 area of the convex hull of `k` i.i.d. uniform points from `C` is at least
 `(1 - f k) * volume.real C` for all `k : ℕ`. Then for every `n : ℕ`, the expected number of

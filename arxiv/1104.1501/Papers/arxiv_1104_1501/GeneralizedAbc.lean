@@ -42,7 +42,7 @@ Jolany and Hesam Sharifi, *"Some results for the Apostol-Genocchi polynomials of
 
 ## Source correspondence
 
-- `arXiv:1104.1501v1`, Section 1 (pp. 3–4): `PowerSeries.posPowSeries`,
+- `arXiv:1104.1501v1`, Section 1 (`main.tex:192-227`, pp. 3–4): `PowerSeries.posPowSeries`,
   `PowerSeries.posCPowSeries`, `PowerSeries.genBernoulliAbcSeries`,
   `PowerSeries.mul_genBernoulliAbcSeries`, `genBernoulliAbcPoly`, `genBernoulliAbPoly`,
   `PowerSeries.genEulerAbSeries`, `PowerSeries.mul_genEulerAbSeries`, `genEulerAbNumber`,
@@ -50,16 +50,17 @@ Jolany and Hesam Sharifi, *"Some results for the Apostol-Genocchi polynomials of
   `genApostolGenocchiPoly`, `genApostolGenocchiAbPoly`, `genApostolGenocchiNumber`,
   `genApostolGenocchiPoly_zero`, `genApostolGenocchiAbPoly_one`,
   `genApostolGenocchiPoly_one_exp_exp`
-- `arXiv:1104.1501v1`, Section 3 (pp. 9–11):
-  - Theorem 3.1: `genApostolGenocchiNumber_eq_apostolGenocchi`
-  - Theorem 3.2: `genApostolGenocchiPoly_eq_apostolGenocchi`
-  - Theorem 3.3 (Eqs. (2)–(7)): `genApostolGenocchiPoly_add_one`,
-    `genApostolGenocchiPoly_add_order_shift`, `genApostolGenocchiPoly_order_sub`,
-    `genApostolGenocchiPoly_add_order_conv`, `iteratedDeriv_genApostolGenocchiPoly_of_le`,
-    `iteratedDeriv_genApostolGenocchiPoly`, `intervalIntegral_genApostolGenocchiPoly`,
-    `mul_intervalIntegral_genApostolGenocchiPoly`
-  - Remark 3.4: `counterexample_rem34_unhalved`, `genApostolGenocchiPoly_deriv_recurrence`
-  - Remark 3.5: `Polynomial.aeval_bernoulli_eq_sum_erase_one_euler`,
+- `arXiv:1104.1501v1`, Section 3 (`main.tex:549-661`, pp. 9–11):
+  - Theorem 3.1 (`main.tex:565-568`): `genApostolGenocchiNumber_eq_apostolGenocchi`
+  - Theorem 3.2 (`main.tex:581-584`): `genApostolGenocchiPoly_eq_apostolGenocchi`
+  - Theorem 3.3 (Eqs. (2)–(7), `main.tex:604-624`):
+    `genApostolGenocchiPoly_add_one`, `genApostolGenocchiPoly_add_order_shift`,
+    `genApostolGenocchiPoly_order_sub`, `genApostolGenocchiPoly_add_order_conv`,
+    `iteratedDeriv_genApostolGenocchiPoly_of_le`, `iteratedDeriv_genApostolGenocchiPoly`,
+    `intervalIntegral_genApostolGenocchiPoly`, `mul_intervalIntegral_genApostolGenocchiPoly`
+  - Remark 3.4 (`main.tex:636-644`): `counterexample_rem34_unhalved`,
+    `genApostolGenocchiPoly_deriv_recurrence`
+  - Remark 3.5 (`main.tex:645-661`): `Polynomial.aeval_bernoulli_eq_sum_erase_one_euler`,
     `counterexample_rem35_unshifted`, `genBernoulliAbPoly_add_eq_sum_genocchi`,
     `Polynomial.aeval_genocchi_add_eq_sum_euler`,
     `Polynomial.aeval_genocchi_add_eq_sum_pow_euler`,
@@ -76,7 +77,7 @@ Jolany and Hesam Sharifi, *"Some results for the Apostol-Genocchi polynomials of
   `genBernoulliAbPoly_add_eq_sum_genocchi`).
 -/
 
-@[expose] public section
+public section
 
 open Finset PowerSeries
 
@@ -157,6 +158,7 @@ namespace PowerSeries
 /-- Real formal exponential power series $a^{u X} = \exp(u (\ln a) X) \in \mathbb{R}\llbracket X
 \rrbracket$ for a positive real base $a > 0$ (set to $0$ when $a \le 0$ so `Real.log` is never
 evaluated on nonpositive reals). -/
+@[expose, nolint defsWithUnderscore]
 noncomputable def posPowSeries (a u : ℝ) : ℝ⟦X⟧ :=
   @ite ℝ⟦X⟧ (0 < a) (Classical.propDecidable _) (rescale (u * Real.log a) (exp ℝ)) 0
 
@@ -174,6 +176,7 @@ theorem posPowSeries_of_pos {a : ℝ} (ha : 0 < a) (u : ℝ) :
 /-- Complex formal exponential power series $a^{u X} = \exp(u (\ln a) X) \in \mathbb{C}\llbracket X
 \rrbracket$ for a positive real base $a > 0$ (set to $0$ when $a \le 0$ so `Real.log` is never
 evaluated on nonpositive reals). -/
+@[expose, nolint defsWithUnderscore]
 noncomputable def posCPowSeries (a u : ℝ) : ℂ⟦X⟧ :=
   @ite ℂ⟦X⟧ (0 < a) (Classical.propDecidable _)
     (rescale ((u * Real.log a : ℝ) : ℂ) (exp ℂ)) 0
@@ -193,6 +196,7 @@ theorem posCPowSeries_of_pos {a : ℝ} (ha : 0 < a) (u : ℝ) :
 /-- Formal exponential generating power series $\frac{X c^{x X}}{b^X - a^X} \in
 \mathbb{R}\llbracket X \rrbracket$ of the generalized $(a, b, c)$-Bernoulli polynomials for
 $a, b, c > 0$ with $a \ne b$ (and $0$ outside that domain). -/
+@[expose, nolint defsWithUnderscore]
 noncomputable def genBernoulliAbcSeries (a b c x : ℝ) : ℝ⟦X⟧ :=
   @ite ℝ⟦X⟧ (0 < a ∧ 0 < b ∧ 0 < c ∧ a ≠ b) (Classical.propDecidable _)
     (posPowSeries c x * (mk fun p ↦ coeff (p + 1) (posPowSeries b 1 - posPowSeries a 1))⁻¹) 0
@@ -247,6 +251,7 @@ theorem genBernoulliAbcSeries_one_exp_exp (x : ℝ) :
 
 /-- Formal exponential generating power series $\frac{2}{b^X + a^X} \in \mathbb{R}\llbracket X
 \rrbracket$ of the generalized $(a, b)$-Euler numbers for $a, b > 0$ (and $0$ otherwise). -/
+@[expose, nolint defsWithUnderscore]
 noncomputable def genEulerAbSeries (a b : ℝ) : ℝ⟦X⟧ :=
   @ite ℝ⟦X⟧ (0 < a ∧ 0 < b) (Classical.propDecidable _)
     (2 * (posPowSeries b 1 + posPowSeries a 1)⁻¹) 0
@@ -287,6 +292,7 @@ of the generalized $(a, b, c)$-Apostol–Genocchi family for $a, b > 0$ away fro
 $(a = b \wedge \lambda = -1)$ (and $0$ outside that domain), constructed from
 $D(X) = \lambda \exp((\ln b) X) + \exp((\ln a) X)$ via $2 X D(X)^{-1}$ when $\lambda \ne -1$ and
 by cancelling $X$ when $\lambda = -1$. -/
+@[expose, nolint defsWithUnderscore]
 noncomputable def genApostolGenocchiKernel (a b : ℝ) (lam : ℂ) : ℂ⟦X⟧ :=
   @ite ℂ⟦X⟧ (0 < a ∧ 0 < b ∧ (a ≠ b ∨ lam ≠ -1)) (Classical.propDecidable _)
     (let D : ℂ⟦X⟧ := C lam * posCPowSeries b 1 + posCPowSeries a 1
@@ -363,6 +369,7 @@ end PowerSeries
 open PowerSeries
 
 /-- Generalized $(a, b, c)$-Bernoulli polynomial $B_n(x; a, b, c) \in \mathbb{R}$. -/
+@[expose, nolint defsWithUnderscore]
 noncomputable def genBernoulliAbcPoly (n : ℕ) (x a b c : ℝ) : ℝ :=
   (n.factorial : ℝ) * coeff n (PowerSeries.genBernoulliAbcSeries a b c x)
 
@@ -370,6 +377,7 @@ theorem genBernoulliAbcPoly_def (n : ℕ) (x a b c : ℝ) : genBernoulliAbcPoly 
     (n.factorial : ℝ) * coeff n (PowerSeries.genBernoulliAbcSeries a b c x) := rfl
 
 /-- Generalized $(a, b)$-Bernoulli polynomial $B_n(x; a, b) = B_n(x; a, b, e) \in \mathbb{R}$. -/
+@[expose, nolint defsWithUnderscore]
 noncomputable def genBernoulliAbPoly (n : ℕ) (x a b : ℝ) : ℝ :=
   genBernoulliAbcPoly n x a b (Real.exp 1)
 
@@ -396,6 +404,7 @@ theorem genBernoulliAbPoly_one_exp (n : ℕ) (x : ℝ) : genBernoulliAbPoly n x 
   rw [genBernoulliAbPoly_def, genBernoulliAbcPoly_one_exp_exp]
 
 /-- Generalized $(a, b)$-Euler number $E_n(a, b) = n!\,[X^n]\mathcal{E}(a, b)(X) \in \mathbb{R}$. -/
+@[expose, nolint defsWithUnderscore]
 noncomputable def genEulerAbNumber (n : ℕ) (a b : ℝ) : ℝ :=
   (n.factorial : ℝ) * coeff n (PowerSeries.genEulerAbSeries a b)
 
@@ -417,6 +426,7 @@ theorem genEulerAbNumber_one_exp (n : ℕ) : genEulerAbNumber n 1 (Real.exp 1) =
 $G_n^{(l)}(x; a, b, c; \lambda) \in \mathbb{C}$, defined for positive bases $a, b, c > 0$ away from
 the singular locus $(a = b \wedge \lambda = -1)$ via `PowerSeries.genApostolGenocchiKernel` and
 `PowerSeries.posCPowSeries`. -/
+@[expose, nolint defsWithUnderscore]
 noncomputable def genApostolGenocchiPoly (l : ℕ) (a b c : ℝ) (lam : ℂ) (n : ℕ) (x : ℝ) : ℂ :=
   (n.factorial : ℂ) *
     coeff n (PowerSeries.genApostolGenocchiKernel a b lam ^ l * PowerSeries.posCPowSeries c x)
@@ -428,6 +438,7 @@ theorem genApostolGenocchiPoly_def (l : ℕ) (a b c : ℝ) (lam : ℂ) (n : ℕ)
 
 /-- Generalized higher-order $(a, b)$-Apostol–Genocchi polynomial
 $G_n^{(l)}(x, a, b; \lambda) = G_n^{(l)}(x; a, b, e; \lambda) \in \mathbb{C}$. -/
+@[expose, nolint defsWithUnderscore]
 noncomputable def genApostolGenocchiAbPoly (l : ℕ) (a b : ℝ) (lam : ℂ) (n : ℕ) (x : ℝ) : ℂ :=
   genApostolGenocchiPoly l a b (Real.exp 1) lam n x
 
@@ -437,6 +448,7 @@ theorem genApostolGenocchiAbPoly_def (l : ℕ) (a b : ℝ) (lam : ℂ) (n : ℕ)
 
 /-- Generalized higher-order $(a, b)$-Apostol–Genocchi number
 $G_n^{(l)}(a, b; \lambda) = n!\,[X^n]\bigl(K_G(a, b; \lambda)(X)^l\bigr) \in \mathbb{C}$. -/
+@[expose, nolint defsWithUnderscore]
 noncomputable def genApostolGenocchiNumber (l : ℕ) (a b : ℝ) (lam : ℂ) (n : ℕ) : ℂ :=
   (n.factorial : ℂ) * coeff n (PowerSeries.genApostolGenocchiKernel a b lam ^ l)
 
@@ -526,7 +538,7 @@ theorem PowerSeries.genApostolGenocchiKernel_eq_mul_rescale {a b : ℝ} (ha : 0 
     _ = 2 * X := by rw [← map_mul, inv_mul_cancel₀ hδ, map_one, mul_one]
 
 /-- Reduction of $G_n^{(l)}(x; a, b, c; \lambda)$ to `Polynomial.apostolGenocchi` for positive
-$a, b, c \in \mathbb{R}$ with $a \ne b$. -/
+$a, b, c \in \mathbb{R}$ with $a \ne b$ (Theorem 3.2, `main.tex:581-584`). -/
 theorem genApostolGenocchiPoly_eq_apostolGenocchi (x : ℝ) (n l : ℕ) {a b c : ℝ} (ha : 0 < a)
     (hb : 0 < b) (hc : 0 < c) (hab : a ≠ b) (lam : ℂ) :
     genApostolGenocchiPoly l a b c lam n x =
@@ -560,7 +572,7 @@ theorem genApostolGenocchiPoly_eq_apostolGenocchi (x : ℝ) (n l : ℕ) {a b c :
   field_simp [Nat.cast_ne_zero.mpr n.factorial_ne_zero, pow_ne_zero l hδ]
 
 /-- Reduction of $G_n^{(l)}(a, b; \lambda)$ to `Polynomial.apostolGenocchi` for positive
-distinct $a, b \in \mathbb{R}$. -/
+distinct $a, b \in \mathbb{R}$ (Theorem 3.1, `main.tex:565-568`). -/
 theorem genApostolGenocchiNumber_eq_apostolGenocchi (n l : ℕ) {a b : ℝ} (ha : 0 < a) (hb : 0 < b)
     (hab : a ≠ b) (lam : ℂ) :
     genApostolGenocchiNumber l a b lam n =
@@ -582,7 +594,7 @@ private lemma coeff_genApostolGenocchiPoly_series (l : ℕ) (a b : ℝ) {c : ℝ
     inv_mul_cancel_left₀ (Nat.cast_ne_zero.mpr n.factorial_ne_zero)]
 
 /-- Unit-step translation identity for $G_n^{(l)}(x; a, b, c; \lambda)$ for positive
-$a, b, c \in \mathbb{R}$ with $a \ne b$. -/
+$a, b, c \in \mathbb{R}$ with $a \ne b$ (Theorem 3.3, Eq. (2), `main.tex:604-608`). -/
 theorem genApostolGenocchiPoly_add_one {a b c : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)
     (hab : a ≠ b) (x : ℝ) (n l : ℕ) (lam : ℂ) :
     genApostolGenocchiPoly l a b c lam n (x + 1) =
@@ -613,7 +625,7 @@ theorem genApostolGenocchiPoly_add_one {a b c : ℝ} (ha : 0 < a) (hb : 0 < b) (
             δ ^ ((k : ℤ) - (l : ℤ))) := by rw [hzpow]
 
 /-- Order-shift parameter-rescaling identity for $G_n^{(l)}(x; a, b, c; \lambda)$ ($a, b, c > 0$,
-$a \ne b$). -/
+$a \ne b$; Theorem 3.3, Eq. (3), `main.tex:609-611`). -/
 theorem genApostolGenocchiPoly_add_order_shift {a b c : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)
     (hab : a ≠ b) (x : ℝ) (n l : ℕ) (lam : ℂ) :
     genApostolGenocchiPoly l a b c lam n (x + l) =
@@ -627,7 +639,7 @@ theorem genApostolGenocchiPoly_add_order_shift {a b c : ℝ} (ha : 0 < a) (hb : 
       -(l : ℝ) * Real.log a + (x + (l : ℝ)) * Real.log c by ring]
 
 /-- Order-reflection parameter-rescaling identity for $G_n^{(l)}(x; a, b, c; \lambda)$
-($a, b, c > 0$, $a \ne b$). -/
+($a, b, c > 0$, $a \ne b$; Theorem 3.3, Eq. (4), `main.tex:612-614`). -/
 theorem genApostolGenocchiPoly_order_sub {a b c : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)
     (hab : a ≠ b) (x : ℝ) (n l : ℕ) (lam : ℂ) :
     genApostolGenocchiPoly l a b c lam n ((l : ℝ) - x) =
@@ -636,7 +648,7 @@ theorem genApostolGenocchiPoly_order_sub {a b c : ℝ} (ha : 0 < a) (hb : 0 < b)
   exact genApostolGenocchiPoly_add_order_shift ha hb hc hab (-x) n l lam
 
 /-- Order-addition binomial convolution for $G_n^{(l)}(x; a, b, c; \lambda)$ for positive
-$a, b, c \in \mathbb{R}$ with $a \ne b$. -/
+$a, b, c \in \mathbb{R}$ with $a \ne b$ (Theorem 3.3, Eq. (5), `main.tex:615-617`). -/
 theorem genApostolGenocchiPoly_add_order_conv {a b c : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)
     (hab : a ≠ b) (x y : ℝ) (n l m : ℕ) (lam : ℂ) :
     genApostolGenocchiPoly (l + m) a b c lam n (x + y) =
@@ -727,7 +739,7 @@ private lemma hasDerivAt_genApostolGenocchiPoly (l : ℕ) {a b c : ℝ} (ha : 0 
       ((x * Real.log c : ℝ) : ℂ) ^ (m - k) * (Real.log c : ℂ) * hch
 
 /-- Spatial $\ell$-th derivative of $G_n^{(l)}(x; a, b, c; \lambda)$ via $n^{\underline{\ell}}$
-for positive $a, b, c \in \mathbb{R}$ with $a \ne b$:
+for positive $a, b, c \in \mathbb{R}$ with $a \ne b$ (Theorem 3.3, Eq. (6), `main.tex:618-620`):
 $\frac{\partial^\ell}{\partial x^\ell} G_n^{(l)}(x; a, b, c; \lambda) =
 n^{\underline{\ell}}\,(\ln c)^\ell\,G_{n-\ell}^{(l)}(x; a, b, c; \lambda)$. -/
 theorem iteratedDeriv_genApostolGenocchiPoly {a b c : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)
@@ -747,7 +759,7 @@ theorem iteratedDeriv_genApostolGenocchiPoly {a b c : ℝ} (ha : 0 < a) (hb : 0 
     rw [hd.deriv, Nat.descFactorial_succ, Nat.cast_mul, pow_succ, Nat.sub_sub]; ring
 
 /-- Spatial $\ell$-th derivative of $G_n^{(l)}(x; a, b, c; \lambda)$ for $\ell \le n$ and positive
-$a, b, c \in \mathbb{R}$ with $a \ne b$:
+$a, b, c \in \mathbb{R}$ with $a \ne b$ (Theorem 3.3, Eq. (6), `main.tex:618-620`):
 $\frac{\partial^\ell}{\partial x^\ell} G_n^{(l)}(x; a, b, c; \lambda) =
 \frac{n!}{(n - \ell)!}\,(\ln c)^\ell\,G_{n-\ell}^{(l)}(x; a, b, c; \lambda)$. -/
 theorem iteratedDeriv_genApostolGenocchiPoly_of_le {a b c : ℝ} (ha : 0 < a) (hb : 0 < b)
@@ -761,7 +773,8 @@ theorem iteratedDeriv_genApostolGenocchiPoly_of_le {a b c : ℝ} (ha : 0 < a) (h
     mul_div_cancel_left₀ _ (Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero (n - ℓ)))]
 
 /-- Division-free interval integral identity for $G_n^{(l)}(x; a, b, c; \lambda)$ for positive
-$a, b, c \in \mathbb{R}$ with $a \ne b$ (including $c = 1$). -/
+$a, b, c \in \mathbb{R}$ with $a \ne b$ (including $c = 1$;
+Theorem 3.3, Eq. (7), `main.tex:621-623`). -/
 theorem mul_intervalIntegral_genApostolGenocchiPoly {a b c : ℝ} (ha : 0 < a) (hb : 0 < b)
     (hc : 0 < c) (hab : a ≠ b) (n l : ℕ) (lam : ℂ) (s t : ℝ) :
     (((n + 1 : ℕ) : ℂ) * (Real.log c : ℂ)) *
@@ -778,7 +791,7 @@ theorem mul_intervalIntegral_genApostolGenocchiPoly {a b c : ℝ} (ha : 0 < a) (
     ((continuous_const.mul hcont).intervalIntegrable s t)
 
 /-- Interval integral of $G_n^{(l)}(x; a, b, c; \lambda)$ for positive $a, b, c \in \mathbb{R}$
-with $a \ne b$ and $c \ne 1$. -/
+with $a \ne b$ and $c \ne 1$ (Theorem 3.3, Eq. (7), `main.tex:621-623`). -/
 theorem intervalIntegral_genApostolGenocchiPoly {a b c : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)
     (hab : a ≠ b) (hc1 : c ≠ 1) (n l : ℕ) (lam : ℂ) (s t : ℝ) :
     (∫ x in s..t, genApostolGenocchiPoly l a b c lam n x) =
@@ -797,9 +810,10 @@ end ReductionAndStructure
 
 section DifferentialRecurrenceAndConvolutions
 
-/-- Concrete refutation of the unhalved differential recurrence at $a = 1$, $b = c = e$, $x = 0$,
-$\lambda = 1$, $l = 1$, and $n = 2$ (satisfying $a > 0$, $b > 0$, $c > 0$, $a \ne b$, $a \ne -b$):
-the unhalved left-hand side equals $2$, whereas the right-hand side equals $1$. -/
+/-- Concrete refutation of the unhalved differential recurrence in Remark 3.4 (`main.tex:636-644`)
+at $a = 1$, $b = c = e$, $x = 0$, $\lambda = 1$, $l = 1$, and $n = 2$ (satisfying $a > 0$, $b > 0$,
+$c > 0$, $a \ne b$, $a \ne -b$): the unhalved left-hand side equals $2$, whereas the right-hand
+side equals $1$. -/
 theorem counterexample_rem34_unhalved :
     (0 : ℝ) < 1 ∧ 0 < Real.exp 1 ∧ (1 : ℝ) ≠ Real.exp 1 ∧ (1 : ℝ) ≠ -Real.exp 1 ∧
       ((1 : ℕ) : ℂ) * (1 : ℂ) * (Real.log (Real.exp 1 / 1) : ℂ) *
@@ -823,7 +837,8 @@ theorem counterexample_rem34_unhalved :
     apostolGenocchiNumber_one_one, genocchiNumber_two]; norm_num
 
 /-- Repaired differential recurrence for $G_n^{(l)}(x; a, b, c; \lambda)$ for positive
-$a, b, c \in \mathbb{R}$ away from the singular locus $(a = b \wedge \lambda = -1)$ ($n \ge 1$). -/
+$a, b, c \in \mathbb{R}$ away from the singular locus $(a = b \wedge \lambda = -1)$ ($n \ge 1$;
+Remark 3.4, `main.tex:636-644`). -/
 theorem genApostolGenocchiPoly_deriv_recurrence {a b c : ℝ} {lam : ℂ} (ha : 0 < a) (hb : 0 < b)
     (hc : 0 < c) (h : a ≠ b ∨ lam ≠ -1) {n : ℕ} (hn : 1 ≤ n) (l : ℕ) (x : ℝ) :
     (1 / 2 : ℂ) * (l : ℂ) * lam * (Real.log (b / a) : ℂ) *
@@ -909,7 +924,7 @@ theorem genApostolGenocchiPoly_deriv_recurrence {a b c : ℝ} {lam : ℂ} (ha : 
   rwa [hLHS, hRHS] at hc_eq
 
 /-- Cheon–Srivastava expansion of $B_n(x)$ in terms of $E_{n-k}(x)$ over any commutative
-$\mathbb{Q}$-algebra $R$:
+$\mathbb{Q}$-algebra $R$ (Remark 3.5, `main.tex:645-647`):
 $B_n(x) = \sum_{k \in \{0, \dots, n\} \setminus \{1\}} \binom{n}{k} B_k E_{n-k}(x)$. -/
 theorem Polynomial.aeval_bernoulli_eq_sum_erase_one_euler {R : Type*} [CommRing R] [Algebra ℚ R]
     (n : ℕ) (x : R) :
@@ -954,9 +969,9 @@ theorem Polynomial.aeval_bernoulli_eq_sum_erase_one_euler {R : Type*} [CommRing 
     exact sum_congr rfl fun k hk ↦ by
       have hk1 : k ≠ 1 := fun heq ↦ h1 (heq ▸ hk); simp only [hk1, ↓reduceIte]
 
-/-- Concrete refutation of the unshifted $(a, b)$-Bernoulli–Genocchi identity at $n = 0$, $a = 1$,
-$b = e$, and $x = y = 0$ ($a > 0$, $b > 0$, $a \ne b$): $B_0(0 + 0; 1, e) = 1$, whereas
-replacing $G_{n-k+1}(x)$ by $G_{n-k}(x)$ produces $G_0(0) = 0$. -/
+/-- Concrete refutation of the unshifted $(a, b)$-Bernoulli–Genocchi identity in Remark 3.5
+(`main.tex:650`) at $n = 0$, $a = 1$, $b = e$, and $x = y = 0$ ($a > 0$, $b > 0$, $a \ne b$):
+$B_0(0 + 0; 1, e) = 1$, whereas replacing $G_{n-k+1}(x)$ by $G_{n-k}(x)$ produces $G_0(0) = 0$. -/
 theorem counterexample_rem35_unshifted :
     (0 : ℝ) < 1 ∧ 0 < Real.exp 1 ∧ (1 : ℝ) ≠ Real.exp 1 ∧
       genBernoulliAbPoly 0 (0 + 0) 1 (Real.exp 1) ≠
@@ -966,7 +981,8 @@ theorem counterexample_rem35_unshifted :
   ⟨zero_lt_one, Real.exp_pos 1, ne_of_lt (lt_of_le_of_lt (by norm_num)
     (Real.add_one_lt_exp one_ne_zero)), by simp⟩
 
-/-- Repaired $(a, b)$-Bernoulli–Genocchi convolution for positive distinct $a, b \in \mathbb{R}$. -/
+/-- Repaired $(a, b)$-Bernoulli–Genocchi convolution for positive distinct $a, b \in \mathbb{R}$
+(Remark 3.5, `main.tex:650`). -/
 theorem genBernoulliAbPoly_add_eq_sum_genocchi {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (hab : a ≠ b)
     (n : ℕ) (x y : ℝ) :
     genBernoulliAbPoly n (x + y) a b =
@@ -1000,7 +1016,8 @@ theorem genBernoulliAbPoly_add_eq_sum_genocchi {a b : ℝ} (ha : 0 < a) (hb : 0 
   rw [map_natCast, map_add, mul_add, ← genBernoulliAbcPoly_def, ← genBernoulliAbcPoly_def,
     ← genBernoulliAbPoly_def, ← genBernoulliAbPoly_def, hgeul]; ring
 
-/-- Classical Genocchi–Euler binomial convolution over any commutative $\mathbb{Q}$-algebra $R$. -/
+/-- Classical Genocchi–Euler binomial convolution over any commutative $\mathbb{Q}$-algebra $R$
+(Remark 3.5, `main.tex:651`). -/
 theorem Polynomial.aeval_genocchi_add_eq_sum_euler {R : Type*} [CommRing R] [Algebra ℚ R]
     (n : ℕ) (x y : R) :
     Polynomial.aeval (x + y) (Polynomial.genocchi n) =
@@ -1033,7 +1050,8 @@ private lemma range_succ_eq_insert_Icc (n : ℕ) : range (n + 1) = insert 0 (Icc
   ext k; simp only [mem_range, mem_insert, mem_Icc]; omega
 
 /-- Monomial-weighted Euler polynomial expansion of $G_n(x + y)$ over any commutative
-$\mathbb{Q}$-algebra $R$, summed over $1 \le k \le n$ (valid for all $x, y \in R$). -/
+$\mathbb{Q}$-algebra $R$, summed over $1 \le k \le n$ (valid for all $x, y \in R$;
+Remark 3.5, `main.tex:659`). -/
 theorem Polynomial.aeval_genocchi_add_eq_sum_pow_euler {R : Type*} [CommRing R] [Algebra ℚ R]
     (n : ℕ) (x y : R) : Polynomial.aeval (x + y) (Polynomial.genocchi n) = ∑ k ∈ Icc 1 n,
       (k : R) * (n.choose k : R) * y ^ (k - 1) * Polynomial.aeval x (Polynomial.euler (n - k)) := by
@@ -1049,7 +1067,8 @@ theorem Polynomial.aeval_genocchi_add_eq_sum_pow_euler {R : Type*} [CommRing R] 
     Polynomial.aeval x (Polynomial.euler (n - k)) * hhalf
 
 /-- Monomial-weighted Euler polynomial expansion of $G_n(x + y)$ over any characteristic-zero
-field $K$ for $y \ne 0$, summed over $0 \le k \le n$ with integer exponent $(k : \mathbb{Z}) - 1$:
+field $K$ for $y \ne 0$, summed over $0 \le k \le n$ with integer exponent $(k : \mathbb{Z}) - 1$
+(Remark 3.5, `main.tex:659`):
 $G_n(x + y) = \sum_{k=0}^n k \binom{n}{k} y^{k-1} E_{n-k}(x)$. -/
 theorem Polynomial.aeval_genocchi_add_eq_sum_zpow_euler {K : Type*} [Field K] [CharZero K]
     (n : ℕ) (x : K) {y : K} (hy : y ≠ 0) :

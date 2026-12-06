@@ -50,10 +50,9 @@ communication system.
 
 ## Source correspondence
 
-* Section 3.3 (`\label{evolutionaryGames}`, lines 895–985 of
-  `ISDG2010v3.tex`, `arXiv:1103.2496v1`): `receiverSwitchWeight`,
-  `constrainedReceiverSwitchWeight`, `receiverSmithVectorField`, `receiverSmithLyapunovSum`,
-  `prop_nash_is_smith_restPoint`, `prop_smith_restPoint_is_nash`,
+* Section 3.3 (lines 895–985 of `ISDG2010v3.tex`, `arXiv:1103.2496v1`):
+  `receiverSwitchWeight`, `constrainedReceiverSwitchWeight`, `receiverSmithVectorField`,
+  `receiverSmithLyapunovSum`, `prop_nash_is_smith_restPoint`, `prop_smith_restPoint_is_nash`,
   `receiverSmithVectorField_eq_zero_iff`, `smith_restPoint_iff_isNashEquilibriumOn`,
   `counterexample_predetermined_nash_not_smith_restPoint`,
   `counterexample_predetermined_nash_not_smith_restPoint_awgn`,
@@ -74,7 +73,7 @@ communication system.
 
 ## Formalization Notes
 
-* In `\label{propc}` (lines 927–938), any simplex Nash equilibrium for predetermined per-receiver
+* In Proposition 7 (lines 927–938), any simplex Nash equilibrium for predetermined per-receiver
   payoffs $u_{ij}$ is a rest point of `receiverSmithVectorField` (`prop_nash_is_smith_restPoint`).
   However, under the coupled receiver capacity constraints `hybridFeasibleSet C` of $\overline{\Xi}$
   with endogenous payoffs $u_{ij}(\alpha, \mathbf{P}) = g_i(\alpha_i p_{ij})$ and strictly
@@ -84,7 +83,7 @@ communication system.
   capacity constraints block switching to a higher-rate receiver
   (`counterexample_predetermined_nash_not_smith_restPoint`,
   `counterexample_predetermined_nash_not_smith_restPoint_awgn`).
-* In `\label{restpoint}` (line 942), Nash stationarity of generalized Smith dynamics holds for the
+* In Proposition 8 (lines 941–946), Nash stationarity of generalized Smith dynamics holds for the
   channel-selection game with predetermined per-receiver payoffs $u_{ij}$
   (`prop_smith_restPoint_is_nash`, `smith_restPoint_iff_isNashEquilibriumOn`). When realized
   receiver payoffs vary endogenously with splitting weights via
@@ -95,17 +94,17 @@ communication system.
   `counterexample_smith_restPoint_not_hybridConstrainedNash_awgn`).
 * In Section 3.3.3 (line 982), the second conclusion writes $\chi(\sum_{j=1}^N \beta^*_{ij},
   \mathbf{P}^*) = 0$ summing $j$ up to $N$; the sum is over receivers $j \in \mathcal{J}$ as in
-  `\label{HybridDynamics}` ($\alpha_i(t) = \sum_{j \in \mathcal{J}} \beta_{ij}(t)$, line 977),
+  Eq. (22) ($\alpha_i(t) = \sum_{j \in \mathcal{J}} \beta_{ij}(t)$, line 977),
   formalized via `rateFromBeta`.
 * In Section 3.4 (lines 999 and 1012), the predetermined rate vector $\alpha = [10, 20]^T$ and
-  reported equilibrium $\alpha = [15.87, 23.19]^T$ (while Figure 7 plots $\alpha_1 \approx 32.9$)
+  reported equilibrium $\alpha = [15.87, 23.19]^T$ (while Figure 11 plots $\alpha_1 \approx 32.9$)
   both exceed $\sum_{j=1}^3 C_{j,\{i\}} = \log(11 \cdot 21 \cdot 31) \approx 8.88$ and therefore
   lie outside `hybridRateFeasibleSet`
   (`twoUserThreeRxPredeterminedAlpha_notMem_hybridRateFeasibleSet`,
   `twoUserThreeRxReportedEqAlpha_notMem_hybridRateFeasibleSet`).
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_1103_2496
 
@@ -120,9 +119,9 @@ receiver $j'$ for user $i$ with exponent $\theta$. -/
 noncomputable def receiverSwitchWeight (θ : ℝ) (u : ι → κ → ℝ) (i : ι) (j j' : κ) : ℝ :=
   (max 0 (u i j' - u i j)) ^ θ
 theorem receiverSwitchWeight_def (θ : ℝ) (u : ι → κ → ℝ) (i : ι) (j j' : κ) :
-    receiverSwitchWeight θ u i j j' = (max 0 (u i j' - u i j)) ^ θ := rfl
+    receiverSwitchWeight θ u i j j' = (max 0 (u i j' - u i j)) ^ θ := by rfl
 @[grind =] theorem receiverSwitchWeight_apply (θ : ℝ) (u : ι → κ → ℝ) (i : ι) (j j' : κ) :
-    receiverSwitchWeight θ u i j j' = (max 0 (u i j' - u i j)) ^ θ := rfl
+    receiverSwitchWeight θ u i j j' = (max 0 (u i j' - u i j)) ^ θ := by rfl
 
 /-- Non-negativity of `receiverSwitchWeight`. -/
 theorem receiverSwitchWeight_nonneg (θ : ℝ) (u : ι → κ → ℝ) (i : ι) (j j' : κ) :
@@ -156,7 +155,7 @@ theorem constrainedReceiverSwitchWeight_def [Fintype κ] (C : κ → Finset ι �
     constrainedReceiverSwitchWeight C θ g α P i j j' = by
       classical
       exact if (α, P) ∈ hybridFeasibleSet C then
-        (max 0 (g i (α i * P i j') - g i (α i * P i j))) ^ θ else 0 := rfl
+        (max 0 (g i (α i * P i j') - g i (α i * P i j))) ^ θ else 0 := by rfl
 
 /-- Evaluation of `constrainedReceiverSwitchWeight` on a feasible profile
 $(\alpha, \mathbf{P}) \in \mathcal{F}$. -/
@@ -182,11 +181,11 @@ noncomputable def receiverSmithVectorField [Fintype κ] (θ : ℝ) (u : ι → �
 theorem receiverSmithVectorField_def [Fintype κ] (θ : ℝ) (u : ι → κ → ℝ)
     (P : ι → κ → ℝ) (i : ι) (j : κ) : receiverSmithVectorField θ u P i j =
       (∑ j' : κ, P i j' * receiverSwitchWeight θ u i j' j) -
-        P i j * ∑ j' : κ, receiverSwitchWeight θ u i j j' := rfl
+        P i j * ∑ j' : κ, receiverSwitchWeight θ u i j j' := by rfl
 @[grind =] theorem receiverSmithVectorField_apply [Fintype κ] (θ : ℝ) (u : ι → κ → ℝ)
     (P : ι → κ → ℝ) (i : ι) (j : κ) : receiverSmithVectorField θ u P i j =
       (∑ j' : κ, P i j' * receiverSwitchWeight θ u i j' j) -
-        P i j * ∑ j' : κ, receiverSwitchWeight θ u i j j' := rfl
+        P i j * ∑ j' : κ, receiverSwitchWeight θ u i j j' := by rfl
 
 /-- Simplex tangent invariance of generalized Smith dynamics: for every user $i$,
 $\sum_{j \in \kappa} \chi_{ij} = 0$. -/
@@ -201,10 +200,10 @@ noncomputable def receiverSmithLyapunovSum [Fintype κ] (θ : ℝ) (u : ι → �
     (P : ι → κ → ℝ) (i : ι) : ℝ := ∑ j : κ, receiverSmithVectorField θ u P i j * u i j
 theorem receiverSmithLyapunovSum_def [Fintype κ] (θ : ℝ) (u : ι → κ → ℝ)
     (P : ι → κ → ℝ) (i : ι) :
-    receiverSmithLyapunovSum θ u P i = ∑ j : κ, receiverSmithVectorField θ u P i j * u i j := rfl
+    receiverSmithLyapunovSum θ u P i = ∑ j : κ, receiverSmithVectorField θ u P i j * u i j := by rfl
 @[grind =] theorem receiverSmithLyapunovSum_apply [Fintype κ] (θ : ℝ) (u : ι → κ → ℝ)
     (P : ι → κ → ℝ) (i : ι) :
-    receiverSmithLyapunovSum θ u P i = ∑ j : κ, receiverSmithVectorField θ u P i j * u i j := rfl
+    receiverSmithLyapunovSum θ u P i = ∑ j : κ, receiverSmithVectorField θ u P i j * u i j := by rfl
 
 /-- Algebraic rearrangement of the Lyapunov inner product:
 $d_i = \sum_{j, j' \in \kappa} p_{ij'} (u_{ij} - u_{ij'}) \eta^i_{j'j}$. -/
@@ -374,13 +373,10 @@ theorem smith_restPoint_iff_isNashEquilibriumOn [DecidableEq ι] [Fintype κ]
     linarith [hle_M j₁]
 
 /-- **Constrained-slice switch optimality condition**: whenever user $i$'s action $P_i$ is a Nash
-equilibrium on the predetermined-rate coupled slice `{P' | (α, P') ∈ hybridFeasibleSet C}` with
-$p_{ij'} > 0$, if replacing `(j', j)` by shifting probability $\delta > 0$ from $j'$ to $j$ keeps
-$(\alpha, \mathbf{P})$ in `hybridFeasibleSet C` for some $\delta \in (0, p_{ij'}]$ with
-endogenous linear-in-rate payoffs or strict convex slice comparison, Wait: for general utilities
-$g_i$, if every pairwise rate-increasing capacity-feasible switch vanishes or under predetermined
-per-receiver payoffs $u_{ij}$ where small simplex switches from active receiver $j'$ to receiver $j$
-remain feasible in `hybridFeasibleSet C`, then `receiverSmithVectorField θ u P i j = 0`. -/
+equilibrium on the predetermined-rate coupled slice `{P' | (α, P') ∈ hybridFeasibleSet C}` for
+predetermined per-receiver payoffs $u_{ij}$ where small simplex switches from active receiver $j'$
+($p_{ij'} > 0$) to a strictly higher-payoff receiver $j$ ($u_{ij'} < u_{ij}$) remain feasible in
+`hybridFeasibleSet C`, then `receiverSmithVectorField θ u P i j = 0`. -/
 theorem prop_predeterminedSlice_nash_is_smith_restPoint_of_feasible_switch
     [Fintype κ] [DecidableEq ι] [DecidableEq κ]
     {C : κ → Finset ι → ℝ} {θ : ℝ} (hθ : 0 < θ) {u : ι → κ → ℝ}
@@ -417,7 +413,7 @@ theorem prop_predeterminedSlice_nash_is_smith_restPoint_of_feasible_switch
   have hpos : 0 < δ * (u i j₁ - u i j₂) := mul_pos hδ_pos (sub_pos.mpr hlt)
   linarith
 
-/-- **Counterexample to Proposition `\label{propc}` under coupled capacity constraints**: for
+/-- **Counterexample to Proposition 7 under coupled capacity constraints**: for
 $\iota = \mathrm{Fin}\,1$, $\kappa = \mathrm{Fin}\,2$, $C_0 = 3/5$, $C_1 = 1/2$, $g_0(x) = x$,
 predetermined rate $\alpha = ![1]$, and $\mathbf{P} = \mathrm{fun}\_\mapsto ![3/5, 2/5]$,
 $(\alpha, \mathbf{P})$ lies in `hybridFeasibleSet C` and is a strict Nash equilibrium of the
@@ -768,10 +764,10 @@ def fitnessGenFunction [Fintype ι] [DecidableEq ι] (C_N : κ → ℝ) (P β : 
   C_N j - P i j * β i j - ∑ i' ∈ Finset.univ.erase i, P i' j * β i' j
 theorem fitnessGenFunction_def [Fintype ι] [DecidableEq ι] (C_N : κ → ℝ)
     (P β : ι → κ → ℝ) (i : ι) (j : κ) : fitnessGenFunction C_N P β i j =
-      C_N j - P i j * β i j - ∑ i' ∈ Finset.univ.erase i, P i' j * β i' j := rfl
+      C_N j - P i j * β i j - ∑ i' ∈ Finset.univ.erase i, P i' j * β i' j := by rfl
 @[grind =] theorem fitnessGenFunction_apply [Fintype ι] [DecidableEq ι] (C_N : κ → ℝ)
     (P β : ι → κ → ℝ) (i : ι) (j : κ) : fitnessGenFunction C_N P β i j =
-      C_N j - P i j * β i j - ∑ i' ∈ Finset.univ.erase i, P i' j * β i' j := rfl
+      C_N j - P i j * β i j - ∑ i' ∈ Finset.univ.erase i, P i' j * β i' j := by rfl
 
 /-- The fitness generating function $G_{ij}$ equals the residual full-set capacity
 $C_{j,\mathcal{N}} - \sum_{i' \in \iota} p_{i'j} \beta_{i'j}$ at receiver $j$. -/
@@ -790,11 +786,11 @@ def gFunctionVectorField [Fintype ι] [DecidableEq ι] (μBar : ℝ) (C_N : κ �
 theorem gFunctionVectorField_def [Fintype ι] [DecidableEq ι] (μBar : ℝ) (C_N : κ → ℝ)
     (P β : ι → κ → ℝ) (i : ι) (j : κ) : gFunctionVectorField μBar C_N P β i j =
       -μBar * (P i j * β i j - C_N j + ∑ i' ∈ Finset.univ.erase i, P i' j * β i' j) *
-        (P i j * β i j) := rfl
+        (P i j * β i j) := by rfl
 @[grind =] theorem gFunctionVectorField_apply [Fintype ι] [DecidableEq ι] (μBar : ℝ) (C_N : κ → ℝ)
     (P β : ι → κ → ℝ) (i : ι) (j : κ) : gFunctionVectorField μBar C_N P β i j =
       -μBar * (P i j * β i j - C_N j + ∑ i' ∈ Finset.univ.erase i, P i' j * β i' j) *
-        (P i j * β i j) := rfl
+        (P i j * β i j) := by rfl
 
 /-- Expression of `gFunctionVectorField` directly in terms of `fitnessGenFunction`. -/
 theorem gFunctionVectorField_eq_fitnessGenFunction [Fintype ι] [DecidableEq ι]
@@ -815,9 +811,9 @@ theorem gFunctionVectorField_eq_sum [Fintype ι] [DecidableEq ι]
 rates $\beta_{ij}$ across all receivers $j \in \kappa$. -/
 def rateFromBeta [Fintype κ] (β : ι → κ → ℝ) (i : ι) : ℝ := ∑ j : κ, β i j
 theorem rateFromBeta_def [Fintype κ] (β : ι → κ → ℝ) (i : ι) :
-    rateFromBeta β i = ∑ j : κ, β i j := rfl
+    rateFromBeta β i = ∑ j : κ, β i j := by rfl
 @[grind =] theorem rateFromBeta_apply [Fintype κ] (β : ι → κ → ℝ) (i : ι) :
-    rateFromBeta β i = ∑ j : κ, β i j := rfl
+    rateFromBeta β i = ∑ j : κ, β i j := by rfl
 
 /-- Coupled hybrid evolutionary dynamics $(\dot{\mathbf{P}}, \dot{\beta})$ combining generalized
 Smith channel-selection dynamics on a fast time scale with $G$-function effective-rate dynamics on
@@ -831,15 +827,15 @@ theorem hybridEvoDynamics_def [Fintype ι] [Fintype κ] [DecidableEq ι]
     (θ μBar : ℝ) (C_N : κ → ℝ) (u : (ι → ℝ) → (ι → κ → ℝ) → ι → κ → ℝ) (β P : ι → κ → ℝ) :
     hybridEvoDynamics θ μBar C_N u β P =
       (fun i j ↦ receiverSmithVectorField θ (u (rateFromBeta β) P) P i j,
-       fun i j ↦ gFunctionVectorField μBar C_N P β i j) := rfl
+       fun i j ↦ gFunctionVectorField μBar C_N P β i j) := by rfl
 @[simp, grind =] theorem hybridEvoDynamics_fst [Fintype ι] [Fintype κ] [DecidableEq ι]
     (θ μBar : ℝ) (C_N : κ → ℝ) (u : (ι → ℝ) → (ι → κ → ℝ) → ι → κ → ℝ)
     (β P : ι → κ → ℝ) (i : ι) (j : κ) : (hybridEvoDynamics θ μBar C_N u β P).1 i j =
-      receiverSmithVectorField θ (u (rateFromBeta β) P) P i j := rfl
+      receiverSmithVectorField θ (u (rateFromBeta β) P) P i j := by rfl
 @[simp, grind =] theorem hybridEvoDynamics_snd [Fintype ι] [Fintype κ] [DecidableEq ι]
     (θ μBar : ℝ) (C_N : κ → ℝ) (u : (ι → ℝ) → (ι → κ → ℝ) → ι → κ → ℝ)
     (β P : ι → κ → ℝ) (i : ι) (j : κ) :
-    (hybridEvoDynamics θ μBar C_N u β P).2 i j = gFunctionVectorField μBar C_N P β i j := rfl
+    (hybridEvoDynamics θ μBar C_N u β P).2 i j = gFunctionVectorField μBar C_N P β i j := by rfl
 
 /-- **Interior rest-point characterization of hybrid evolutionary dynamics**: if
 $(\beta^*, \mathbf{P}^*)$ is an interior rest point ($\beta^*_{ij} > 0$ and $p^*_{ij} > 0$ for all
@@ -912,7 +908,7 @@ theorem witness_prop_interior_hybrid_restPoint :
       simp [receiverSmithVectorField_def, receiverSwitchWeight_def, u]⟩
   exact ⟨hβ, hP, hP_mem, hrest, hcap⟩
 
-/-- Because `gFunctionVectorField` (`\label{GDynamics}`, line 958) includes an extra factor $p_{ij}$
+/-- Because `gFunctionVectorField` (Eq. (21), line 958) includes an extra factor $p_{ij}$
 in $p_{ij} \beta_{ij}$, any interior rest point $(\beta^*, \mathbf{P}^*)$ of `hybridEvoDynamics`
 with $\beta^*_{ij} = \alpha^*_i p^*_{ij}$, $\alpha^*_i > 0$, $p^*_{ij} > 0$, and $J \ge 2$
 receivers satisfies $C_{j,\mathcal{N}} < \sum_{i \in \mathcal{N}} \alpha^*_i p^*_{ij}$ at every
@@ -1049,23 +1045,36 @@ section NumericalExamples
 
 /-- Channel gains $h_{i1} = 0.1, h_{i2} = 0.2, h_{i3} = 0.3$ for both users $i \in \{1, 2\}$. -/
 noncomputable def twoUserThreeRxGain : Fin 2 → Fin 3 → ℝ := fun _ ↦ ![1 / 10, 2 / 10, 3 / 10]
+theorem twoUserThreeRxGain_def :
+    twoUserThreeRxGain = fun _ ↦ ![1 / 10, 2 / 10, 3 / 10] := by rfl
 /-- Transmission power $P_{ij} = 1\text{ mW}$ for all users and receivers. -/
 def twoUserThreeRxPower : Fin 2 → Fin 3 → ℝ := fun _ _ ↦ 1
+theorem twoUserThreeRxPower_def : twoUserThreeRxPower = fun _ _ ↦ 1 := by rfl
 /-- Background noise variance $\sigma^2 = -20\text{ dBm} = 10^{-2}\text{ mW}$. -/
 noncomputable def twoUserThreeRxNoise : ℝ := 1 / 100
+theorem twoUserThreeRxNoise_def : twoUserThreeRxNoise = 1 / 100 := by rfl
 /-- Predetermined rate vector $\alpha = [10, 20]^T$ in the first numerical experiment. -/
 def twoUserThreeRxPredeterminedAlpha : Fin 2 → ℝ := ![10, 20]
+theorem twoUserThreeRxPredeterminedAlpha_def :
+    twoUserThreeRxPredeterminedAlpha = ![10, 20] := by rfl
 /-- Initial channel-selection probability matrix $\mathbf{P}(0)$ in the hybrid experiment. -/
 noncomputable def twoUserThreeRxInitP : Fin 2 → Fin 3 → ℝ :=
   ![![2 / 10, 3 / 10, 5 / 10], ![25 / 100, 50 / 100, 25 / 100]]
+theorem twoUserThreeRxInitP_def :
+    twoUserThreeRxInitP = ![![2 / 10, 3 / 10, 5 / 10], ![25 / 100, 50 / 100, 25 / 100]] := by rfl
 /-- Initial rate vector $\alpha(0) = [0.2, 0.1]^T$ in the hybrid dynamics experiment. -/
 noncomputable def twoUserThreeRxInitAlpha : Fin 2 → ℝ := ![2 / 10, 1 / 10]
+theorem twoUserThreeRxInitAlpha_def : twoUserThreeRxInitAlpha = ![2 / 10, 1 / 10] := by rfl
 /-- Convergence rate parameter $\bar{\mu} = 0.9$ in the hybrid dynamics experiment. -/
 noncomputable def twoUserThreeRxMuBar : ℝ := 9 / 10
+theorem twoUserThreeRxMuBar_def : twoUserThreeRxMuBar = 9 / 10 := by rfl
 /-- Equilibrium channel-selection distribution $\mathbf{p}_1 = [1/3, 1/3, 1/3]^T$ of user $1$. -/
 noncomputable def twoUserThreeRxEqP1 : Fin 3 → ℝ := fun _ ↦ 1 / 3
+theorem twoUserThreeRxEqP1_def : twoUserThreeRxEqP1 = fun _ ↦ 1 / 3 := by rfl
 /-- Equilibrium channel-selection distribution $\mathbf{p}_2 = [0.3484, 0.4847, 0.1669]^T$. -/
 noncomputable def twoUserThreeRxEqP2 : Fin 3 → ℝ := ![3484 / 10000, 4847 / 10000, 1669 / 10000]
+theorem twoUserThreeRxEqP2_def :
+    twoUserThreeRxEqP2 = ![3484 / 10000, 4847 / 10000, 1669 / 10000] := by rfl
 
 /-- The initial probability matrix $\mathbf{P}(0)$ belongs to $\mathcal{F}_2$. -/
 theorem twoUserThreeRxInitP_mem_channelSimplexProfileSet :
@@ -1161,6 +1170,9 @@ theorem isCompact_twoUserThreeRx_boundedHybridFeasibleSet (R : ℝ) :
 
 /-- Reported equilibrium rate vector $\alpha = [15.87, 23.19]^T$ from Section 3.4. -/
 noncomputable def twoUserThreeRxReportedEqAlpha : Fin 2 → ℝ := ![1587 / 100, 2319 / 100]
+
+theorem twoUserThreeRxReportedEqAlpha_def :
+    twoUserThreeRxReportedEqAlpha = ![1587 / 100, 2319 / 100] := by rfl
 
 private lemma twoUserThreeRx_rate_le_nine {α : Fin 2 → ℝ} (hmem : α ∈ hybridRateFeasibleSet
     (hybridSubsetCapacity twoUserThreeRxPower twoUserThreeRxGain twoUserThreeRxNoise))

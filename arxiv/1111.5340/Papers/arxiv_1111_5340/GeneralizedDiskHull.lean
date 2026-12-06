@@ -25,18 +25,18 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
 /-!
-# Expected Complexity of Generalized `𝒟`-Convex Hulls in the Unit Disk (Theorem 3.14)
+# Expected Complexity of Generalized `𝒟`-Convex Hulls in the Unit Disk (Theorem 3.13)
 
-This module proves **Theorem 3.14** (`theorem:area:x`, `main.tex:1083-1091`): for any closed
-nonempty direction set `D` with `directionDensity D ≤ π / 2`, the expected number of vertices of
-`dConvexHull D N` for `n` i.i.d. uniform points in `unitDisk` is `O(n^{1/3} + √(n · α(D)))` with
-a universal constant independent of `D` and `n`.
+This module proves **Theorem 3.13** (`main.tex:1083-1091`): for any closed nonempty direction set
+`D` with `directionDensity D ≤ π / 2`, the expected number of vertices of `dConvexHull D N` for
+`n` i.i.d. uniform points in `unitDisk` is `O(n^{1/3} + √(n · α(D)))` with a universal constant
+independent of `D` and `n`.
 
 ## Main results
 
 * `expectedDConvexHullArea_unitDisk_ge`: expected area of `dConvexHull D N` in `unitDisk` is at
   least `π * (1 - C * (n^{-2/3} + √(α(D) / n)))` for a universal constant `C`.
-* `theorem_area_x`: **Theorem 3.14** (`theorem:area:x`, `main.tex:1083-1091`).
+* `theorem_area_x`: **Theorem 3.13** (`main.tex:1083-1091`).
 -/
 
 public section
@@ -612,7 +612,7 @@ theorem expectedDConvexHullArea_unitDisk_ge :
       · have hmod : (j.1 + 1) % m = j.1 + 1 := Nat.mod_eq_of_lt (by omega)
         rw [hmod]; congr 1; push_cast; field_simp [hmR.ne']
     rw [hunit]
-  -- Apply Lemma 3.11 (`exists_badEvent_big_disk`) and Lemma 3.13 (`unsafeSet_covered_by_caps`)
+  -- Apply Lemma 3.10 (`exists_badEvent_big_disk`) and Lemma 3.12 (`unsafeSet_covered_by_caps`)
   obtain ⟨Ebig, hEbig_meas, hEbig_prob, hEbig_good⟩ := exists_badEvent_big_disk hD hα hn
   obtain ⟨caps, hcaps_card, hcaps_cov, hcaps_bd⟩ := unsafeSet_covered_by_caps hD hα hr0 hr1
   classical
@@ -1039,7 +1039,7 @@ theorem expectedDConvexHullArea_unitDisk_ge :
   have hnn2 : 0 ≤ Real.pi * Real.sqrt (α / (n : ℝ)) := by positivity
   linarith
 
-/-- **Theorem 3.14** (`theorem:area:x`, `main.tex:1083-1091`):
+/-- **Theorem 3.13** (`main.tex:1083-1091`):
 For every closed nonempty direction set `D` with `directionDensity D ≤ π / 2`, the expected number
 of vertices of `dConvexHull D N` for `n ≥ 1` points chosen uniformly and independently from
 `unitDisk` is `O(n^{1/3} + √(n · directionDensity D))`, with a universal constant independent of

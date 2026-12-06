@@ -49,10 +49,10 @@ building directly on `PaperLib.InformationTheory.MultipleAccessChannel.CapacityR
 
 ## Source correspondence
 
-* Section 2.1 (`\label{localInteractions}`, lines 183–245 of `ISDG2010v3.tex`,
+* Section 2.1 (lines 183–245 of `ISDG2010v3.tex`,
   `arXiv:1103.2496v1`): `subsetCapacity`, `subsetCapacity_const`, `minGuaranteedRate`,
   `capacityRegion`, `awgnCapacityRegion`, `maxFace`, `awgnMaxFace`, `nonempty_maxFace_awgn`.
-* Section 2.1, three-user capacity region example (`\label{figfunctt3}`, lines 219–240):
+* Section 2.1, Example 1 and Figure 2 (three-user capacity region, lines 219–240):
   `exampleM3`, `exampleZeta3`, `awgnExampleZeta3`, `mem_capacityRegion_fin3_iff_exampleM3`,
   `mem_awgnCapacityRegion_fin3_iff`, `det_submatrix_exampleM3_mem_of_le_two`,
   `det_submatrix_exampleM3_rows345`, `det_submatrix_exampleM3_mem_of_not_rows345`,
@@ -61,7 +61,7 @@ building directly on `PaperLib.InformationTheory.MultipleAccessChannel.CapacityR
 
 ## Formalization Notes
 
-* In `\label{tet}` (line 212), the general heterogeneous capacity constraint is printed with
+* In Eq. (1) (lines 210–215), the general heterogeneous capacity constraint is printed with
   shorthand $|\Omega| \frac{P_i h_i}{\sigma_0^2}$; as shown on lines 242 and 275, the general
   heterogeneous coalition capacity is $\log(1 + \sum_{i \in \Omega} \frac{P_i h_i}{\sigma_0^2})$
   (`subsetCapacity`), specializing to $\log(1 + |\Omega| \frac{P h}{\sigma_0^2})$ when
@@ -73,7 +73,7 @@ building directly on `PaperLib.InformationTheory.MultipleAccessChannel.CapacityR
   (`det_submatrix_exampleM3_rows345`).
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_1103_2496
 
@@ -217,7 +217,7 @@ theorem minGuaranteedRate_def [DecidableEq ι] (P h : ι → ℝ) (σ₀sq : ℝ
     (i : ι) (Ω : Finset ι) :
     minGuaranteedRate P h σ₀sq i Ω =
       InformationTheory.macInterferenceRate (snrWeight P h σ₀sq) Ω i :=
-  rfl
+  by rfl
 
 /-- Explicit logarithmic SNR formula for `minGuaranteedRate P h σ₀sq i Ω` when $i \in \Omega$
 and $\sigma_0^2 > 0$ with nonnegative powers and channel gains. -/
@@ -308,19 +308,19 @@ variable {ι : Type*}
 associated with a coalition capacity function $C : \mathrm{Finset}\,\iota \to \mathbb{R}$, defined
 by nonnegativity $\alpha_i \ge 0$ and the nonempty-coalition sum-rate bounds
 $\sum_{i \in \Omega} \alpha_i \le C_\Omega$. -/
-def capacityRegion (C : Finset ι → ℝ) : Set (ι → ℝ) :=
+@[expose] def capacityRegion (C : Finset ι → ℝ) : Set (ι → ℝ) :=
   {α : ι → ℝ | (∀ i, 0 ≤ α i) ∧ ∀ Ω : Finset ι, Ω.Nonempty → ∑ i ∈ Ω, α i ≤ C Ω}
 
 theorem capacityRegion_def (C : Finset ι → ℝ) :
     capacityRegion C =
       {α : ι → ℝ | (∀ i, 0 ≤ α i) ∧ ∀ Ω : Finset ι, Ω.Nonempty → ∑ i ∈ Ω, α i ≤ C Ω} :=
-  rfl
+  by rfl
 
 @[simp, grind =]
 theorem mem_capacityRegion_iff {C : Finset ι → ℝ} {α : ι → ℝ} :
     α ∈ capacityRegion C ↔
       (∀ i, 0 ≤ α i) ∧ ∀ Ω : Finset ι, Ω.Nonempty → ∑ i ∈ Ω, α i ≤ C Ω :=
-  Iff.rfl
+  by exact Iff.rfl
 
 /-- The zero rate profile belongs to the capacity region whenever all nonempty coalition capacities
 are nonnegative. -/
@@ -402,7 +402,7 @@ theorem isCompact_capacityRegion (C : Finset ι → ℝ) :
 
 /-- The AWGN multiple access channel capacity region $\mathcal{C}(P, h, \sigma_0^2)$ defined by the
 coalition capacities $C_\Omega = \log(1 + \sum_{i \in \Omega} P_i h_i / \sigma_0^2)$. -/
-noncomputable def awgnCapacityRegion (P h : ι → ℝ) (σ₀sq : ℝ) : Set (ι → ℝ) :=
+@[expose] noncomputable def awgnCapacityRegion (P h : ι → ℝ) (σ₀sq : ℝ) : Set (ι → ℝ) :=
   capacityRegion (subsetCapacity P h σ₀sq)
 
 /-- Bridge equality between `capacityRegion (subsetCapacity P h σ₀sq)` and
@@ -415,14 +415,14 @@ theorem capacityRegion_subsetCapacity_eq (P h : ι → ℝ) (σ₀sq : ℝ) :
 
 theorem awgnCapacityRegion_def (P h : ι → ℝ) (σ₀sq : ℝ) :
     awgnCapacityRegion P h σ₀sq = capacityRegion (subsetCapacity P h σ₀sq) :=
-  rfl
+  by rfl
 
 @[simp, grind =]
 theorem mem_awgnCapacityRegion_iff {P h : ι → ℝ} {σ₀sq : ℝ} {α : ι → ℝ} :
     α ∈ awgnCapacityRegion P h σ₀sq ↔
       (∀ i, 0 ≤ α i) ∧
         ∀ Ω : Finset ι, Ω.Nonempty → ∑ i ∈ Ω, α i ≤ subsetCapacity P h σ₀sq Ω :=
-  Iff.rfl
+  by exact Iff.rfl
 
 /-- The AWGN capacity region is nonempty whenever $\sigma_0^2 > 0$ and transmit powers and channel
 gains are nonnegative. -/
@@ -450,17 +450,17 @@ theorem isCompact_awgnCapacityRegion (P h : ι → ℝ) (σ₀sq : ℝ) :
 /-- The maximal (dominant) face $\mathrm{Face}_{\max}(\mathcal{C})$ of the capacity region,
 consisting of all feasible rate profiles achieving the grand-coalition sum capacity
 $\sum_{i \in \mathcal{N}} \alpha_i = C_{\mathcal{N}}$. -/
-def maxFace [Fintype ι] (C : Finset ι → ℝ) : Set (ι → ℝ) :=
+@[expose] def maxFace [Fintype ι] (C : Finset ι → ℝ) : Set (ι → ℝ) :=
   {α ∈ capacityRegion C | ∑ i : ι, α i = C Finset.univ}
 
 theorem maxFace_def [Fintype ι] (C : Finset ι → ℝ) :
     maxFace C = {α ∈ capacityRegion C | ∑ i : ι, α i = C Finset.univ} :=
-  rfl
+  by rfl
 
 @[simp, grind =]
 theorem mem_maxFace_iff [Fintype ι] {C : Finset ι → ℝ} {α : ι → ℝ} :
     α ∈ maxFace C ↔ α ∈ capacityRegion C ∧ ∑ i : ι, α i = C Finset.univ :=
-  Iff.rfl
+  by exact Iff.rfl
 
 /-- The maximal face is a subset of the capacity region. -/
 theorem maxFace_subset_capacityRegion [Fintype ι] (C : Finset ι → ℝ) :
@@ -505,19 +505,19 @@ theorem le_of_mem_maxFace [Fintype ι] [DecidableEq ι] {C : Finset ι → ℝ} 
 
 /-- The maximal (dominant) face $\mathrm{Face}_{\max}(\mathcal{C}(P, h, \sigma_0^2))$ of the
 AWGN capacity region. -/
-noncomputable def awgnMaxFace [Fintype ι] (P h : ι → ℝ) (σ₀sq : ℝ) : Set (ι → ℝ) :=
+@[expose] noncomputable def awgnMaxFace [Fintype ι] (P h : ι → ℝ) (σ₀sq : ℝ) : Set (ι → ℝ) :=
   maxFace (subsetCapacity P h σ₀sq)
 
 theorem awgnMaxFace_def [Fintype ι] (P h : ι → ℝ) (σ₀sq : ℝ) :
     awgnMaxFace P h σ₀sq = maxFace (subsetCapacity P h σ₀sq) :=
-  rfl
+  by rfl
 
 @[simp, grind =]
 theorem mem_awgnMaxFace_iff [Fintype ι] {P h : ι → ℝ} {σ₀sq : ℝ} {α : ι → ℝ} :
     α ∈ awgnMaxFace P h σ₀sq ↔
       α ∈ awgnCapacityRegion P h σ₀sq ∧
         ∑ i : ι, α i = subsetCapacity P h σ₀sq Finset.univ :=
-  Iff.rfl
+  by exact Iff.rfl
 
 /-- Bridge equality between `maxFace (subsetCapacity P h σ₀sq)` and
 `InformationTheory.macMaximalFace (snrWeight P h σ₀sq)`. -/
@@ -577,11 +577,21 @@ $\{1\}, \{2\}, \{3\}, \{1, 2\}, \{1, 3\}, \{2, 3\}, \{1, 2, 3\}$. -/
 def exampleM3 : Matrix (Fin 7) (Fin 3) ℝ :=
   InformationTheory.threeUserMacMatrix
 
+theorem exampleM3_def :
+    exampleM3 = Matrix.of ![![(1 : ℝ), 0, 0], ![0, 1, 0], ![0, 0, 1],
+      ![1, 1, 0], ![1, 0, 1], ![0, 1, 1], ![1, 1, 1]] := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [exampleM3, InformationTheory.threeUserMacMatrix_def]
+
 /-- The seven-component capacity bound vector $\zeta_3 =
 [C_{\{1\}}, C_{\{2\}}, C_{\{3\}}, C_{\{1,2\}}, C_{\{1,3\}}, C_{\{2,3\}}, C_{\{1,2,3\}}]^T$ for a
 general three-user coalition capacity function. -/
 def exampleZeta3 (C : Finset (Fin 3) → ℝ) : Fin 7 → ℝ :=
   ![C {0}, C {1}, C {2}, C {0, 1}, C {0, 2}, C {1, 2}, C {0, 1, 2}]
+
+theorem exampleZeta3_def (C : Finset (Fin 3) → ℝ) :
+    exampleZeta3 C = ![C {0}, C {1}, C {2}, C {0, 1}, C {0, 2}, C {1, 2}, C {0, 1, 2}] :=
+  by rfl
 
 /-- The seven-component AWGN capacity bound vector $\zeta_3$ for three users with powers $P$,
 channel gains $h$, and noise variance $\sigma_0^2$. -/
@@ -592,6 +602,10 @@ theorem exampleZeta3_subsetCapacity (P h : Fin 3 → ℝ) (σ₀sq : ℝ) :
     exampleZeta3 (subsetCapacity P h σ₀sq) = awgnExampleZeta3 P h σ₀sq := by
   rw [awgnExampleZeta3, InformationTheory.threeUserMacRhs_def]
   rfl
+
+theorem awgnExampleZeta3_def (P h : Fin 3 → ℝ) (σ₀sq : ℝ) :
+    awgnExampleZeta3 P h σ₀sq = exampleZeta3 (subsetCapacity P h σ₀sq) :=
+  (exampleZeta3_subsetCapacity P h σ₀sq).symm
 
 private lemma finset_fin3_cases (Ω : Finset (Fin 3)) :
     Ω = ∅ ∨ Ω = {0} ∨ Ω = {1} ∨ Ω = {2} ∨
@@ -674,7 +688,7 @@ private lemma det_submatrix_exampleM3_eq_int {k : ℕ}
       ((exampleM3Int.submatrix row col).det : ℝ) := by
   rw [exampleM3_eq_map_int]
   have hsub : (exampleM3Int.map (Int.castRingHom ℝ)).submatrix row col =
-      (exampleM3Int.submatrix row col).map (Int.castRingHom ℝ) := rfl
+      (exampleM3Int.submatrix row col).map (Int.castRingHom ℝ) := by rfl
   rw [hsub]
   exact (RingHom.map_det (Int.castRingHom ℝ) (exampleM3Int.submatrix row col)).symm
 

@@ -29,31 +29,34 @@ and 3.1 (plus Appendix B) of Xie, Wang, and Zhao (`arXiv:1109.5509`).
 
 ## Main declarations
 
-* `Papers.«arxiv-1109.5509».eval_gegenbauerPoly_joukowsky`,
-  `Papers.«arxiv-1109.5509».eval_gegenbauerPoly_ofReal_joukowsky`.
-* `Papers.«arxiv-1109.5509».coeff_gegenbauerPoly_self_eq`,
-  `Papers.«arxiv-1109.5509».gegenbauerCoeff_eq_sin_gamma`,
-  `Papers.«arxiv-1109.5509».gegenbauerCoeff_half_eq`,
-  `Papers.«arxiv-1109.5509».tendsto_inv_mul_gegenbauerPoly_zero`,
-  `Papers.«arxiv-1109.5509».eval_gegenbauerPoly_one_joukowsky`.
-* `Papers.«arxiv-1109.5509».abs_gegenbauerPoly_eval_le_of_pos`,
-  `Papers.«arxiv-1109.5509».abs_gegenbauerPoly_eval_le_of_neg`,
-  `Papers.«arxiv-1109.5509».exists_const_abs_gegenbauerPoly_eval_le`.
-* `Papers.«arxiv-1109.5509».norm_joukowsky_sub_ge_bernsteinDist`,
-  `Papers.«arxiv-1109.5509».norm_joukowsky_sq_sub_one_bounds`,
-  `Papers.«arxiv-1109.5509».bernsteinPerimeter_le`.
+* `Papers.arxiv_1109_5509.eval_gegenbauerPoly_joukowsky`,
+  `Papers.arxiv_1109_5509.eval_gegenbauerPoly_ofReal_joukowsky`.
+* `Papers.arxiv_1109_5509.coeff_gegenbauerPoly_self_eq`,
+  `Papers.arxiv_1109_5509.gegenbauerCoeff_eq_sin_gamma`,
+  `Papers.arxiv_1109_5509.gegenbauerCoeff_half_eq`,
+  `Papers.arxiv_1109_5509.tendsto_inv_mul_gegenbauerPoly_zero`,
+  `Papers.arxiv_1109_5509.eval_gegenbauerPoly_one_joukowsky`.
+* `Papers.arxiv_1109_5509.abs_gegenbauerPoly_eval_le_of_pos`,
+  `Papers.arxiv_1109_5509.abs_gegenbauerPoly_eval_le_of_neg`,
+  `Papers.arxiv_1109_5509.exists_const_abs_gegenbauerPoly_eval_le`.
+* `Papers.arxiv_1109_5509.norm_joukowsky_sub_ge_bernsteinDist`,
+  `Papers.arxiv_1109_5509.norm_joukowsky_sq_sub_one_bounds`,
+  `Papers.arxiv_1109_5509.bernsteinPerimeter_le`.
 
 ## Source correspondence
 
 * `ExpConv-arXiv-Sept2011.tex` (`arXiv:1109.5509`):
-  - `\label{chebdefn}`: `tendsto_inv_mul_gegenbauerPoly_zero`.
-  - `\label{Gegenmaxim}`: `abs_gegenbauerPoly_eval_le_of_pos`,
+  - Eq. `(2.2)` (`ExpConv-arXiv-Sept2011.tex:237`): `tendsto_inv_mul_gegenbauerPoly_zero`.
+  - Eq. `(2.7)` (`ExpConv-arXiv-Sept2011.tex:269`): `abs_gegenbauerPoly_eval_le_of_pos`,
     `abs_gegenbauerPoly_eval_le_of_neg`, `exists_const_abs_gegenbauerPoly_eval_le`.
-  - `\label{Lehp}`, `\label{drho}`, `\label{semiaxis}`: `norm_joukowsky_sub_ge_bernsteinDist`,
+  - Eqs. `(2.16)–(2.18)` (`ExpConv-arXiv-Sept2011.tex:347–368`):
+    `norm_joukowsky_sub_ge_bernsteinDist`,
     `norm_joukowsky_sq_sub_one_bounds`, `bernsteinPerimeter_le`.
-  - `\label{lemma1.4}`, `\label{AppendixA}`: `eval_gegenbauerPoly_joukowsky`,
+  - Lemma 3.1 and Appendix B (`eqs. (3.1)–(3.2)`, `ExpConv-arXiv-Sept2011.tex:408–418,1365`):
+    `eval_gegenbauerPoly_joukowsky`,
     `eval_gegenbauerPoly_ofReal_joukowsky`.
-  - `\label{rmk:Legche}`: `coeff_gegenbauerPoly_self_eq`, `gegenbauerCoeff_eq_sin_gamma`,
+  - Remark 3.1 (`eqs. (3.3)–(3.6)`, `ExpConv-arXiv-Sept2011.tex:424–454`):
+    `coeff_gegenbauerPoly_self_eq`, `gegenbauerCoeff_eq_sin_gamma`,
     `gegenbauerCoeff_half_eq`, `eval_gegenbauerPoly_one_joukowsky`.
 
 -/
@@ -174,7 +177,9 @@ private lemma joukowskyCoeffSum_recurrence (lam : ℂ) {w : ℂ} (hw : w ≠ 0) 
   rw [h_edge, h_mid]
   ring
 
-/-- Joukowsky-circle expansion of `C_n^λ(z)` for `z = (w + w⁻¹) / 2` and `w ≠ 0`. -/
+/-- **Lemma 3.1** (eqs. `(3.1)–(3.2)`, `ExpConv-arXiv-Sept2011.tex:408–418`, Appendix B):
+Joukowsky-circle expansion of `C_n^λ(z)` for `z = (w + w⁻¹) / 2` and
+`w ≠ 0`. -/
 theorem eval_gegenbauerPoly_joukowsky (lam : ℂ) (n : ℕ) {w : ℂ} (hw : w ≠ 0) :
     (gegenbauerPoly ℂ lam n).eval (Complex.joukowsky w) =
       ∑ k ∈ range (n + 1),
@@ -199,7 +204,8 @@ theorem eval_gegenbauerPoly_joukowsky (lam : ℂ) (n : ℕ) {w : ℂ} (hw : w �
       apply mul_left_cancel₀ hm2
       linear_combination -hrec - hsrec
 
-/-- Real-parameter Joukowsky-circle expansion of `C_n^λ(z)`. -/
+/-- Real-parameter Joukowsky-circle expansion of `C_n^λ(z)` (Lemma 3.1, eq. `(3.1)`,
+`ExpConv-arXiv-Sept2011.tex:408–418`). -/
 theorem eval_gegenbauerPoly_ofReal_joukowsky (lam : ℝ) (n : ℕ) {w : ℂ} (hw : w ≠ 0) :
     (gegenbauerPoly ℂ (lam : ℂ) n).eval (Complex.joukowsky w) =
       ∑ k ∈ range (n + 1),
@@ -212,12 +218,14 @@ end JoukowskyExpansion
 
 section SpecialParameters
 
-/-- Leading coefficient identity `[X^n] C_n^λ(X) = 2^n g_n^λ`. -/
+/-- **Remark 3.1(a)** (`ExpConv-arXiv-Sept2011.tex:424–431`): leading coefficient identity
+`[X^n] C_n^λ(X) = 2^n g_n^λ`. -/
 theorem coeff_gegenbauerPoly_self_eq (lam : ℝ) (n : ℕ) :
     (gegenbauerPoly ℝ lam n).coeff n = 2 ^ n * gegenbauerCoeff lam n := by
   rw [coeff_gegenbauerPoly_self ℝ lam n, gegenbauerCoeff_def]
 
-/-- Reflection formula and strict negativity for `g_k^λ` when `-1/2 < λ < 0` and `1 ≤ k`. -/
+/-- **Remark 3.1(b)** (eq. `(3.3)`, `ExpConv-arXiv-Sept2011.tex:424–436`): reflection
+formula and strict negativity for `g_k^λ` when `-1/2 < λ < 0` and `1 ≤ k`. -/
 theorem gegenbauerCoeff_eq_sin_gamma {lam : ℝ} (hlam1 : -1 / 2 < lam) (hlam2 : lam < 0)
     {k : ℕ} (hk : 1 ≤ k) :
     gegenbauerCoeff lam k =
@@ -253,7 +261,8 @@ theorem gegenbauerCoeff_eq_sin_gamma {lam : ℝ} (hlam1 : -1 / 2 < lam) (hlam2 :
           (Real.Gamma ((k : ℝ) + lam) * Real.Gamma (1 - lam) / (k ! : ℝ)) := by
         rw [hinv]; ring
 
-/-- Closed-form Legendre coefficient `g_k^{1/2} = (2k)! / ((k!)^2 2^{2k})`. -/
+/-- **Remark 3.1(c)** (eq. `(3.4)`, `ExpConv-arXiv-Sept2011.tex:424–443`): closed-form
+Legendre coefficient `g_k^{1/2} = (2k)! / ((k!)^2 2^{2k})`. -/
 theorem gegenbauerCoeff_half_eq (k : ℕ) :
     gegenbauerCoeff (1 / 2) k = ((2 * k).factorial : ℝ) / ((k ! : ℝ) ^ 2 * (2 : ℝ) ^ (2 * k)) := by
   rw [gegenbauerCoeff_eq_gamma (by norm_num) (by norm_num) k,
@@ -265,7 +274,8 @@ theorem gegenbauerCoeff_half_eq (k : ℕ) :
   field_simp [hsqrt, hkf]
   exact h4.symm
 
-/-- Chebyshev limit `lim_{λ → 0} λ⁻¹ C_n^λ(x) = (2 / n) T_n(x)` for `1 ≤ n`. -/
+/-- **Remark 3.1(d)** (eqs. `(2.2)`, `(3.5)`, `ExpConv-arXiv-Sept2011.tex:237,424–448`): Chebyshev
+limit `lim_{λ → 0} λ⁻¹ C_n^λ(x) = (2 / n) T_n(x)` for `1 ≤ n`. -/
 theorem tendsto_inv_mul_gegenbauerPoly_zero {n : ℕ} (hn : 1 ≤ n) (x : ℝ) :
     Tendsto (fun lam : ℝ ↦ lam⁻¹ * (gegenbauerPoly ℝ lam n).eval x)
       (nhdsWithin 0 {0}ᶜ) (nhds ((2 / (n : ℝ)) * (Polynomial.Chebyshev.T ℝ n).eval x)) := by
@@ -358,7 +368,8 @@ theorem tendsto_inv_mul_gegenbauerPoly_zero {n : ℕ} (hn : 1 ≤ n) (x : ℝ) :
         ring
       rwa [hrhs] at hcomb
 
-/-- Joukowsky expansion at `λ = 1` and agreement with Chebyshev polynomials of the second kind. -/
+/-- **Remark 3.1(e)** (eq. `(3.6)`, `ExpConv-arXiv-Sept2011.tex:424–454`): Joukowsky
+expansion at `λ = 1` and agreement with Chebyshev polynomials of the second kind. -/
 theorem eval_gegenbauerPoly_one_joukowsky (n : ℕ) {w : ℂ} (hw : w ≠ 0) :
     (gegenbauerPoly ℂ 1 n).eval (Complex.joukowsky w) =
       w ^ n * ∑ k ∈ range (n + 1), w ^ (-(2 * (k : ℤ))) ∧
@@ -380,7 +391,8 @@ end SpecialParameters
 
 section UniformBounds
 
-/-- Uniform bound `|C_n^λ(x)| ≤ C_n^λ(1)` on `[-1, 1]` for `0 < λ`. -/
+/-- Uniform bound `|C_n^λ(x)| ≤ C_n^λ(1)` on `[-1, 1]` for `0 < λ`
+(eq. `(2.7)`, `ExpConv-arXiv-Sept2011.tex:269`). -/
 theorem abs_gegenbauerPoly_eval_le_of_pos {lam : ℝ} (hlam : 0 < lam) (n : ℕ)
     {x : ℝ} (hx : x ∈ Set.Icc (-1 : ℝ) 1) :
     |(gegenbauerPoly ℝ lam n).eval x| ≤ (gegenbauerPoly ℝ lam n).eval 1 :=
@@ -523,7 +535,8 @@ private lemma gamma_ne_zero_of_neg_one_lt {s : ℝ} (hs1 : -1 < s) (hs2 : s < 0)
   rw [h0, mul_zero] at h
   linarith
 
-/-- Asymptotic decay bound `|C_n^λ(x)| ≤ D n^{λ - 1}` on `[-1, 1]` for `-1/2 < λ < 0`. -/
+/-- Asymptotic decay bound `|C_n^λ(x)| ≤ D n^{λ - 1}` on `[-1, 1]` for `-1/2 < λ < 0`
+(eq. `(2.7)`, `ExpConv-arXiv-Sept2011.tex:269`). -/
 theorem exists_const_abs_gegenbauerPoly_eval_le {lam : ℝ} (hlam1 : -1 / 2 < lam) (hlam2 : lam < 0) :
     ∃ D > 0, ∀ n : ℕ, 1 ≤ n → ∀ x ∈ Set.Icc (-1 : ℝ) 1,
       |(gegenbauerPoly ℝ lam n).eval x| ≤ D * (n : ℝ) ^ (lam - 1) := by
@@ -588,7 +601,9 @@ end UniformBounds
 
 section BernsteinEllipseGeometry
 
-/-- Distance lower bound `δ_ρ ≤ ‖J(w) - x‖` for `‖w‖ = ρ > 1` and `x ∈ [-1, 1]`. -/
+/-- Distance lower bound `δ_ρ ≤ ‖J(w) - x‖` (eq. `(2.18)`, `ExpConv-arXiv-Sept2011.tex:368`)
+for `‖w‖ = ρ > 1` and
+`x ∈ [-1, 1]`. -/
 theorem norm_joukowsky_sub_ge_bernsteinDist {ρ : ℝ} (hρ : 1 < ρ) {w : ℂ} (hw : ‖w‖ = ρ)
     {x : ℝ} (hx : x ∈ Set.Icc (-1 : ℝ) 1) :
     bernsteinDist ρ ≤ ‖Complex.joukowsky w - (x : ℂ)‖ := by
@@ -628,7 +643,8 @@ theorem norm_joukowsky_sub_ge_bernsteinDist {ρ : ℝ} (hρ : 1 < ρ) {w : ℂ} 
     nlinarith [sq_nonneg (c - x)]
   nlinarith [bernsteinDist_pos hρ, norm_nonneg (Complex.joukowsky w - (x : ℂ))]
 
-/-- Two-sided modulus bounds `(ρ - ρ⁻¹)^2 / 4 ≤ ‖J(w)^2 - 1‖ ≤ (ρ + ρ⁻¹)^2 / 4` on `|w| = ρ > 1`. -/
+/-- Two-sided modulus bounds `(ρ - ρ⁻¹)^2 / 4 ≤ ‖J(w)^2 - 1‖ ≤ (ρ + ρ⁻¹)^2 / 4`
+(eq. `(2.16)`, `ExpConv-arXiv-Sept2011.tex:347`) on `|w| = ρ > 1`. -/
 theorem norm_joukowsky_sq_sub_one_bounds {ρ : ℝ} (hρ : 1 < ρ) {w : ℂ} (hw : ‖w‖ = ρ) :
     (ρ - ρ⁻¹) ^ 2 / 4 ≤ ‖Complex.joukowsky w ^ 2 - 1‖ ∧
       ‖Complex.joukowsky w ^ 2 - 1‖ ≤ (ρ + ρ⁻¹) ^ 2 / 4 := by
@@ -682,7 +698,9 @@ private lemma hasDerivAt_joukowsky_circleMap (ρ θ : ℝ) :
         Complex.I)
   exact hd1.add hd2
 
-/-- Perimeter bound `L(E_ρ) ≤ π √(ρ^2 + ρ^{-2})` for the Bernstein ellipse (`1 < ρ`). -/
+/-- Perimeter bound `L(E_ρ) ≤ π √(ρ^2 + ρ^{-2})` (eq. `(2.17)`, `ExpConv-arXiv-Sept2011.tex:364`)
+for the
+Bernstein ellipse (`1 < ρ`). -/
 theorem bernsteinPerimeter_le {ρ : ℝ} (hρ : 1 < ρ) :
     ∫ θ in (0 : ℝ)..(2 * Real.pi),
       ‖deriv (fun t : ℝ ↦ Complex.joukowsky (circleMap 0 ρ t)) θ‖ ≤

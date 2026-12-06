@@ -24,7 +24,7 @@ import Mathlib.Tactic.Ring
 
 This module establishes closedness of the `D`-convex hull graph, Borel measurability and
 integrability of the random `D`-convex hull area, candidate line families (`CandLineIdx`), and
-local boundary-diameter characterizations supporting **Lemma 3.9** in `DirectionEfron.lean`.
+local boundary-diameter characterizations supporting **Lemma 3.8** in `DirectionEfron.lean`.
 
 ## Main results
 
@@ -700,5 +700,448 @@ theorem frontier_ball_eq_diameter_iff {C : Set Plane} (hclosed : IsClosed C) {v 
       exact ⟨hP.resolve_right fun hemp ↦ Set.eq_empty_iff_forall_notMem.mp hemp _ ⟨hzP_Hp, hzP_C⟩,
         hN.resolve_right fun hemp ↦ Set.eq_empty_iff_forall_notMem.mp hemp _ ⟨hzN_Hn, hzN_C⟩⟩
 
+/-- Exact characterization of the polygonal vertices of `dConvexHull {v₀, -v₀} S` for finite `S`:
+the points of `S` that are extremal along `v₀` on their `v₀`-parallel line. -/
+theorem polygonalVertices_dConvexHull_pair {v₀ : Plane} (hv₀ : ‖v₀‖ = 1)
+    {S : Set Plane} (hS : S.Finite) :
+    polygonalVertices (dConvexHull ({v₀, -v₀} : Set Plane) S) =
+      {v ∈ S |
+        (∀ s ∈ S, det2 v₀ s = det2 v₀ v → inner ℝ v₀ v ≤ inner ℝ v₀ s) ∨
+        (∀ s ∈ S, det2 v₀ s = det2 v₀ v → inner ℝ v₀ s ≤ inner ℝ v₀ v)} := by
+  classical
+  let D : Set Plane := {v₀, -v₀}
+  let C : Set Plane := dConvexHull D S
+  have hD : IsDirectionSet D := by
+    rw [isDirectionSet_iff]
+    refine ⟨?_, ?_⟩
+    · rintro v (rfl | rfl)
+      · exact hv₀
+      · rw [norm_neg]; exact hv₀
+    · rintro v (rfl | rfl)
+      · exact Or.inr rfl
+      · simp [D]
+  have hpair_pos : IsDPair D v₀ (-v₀) := by
+    refine isDPair_iff.mpr ⟨Or.inl rfl, Or.inr rfl, ?_, fun w hw hlt ↦ ?_⟩
+    · intro h
+      have h2 : (2 : ℝ) • v₀ = 0 := by
+        calc (2 : ℝ) • v₀ = v₀ + v₀ := two_smul ℝ v₀
+          _ = v₀ + (-v₀) := by nth_rw 2 [h]
+          _ = 0 := add_neg_cancel v₀
+      have h0 := (smul_eq_zero.mp h2).resolve_left two_ne_zero
+      rw [h0, norm_zero] at hv₀; norm_num at hv₀
+    · rw [ccwAngle_neg_self hv₀] at hlt
+      rcases hw with rfl | rfl
+      · rw [ccwAngle_self_of_norm_eq_one hv₀] at hlt; linarith [Real.pi_pos]
+      · rw [ccwAngle_neg_self hv₀] at hlt; exact lt_irrefl _ hlt
+  have hC_sub_lines : C ⊆ ⋃ s ∈ S, lineOf (v₀, det2 v₀ s) := by
+    intro x hx
+    have hI : (fun y ↦ y + (x - v₀)) '' rightQuadrant v₀ (-v₀) ∈ directionTranslates D :=
+      mem_directionTranslates_iff'.mpr ⟨rightQuadrant v₀ (-v₀),
+        mem_directionQuadrants_iff.mpr (Or.inr ⟨v₀, -v₀, hpair_pos, Or.inl rfl⟩), x - v₀, rfl⟩
+    have hxI : x ∈ (fun y ↦ y + (x - v₀)) '' rightQuadrant v₀ (-v₀) := by
+      refine ⟨v₀, ?_, add_sub_cancel _ _⟩
+      rw [rightQuadrant_eq, neg_neg, mem_pspan_iff]
+      exact ⟨1 / 2, by positivity, 1 / 2, by positivity, by module⟩
+    obtain ⟨s, ⟨w, hw, hws⟩, hsS⟩ := mem_dConvexHull_iff.mp hx _ hI hxI
+    rw [rightQuadrant_eq, neg_neg, mem_pspan_iff] at hw
+    obtain ⟨a, _, b, _, rfl⟩ := hw
+    have hs_eq : s = x + (a + b - 1) • v₀ := by
+      have hws' : a • v₀ + b • v₀ + (x - v₀) = s := hws
+      rw [← hws']; module
+    refine mem_iUnion.mpr ⟨s, mem_iUnion.mpr ⟨hsS, ?_⟩⟩
+    rw [mem_lineOf_iff, hs_eq, det2_add_right, det2_smul_right', det2_self, mul_zero, add_zero]
+  have hlines_cl : IsClosed (⋃ s ∈ S, lineOf (v₀, det2 v₀ s)) := by
+    refine hS.isClosed_biUnion fun s _ ↦ ?_
+    have heq : lineOf (v₀, det2 v₀ s) = {x : Plane | det2 v₀ x = det2 v₀ s} := by
+      ext x; simp [mem_lineOf_iff]
+    rw [heq]
+    exact isClosed_eq (continuous_det2_right v₀) continuous_const
+  have hclC_sub : closure C ⊆ ⋃ s ∈ S, lineOf (v₀, det2 v₀ s) :=
+    hlines_cl.closure_subset_iff.mpr hC_sub_lines
+  have hvolC : volume C = 0 := volume_dConvexHull_pair_eq_zero hv₀ hS
+  have hint_emp : interior C = ∅ := by
+    ext x; simp only [mem_empty_iff_false, iff_false]; intro hx
+    obtain ⟨δ, hδ_pos, hball⟩ := Metric.mem_nhds_iff.mp (mem_interior_iff_mem_nhds.mp hx)
+    have hpos : (0 : ENNReal) < volume (Metric.ball x δ) := Metric.measure_ball_pos volume x hδ_pos
+    exact hpos.ne' (le_antisymm ((measure_mono hball).trans hvolC.le) (by positivity))
+  have hfr_eq : frontier C = closure C := by rw [frontier, hint_emp, sdiff_empty]
+  have hV_sub := (dConvexHull_pair_structure hv₀ hS).2.2.2
+  let Sf : Finset Plane := hS.toFinset
+  let vals : Finset ℝ := Sf.image (det2 v₀)
+  ext v
+  simp only [mem_ofPred_eq]
+  constructor
+  · intro hv
+    have hvS : v ∈ S := (hV_sub hv).1
+    refine ⟨hvS, ?_⟩
+    by_contra hnot
+    push Not at hnot
+    obtain ⟨⟨s₁, hs₁, hdet₁, hin₁⟩, ⟨s₂, hs₂, hdet₂, hin₂⟩⟩ := hnot
+    let otherVals : Finset ℝ := vals.filter fun c' ↦ c' ≠ det2 v₀ v
+    let dists : Finset ℝ := otherVals.image fun c' ↦ |c' - det2 v₀ v|
+    let d_off : ℝ := if hne : dists.Nonempty then (dists.min' hne) / 2 else 1
+    have hd_off_pos : 0 < d_off := by
+      dsimp only [d_off]
+      split_ifs with hne
+      · obtain ⟨c', hc', heq⟩ := Finset.mem_image.mp (Finset.min'_mem dists hne)
+        rw [← heq]; exact half_pos (abs_pos.mpr (sub_ne_zero.mpr (Finset.mem_filter.mp hc').2))
+      · exact zero_lt_one
+    let ε : ℝ := min d_off (min (inner ℝ v₀ v - inner ℝ v₀ s₁)
+      (inner ℝ v₀ s₂ - inner ℝ v₀ v))
+    have hε_pos : 0 < ε := lt_min hd_off_pos (lt_min (by linarith) (by linarith))
+    have hnot_flat : ¬ IsFlatBoundaryPoint C v := (mem_polygonalVertices_iff.mp hv).2
+    apply hnot_flat
+    refine isFlatBoundaryPoint_iff.mpr ⟨(hV_sub hv).2, ε, hε_pos, v₀, hv₀, ?_⟩
+    ext p
+    simp only [mem_inter_iff, mem_ofPred_eq]
+    constructor
+    · rintro ⟨hp_fr, hp_ball⟩
+      have hp_cl : p ∈ closure C := hfr_eq ▸ hp_fr
+      obtain ⟨s, hs, hp_line⟩ := mem_iUnion₂.mp (hclC_sub hp_cl)
+      have hp_val : det2 v₀ p ∈ vals :=
+        Finset.mem_image.mpr ⟨s, hS.mem_toFinset.mpr hs, (mem_lineOf_iff.mp hp_line).symm⟩
+      have hdet_eq : det2 v₀ p = det2 v₀ v := by
+        by_contra hne
+        have hmem : |det2 v₀ p - det2 v₀ v| ∈ dists :=
+          Finset.mem_image_of_mem _ (Finset.mem_filter.mpr ⟨hp_val, hne⟩)
+        have hd_ne : dists.Nonempty := ⟨_, hmem⟩
+        have hε_le : ε < |det2 v₀ p - det2 v₀ v| := by
+          have h1 : ε ≤ d_off := min_le_left _ _
+          have h2 : d_off = (dists.min' hd_ne) / 2 := by dsimp only [d_off]; simp [hd_ne]
+          have h3 := Finset.min'_le dists _ hmem
+          have h4 : 0 < dists.min' hd_ne := by
+            obtain ⟨c', hc', heq⟩ := Finset.mem_image.mp (Finset.min'_mem dists hd_ne)
+            rw [← heq]; exact abs_pos.mpr (sub_ne_zero.mpr (Finset.mem_filter.mp hc').2)
+          linarith
+        have h5 : |det2 v₀ p - det2 v₀ v| ≤ ‖p - v‖ := by
+          rw [← det2_sub_right]; simpa [hv₀] using abs_det2_le v₀ (p - v)
+        rw [Metric.mem_ball, dist_eq_norm] at hp_ball
+        linarith
+      have hlin := eq_inner_smul_of_det2_eq_zero hv₀
+        (by rw [det2_sub_right, hdet_eq, sub_self] : det2 v₀ (p - v) = 0)
+      refine ⟨inner ℝ v₀ (p - v), ?_, by rw [← hlin]; abel⟩
+      rw [Metric.mem_ball, dist_eq_norm, hlin, norm_smul, Real.norm_eq_abs, hv₀, mul_one] at hp_ball
+      exact abs_lt.mp hp_ball
+    · rintro ⟨t, ⟨ht1, ht2⟩, rfl⟩
+      have hseg12 : segment ℝ s₁ s₂ ⊆ C := by
+        have h0 : det2 v₀ (s₂ - s₁) = 0 := by rw [det2_sub_right, hdet₁, hdet₂, sub_self]
+        have hs_eq : s₂ = s₁ + (inner ℝ v₀ (s₂ - s₁)) • v₀ := by
+          have := eq_inner_smul_of_det2_eq_zero hv₀ h0
+          rw [← this]; abel
+        exact segment_subset_dConvexHull_of_dir hD (subset_dConvexHull D S hs₁)
+          (subset_dConvexHull D S hs₂) (Or.inl rfl)
+          (by rw [inner_sub_right]; linarith) hs_eq
+      have hmem_seg : v + t • v₀ ∈ segment ℝ s₁ s₂ := by
+        have h1 := eq_inner_smul_of_det2_eq_zero hv₀
+          (by rw [det2_sub_right, hdet₁, sub_self] : det2 v₀ (s₁ - v) = 0)
+        have h2 := eq_inner_smul_of_det2_eq_zero hv₀
+          (by rw [det2_sub_right, hdet₂, sub_self] : det2 v₀ (s₂ - v) = 0)
+        have hpos : 0 < inner ℝ v₀ s₂ - inner ℝ v₀ s₁ := by linarith
+        let τ : ℝ := (inner ℝ v₀ v + t - inner ℝ v₀ s₁) / (inner ℝ v₀ s₂ - inner ℝ v₀ s₁)
+        have hτ0 : 0 ≤ τ := div_nonneg (by
+          have : -ε < t := ht1
+          have : ε ≤ inner ℝ v₀ v - inner ℝ v₀ s₁ :=
+            (min_le_right _ _).trans (min_le_left _ _)
+          linarith) hpos.le
+        have hτ1 : τ ≤ 1 := (div_le_one hpos).mpr (by
+          have : t < ε := ht2
+          have : ε ≤ inner ℝ v₀ s₂ - inner ℝ v₀ v :=
+            (min_le_right _ _).trans (min_le_right _ _)
+          linarith)
+        refine ⟨1 - τ, τ, by linarith, hτ0, by ring, ?_⟩
+        have hs1_e : s₁ = v + (inner ℝ v₀ s₁ - inner ℝ v₀ v) • v₀ := by
+          rw [inner_sub_right] at h1; rw [← h1]; abel
+        have hs2_e : s₂ = v + (inner ℝ v₀ s₂ - inner ℝ v₀ v) • v₀ := by
+          rw [inner_sub_right] at h2; rw [← h2]; abel
+        rw [hs1_e, hs2_e]
+        have hcoeff : (1 - τ) * (inner ℝ v₀ s₁ - inner ℝ v₀ v) +
+            τ * (inner ℝ v₀ s₂ - inner ℝ v₀ v) = t := by
+          dsimp only [τ]; field_simp [hpos.ne']; ring
+        calc (1 - τ) • (v + (inner ℝ v₀ s₁ - inner ℝ v₀ v) • v₀) +
+              τ • (v + (inner ℝ v₀ s₂ - inner ℝ v₀ v) • v₀)
+            = ((1 - τ) + τ) • v + ((1 - τ) * (inner ℝ v₀ s₁ - inner ℝ v₀ v) +
+                τ * (inner ℝ v₀ s₂ - inner ℝ v₀ v)) • v₀ := by module
+          _ = v + t • v₀ := by
+              rw [hcoeff, show (1 - τ) + τ = 1 by ring, one_smul]
+      refine ⟨hfr_eq.symm ▸ subset_closure (hseg12 hmem_seg), ?_⟩
+      rw [Metric.mem_ball, dist_eq_norm, add_sub_cancel_left, norm_smul, Real.norm_eq_abs, hv₀,
+        mul_one]
+      exact abs_lt.mpr ⟨ht1, ht2⟩
+  · rintro ⟨hvS, hmin_or_max⟩
+    have hv_fr : v ∈ frontier C := hfr_eq.symm ▸ subset_closure (subset_dConvexHull D S hvS)
+    refine mem_polygonalVertices_iff.mpr ⟨hv_fr, fun hflat ↦ ?_⟩
+    obtain ⟨_, ε, hε_pos, u, hu, hball_eq⟩ := isFlatBoundaryPoint_iff.mp hflat
+    have hdet_u : det2 v₀ u = 0 := by
+      by_contra hne
+      have hinj : Set.InjOn (fun t : ℝ ↦ det2 v₀ (v + t • u)) (Ioo (-ε) ε) := by
+        intro t₁ _ t₂ _ heq
+        simp only [det2_add_right, det2_smul_right'] at heq
+        exact mul_right_cancel₀ hne (by linarith)
+      have hinf : ((fun t : ℝ ↦ det2 v₀ (v + t • u)) '' Ioo (-ε) ε).Infinite :=
+        (Set.Ioo_infinite (by linarith : -ε < ε)).image hinj
+      have hsub_vals : (fun t : ℝ ↦ det2 v₀ (v + t • u)) '' Ioo (-ε) ε ⊆
+          (fun s ↦ det2 v₀ s) '' S := by
+        rintro _ ⟨t, ht, rfl⟩
+        have hmem_fr : v + t • u ∈ frontier C :=
+          (hball_eq ▸ ⟨t, ht, rfl⟩ : v + t • u ∈ frontier C ∩ Metric.ball v ε).1
+        obtain ⟨s, hs, hline⟩ := mem_iUnion₂.mp (hclC_sub (hfr_eq ▸ hmem_fr))
+        exact ⟨s, hs, (mem_lineOf_iff.mp hline).symm⟩
+      exact hinf ((hS.image _).subset hsub_vals)
+    have hu_eq : u = v₀ ∨ u = -v₀ := by
+      have hlin := eq_inner_smul_of_det2_eq_zero hv₀ hdet_u
+      have habs : |inner ℝ v₀ u| = 1 := by
+        have := congrArg norm hlin
+        rw [hu, norm_smul, Real.norm_eq_abs, hv₀, mul_one] at this
+        exact this.symm
+      rcases abs_eq zero_le_one |>.mp habs with h1 | h1
+      · left; rw [hlin, h1, one_smul]
+      · right; rw [hlin, h1, neg_one_smul]
+    let otherVals : Finset ℝ := vals.filter fun c' ↦ c' ≠ det2 v₀ v
+    let dists : Finset ℝ := otherVals.image fun c' ↦ |c' - det2 v₀ v|
+    let d_off : ℝ := if hne : dists.Nonempty then (dists.min' hne) / 2 else 1
+    have hd_off_pos : 0 < d_off := by
+      dsimp only [d_off]
+      split_ifs with hne
+      · obtain ⟨c', hc', heq⟩ := Finset.mem_image.mp (Finset.min'_mem dists hne)
+        rw [← heq]; exact half_pos (abs_pos.mpr (sub_ne_zero.mpr (Finset.mem_filter.mp hc').2))
+      · exact zero_lt_one
+    have hd_off_lt : ∀ s ∈ S, det2 v₀ s ≠ det2 v₀ v → d_off < |det2 v₀ s - det2 v₀ v| := by
+      intro s hs hne
+      have hmem : |det2 v₀ s - det2 v₀ v| ∈ dists :=
+        Finset.mem_image_of_mem _ (Finset.mem_filter.mpr
+          ⟨Finset.mem_image.mpr ⟨s, hS.mem_toFinset.mpr hs, rfl⟩, hne⟩)
+      have hd_ne : dists.Nonempty := ⟨_, hmem⟩
+      have h1 : d_off = (dists.min' hd_ne) / 2 := by dsimp only [d_off]; simp [hd_ne]
+      have h2 := Finset.min'_le dists _ hmem
+      have h3 : 0 < dists.min' hd_ne := by
+        obtain ⟨c', hc', heq⟩ := Finset.mem_image.mp (Finset.min'_mem dists hd_ne)
+        rw [← heq]; exact abs_pos.mpr (sub_ne_zero.mpr (Finset.mem_filter.mp hc').2)
+      linarith
+    have hcl_pm : ∀ t : ℝ, t ∈ Ioo (-ε) ε → v + t • v₀ ∈ closure C := by
+      intro t ht
+      rcases hu_eq with rfl | rfl
+      · exact hfr_eq ▸ (hball_eq ▸ ⟨t, ht, rfl⟩ : v + t • u ∈ frontier C ∩ Metric.ball v ε).1
+      · have hnt : -t ∈ Ioo (-ε) ε := ⟨by linarith [ht.2], by linarith [ht.1]⟩
+        have hmem : v + (-t) • (-v₀) ∈ frontier C ∩ Metric.ball v ε :=
+          hball_eq ▸ ⟨-t, hnt, rfl⟩
+        rw [show v + (-t) • (-v₀) = v + t • v₀ by module] at hmem
+        exact hfr_eq ▸ hmem.1
+    rcases hmin_or_max with hmin | hmax
+    · let y : Plane := v + (-(ε / 2)) • v₀
+      have hy_cl : y ∈ closure C := hcl_pm (-(ε / 2)) ⟨by linarith, by linarith⟩
+      let U : Set Plane :=
+        {x : Plane | |det2 v₀ x - det2 v₀ v| < d_off ∧ inner ℝ v₀ x < inner ℝ v₀ v}
+      have hU_open : IsOpen U := by
+        have hU_eq : U = {x : Plane | |det2 v₀ x - det2 v₀ v| < d_off} ∩
+            {x : Plane | inner ℝ v₀ x < inner ℝ v₀ v} := rfl
+        rw [hU_eq]
+        refine IsOpen.inter
+          (isOpen_lt ((continuous_det2_right v₀).sub continuous_const).abs continuous_const)
+          (isOpen_lt ((continuous_const : Continuous (fun _ : Plane ↦ v₀)).inner continuous_id)
+            continuous_const)
+      have hy_U : y ∈ U := by
+        refine ⟨?_, ?_⟩
+        · simp only [y, det2_add_right, det2_smul_right', det2_self, mul_zero, add_zero, sub_self,
+            abs_zero]
+          exact hd_off_pos
+        · simp only [y, inner_add_right, inner_smul_right, real_inner_self_eq_norm_sq, hv₀,
+            one_pow, mul_one]
+          linarith
+      obtain ⟨x, hxU, hxC⟩ := mem_closure_iff.mp hy_cl U hU_open hy_U
+      obtain ⟨s, hs, hline⟩ := mem_iUnion₂.mp (hC_sub_lines hxC)
+      have hline' : det2 v₀ x = det2 v₀ s := mem_lineOf_iff.mp hline
+      have hdet_x : det2 v₀ x = det2 v₀ v := by
+        by_contra hne
+        have hs_ne : det2 v₀ s ≠ det2 v₀ v := by rw [← hline']; exact hne
+        have hlt := hd_off_lt s hs hs_ne
+        rw [← hline'] at hlt
+        linarith [hxU.1]
+      have hlin := eq_inner_smul_of_det2_eq_zero hv₀
+        (by rw [det2_sub_right, hdet_x, sub_self] : det2 v₀ (x - v) = 0)
+      have hpos_t : 0 < inner ℝ v₀ (v - x) := by
+        rw [inner_sub_right]; linarith [hxU.2]
+      have hx_I : x ∈ (fun z ↦ z + v) '' leftQuadrant v₀ (-v₀) := by
+        refine ⟨x - v, ?_, sub_add_cancel x v⟩
+        rw [leftQuadrant_eq, mem_pspan_iff]
+        refine ⟨inner ℝ v₀ (v - x) / 2, by positivity, inner ℝ v₀ (v - x) / 2, by positivity, ?_⟩
+        rw [hlin, show inner ℝ v₀ (v - x) = -inner ℝ v₀ (x - v) by
+          rw [inner_sub_right, inner_sub_right]; ring]
+        module
+      have hI_mem : (fun z ↦ z + v) '' leftQuadrant v₀ (-v₀) ∈ directionTranslates D :=
+        mem_directionTranslates_iff'.mpr ⟨leftQuadrant v₀ (-v₀),
+          mem_directionQuadrants_iff.mpr (Or.inr ⟨v₀, -v₀, hpair_pos, Or.inr rfl⟩), v, rfl⟩
+      obtain ⟨s', hs'_I, hs'_S⟩ := mem_dConvexHull_iff.mp hxC _ hI_mem hx_I
+      obtain ⟨w, hw, rfl⟩ := hs'_I
+      rw [leftQuadrant_eq, mem_pspan_iff] at hw
+      obtain ⟨a, ha, b, hb, rfl⟩ := hw
+      have hdet_s' : det2 v₀ (a • -v₀ + b • -v₀ + v) = det2 v₀ v := by
+        rw [det2_add_right, det2_add_right, det2_smul_right', det2_smul_right',
+          det2_neg_right, det2_self, neg_zero, mul_zero, mul_zero, zero_add, zero_add]
+      have hin_s' : inner ℝ v₀ (a • -v₀ + b • -v₀ + v) < inner ℝ v₀ v := by
+        rw [inner_add_right, inner_add_right, inner_smul_right, inner_smul_right, inner_neg_right,
+          real_inner_self_eq_norm_sq, hv₀, one_pow]
+        linarith
+      linarith [hmin _ hs'_S hdet_s']
+    · let y : Plane := v + (ε / 2) • v₀
+      have hy_cl : y ∈ closure C := hcl_pm (ε / 2) ⟨by linarith, by linarith⟩
+      let U : Set Plane :=
+        {x : Plane | |det2 v₀ x - det2 v₀ v| < d_off ∧ inner ℝ v₀ v < inner ℝ v₀ x}
+      have hU_open : IsOpen U := by
+        have hU_eq : U = {x : Plane | |det2 v₀ x - det2 v₀ v| < d_off} ∩
+            {x : Plane | inner ℝ v₀ v < inner ℝ v₀ x} := rfl
+        rw [hU_eq]
+        refine IsOpen.inter
+          (isOpen_lt ((continuous_det2_right v₀).sub continuous_const).abs continuous_const)
+          (isOpen_lt continuous_const
+            ((continuous_const : Continuous (fun _ : Plane ↦ v₀)).inner continuous_id))
+      have hy_U : y ∈ U := by
+        refine ⟨?_, ?_⟩
+        · simp only [y, det2_add_right, det2_smul_right', det2_self, mul_zero, add_zero, sub_self,
+            abs_zero]
+          exact hd_off_pos
+        · simp only [y, inner_add_right, inner_smul_right, real_inner_self_eq_norm_sq, hv₀,
+            one_pow, mul_one]
+          linarith
+      obtain ⟨x, hxU, hxC⟩ := mem_closure_iff.mp hy_cl U hU_open hy_U
+      obtain ⟨s, hs, hline⟩ := mem_iUnion₂.mp (hC_sub_lines hxC)
+      have hline' : det2 v₀ x = det2 v₀ s := mem_lineOf_iff.mp hline
+      have hdet_x : det2 v₀ x = det2 v₀ v := by
+        by_contra hne
+        have hs_ne : det2 v₀ s ≠ det2 v₀ v := by rw [← hline']; exact hne
+        have hlt := hd_off_lt s hs hs_ne
+        rw [← hline'] at hlt
+        linarith [hxU.1]
+      have hlin := eq_inner_smul_of_det2_eq_zero hv₀
+        (by rw [det2_sub_right, hdet_x, sub_self] : det2 v₀ (x - v) = 0)
+      have hpos_t : 0 < inner ℝ v₀ (x - v) := by
+        rw [inner_sub_right]; linarith [hxU.2]
+      have hx_I : x ∈ (fun z ↦ z + v) '' rightQuadrant v₀ (-v₀) := by
+        refine ⟨x - v, ?_, sub_add_cancel x v⟩
+        rw [rightQuadrant_eq, neg_neg, mem_pspan_iff]
+        refine ⟨inner ℝ v₀ (x - v) / 2, by positivity, inner ℝ v₀ (x - v) / 2, by positivity, ?_⟩
+        nth_rw 1 [hlin]; module
+      have hI_mem : (fun z ↦ z + v) '' rightQuadrant v₀ (-v₀) ∈ directionTranslates D :=
+        mem_directionTranslates_iff'.mpr ⟨rightQuadrant v₀ (-v₀),
+          mem_directionQuadrants_iff.mpr (Or.inr ⟨v₀, -v₀, hpair_pos, Or.inl rfl⟩), v, rfl⟩
+      obtain ⟨s', hs'_I, hs'_S⟩ := mem_dConvexHull_iff.mp hxC _ hI_mem hx_I
+      obtain ⟨w, hw, rfl⟩ := hs'_I
+      rw [rightQuadrant_eq, neg_neg, mem_pspan_iff] at hw
+      obtain ⟨a, ha, b, hb, rfl⟩ := hw
+      have hdet_s' : det2 v₀ (a • v₀ + b • v₀ + v) = det2 v₀ v := by
+        rw [det2_add_right, det2_add_right, det2_smul_right', det2_smul_right',
+          det2_self, mul_zero, mul_zero, zero_add, zero_add]
+      have hin_s' : inner ℝ v₀ v < inner ℝ v₀ (a • v₀ + b • v₀ + v) := by
+        rw [inner_add_right, inner_add_right, inner_smul_right, inner_smul_right,
+          real_inner_self_eq_norm_sq, hv₀, one_pow]
+        linarith
+      linarith [hmax _ hs'_S hdet_s']
+
+/-- For `D = {v₀, -v₀}` with `‖v₀‖ = 1`, the polygonal vertex count
+`ω ↦ ((polygonalVertices (dConvexHull D (Set.range ω))).ncard : ℝ)` is Borel measurable. -/
+theorem measurable_polygonalVertices_dConvexHull_pair_ncard {v₀ : Plane} (hv₀ : ‖v₀‖ = 1)
+    (n : ℕ) :
+    Measurable (fun ω : Fin n → Plane ↦
+      ((polygonalVertices (dConvexHull ({v₀, -v₀} : Set Plane) (Set.range ω))).ncard : ℝ)) := by
+  let E : Fin n → Set (Fin n → Plane) := fun i ↦
+    {ω : Fin n → Plane |
+      ((∀ j : Fin n, det2 v₀ (ω j) = det2 v₀ (ω i) → inner ℝ v₀ (ω i) ≤ inner ℝ v₀ (ω j)) ∨
+       (∀ j : Fin n, det2 v₀ (ω j) = det2 v₀ (ω i) → inner ℝ v₀ (ω j) ≤ inner ℝ v₀ (ω i))) ∧
+      ∀ j : Fin n, j < i → ω j ≠ ω i}
+  have hE_meas : ∀ i : Fin n, MeasurableSet (E i) := fun i ↦ by
+    have hle1 : ∀ j : Fin n, MeasurableSet
+        {ω : Fin n → Plane |
+          det2 v₀ (ω j) = det2 v₀ (ω i) → inner ℝ v₀ (ω i) ≤ inner ℝ v₀ (ω j)} := fun j ↦ by
+      have heq : {ω : Fin n → Plane |
+            det2 v₀ (ω j) = det2 v₀ (ω i) → inner ℝ v₀ (ω i) ≤ inner ℝ v₀ (ω j)} =
+          {ω : Fin n → Plane | det2 v₀ (ω j) ≠ det2 v₀ (ω i)} ∪
+          {ω : Fin n → Plane | inner ℝ v₀ (ω i) ≤ inner ℝ v₀ (ω j)} := by
+        ext ω; simp only [mem_union, mem_ofPred_eq, imp_iff_not_or]
+      rw [heq]
+      refine (isClosed_eq ((continuous_det2_right v₀).comp (continuous_apply j))
+        ((continuous_det2_right v₀).comp (continuous_apply i))).isOpen_compl.measurableSet.union ?_
+      exact (isClosed_le
+        ((continuous_const : Continuous (fun _ : Fin n → Plane ↦ v₀)).inner (continuous_apply i))
+        ((continuous_const : Continuous (fun _ : Fin n → Plane ↦ v₀)).inner
+          (continuous_apply j))).measurableSet
+    have hle2 : ∀ j : Fin n, MeasurableSet
+        {ω : Fin n → Plane |
+          det2 v₀ (ω j) = det2 v₀ (ω i) → inner ℝ v₀ (ω j) ≤ inner ℝ v₀ (ω i)} := fun j ↦ by
+      have heq : {ω : Fin n → Plane |
+            det2 v₀ (ω j) = det2 v₀ (ω i) → inner ℝ v₀ (ω j) ≤ inner ℝ v₀ (ω i)} =
+          {ω : Fin n → Plane | det2 v₀ (ω j) ≠ det2 v₀ (ω i)} ∪
+          {ω : Fin n → Plane | inner ℝ v₀ (ω j) ≤ inner ℝ v₀ (ω i)} := by
+        ext ω; simp only [mem_union, mem_ofPred_eq, imp_iff_not_or]
+      rw [heq]
+      refine (isClosed_eq ((continuous_det2_right v₀).comp (continuous_apply j))
+        ((continuous_det2_right v₀).comp (continuous_apply i))).isOpen_compl.measurableSet.union ?_
+      exact (isClosed_le
+        ((continuous_const : Continuous (fun _ : Fin n → Plane ↦ v₀)).inner (continuous_apply j))
+        ((continuous_const : Continuous (fun _ : Fin n → Plane ↦ v₀)).inner
+          (continuous_apply i))).measurableSet
+    have hset : E i =
+        ((⋂ j : Fin n, {ω : Fin n → Plane |
+            det2 v₀ (ω j) = det2 v₀ (ω i) → inner ℝ v₀ (ω i) ≤ inner ℝ v₀ (ω j)}) ∪
+         (⋂ j : Fin n, {ω : Fin n → Plane |
+            det2 v₀ (ω j) = det2 v₀ (ω i) → inner ℝ v₀ (ω j) ≤ inner ℝ v₀ (ω i)})) ∩
+        ⋂ j : Fin n, ⋂ (_ : j < i), {ω : Fin n → Plane | ω j ≠ ω i} := by
+      ext ω; simp [E]
+    rw [hset]
+    refine ((MeasurableSet.iInter hle1).union (MeasurableSet.iInter hle2)).inter
+      (MeasurableSet.iInter fun j ↦ MeasurableSet.iInter fun _ ↦ ?_)
+    exact (isClosed_eq (continuous_apply j) (continuous_apply i)).isOpen_compl.measurableSet
+  have hsum_eq : (fun ω : Fin n → Plane ↦
+      ((polygonalVertices (dConvexHull ({v₀, -v₀} : Set Plane) (Set.range ω))).ncard : ℝ)) =
+      fun ω ↦ ∑ i : Fin n, Set.indicator (E i) (fun _ ↦ (1 : ℝ)) ω := by
+    funext ω
+    classical
+    have hPV := polygonalVertices_dConvexHull_pair hv₀ (Set.finite_range ω)
+    have hPV_fin : (polygonalVertices
+        (dConvexHull ({v₀, -v₀} : Set Plane) (Set.range ω))).Finite :=
+      (dConvexHull_pair_structure hv₀ (Set.finite_range ω)).2.1
+    let S' : Finset Plane := hPV_fin.toFinset
+    let I : Finset (Fin n) := Finset.univ.filter fun i ↦ ω ∈ E i
+    have hbij : I.image ω = S' := by
+      ext x
+      simp only [Finset.mem_image, Finset.mem_filter, Finset.mem_univ, true_and, S', I,
+        Set.Finite.mem_toFinset, hPV, mem_ofPred_eq, mem_range]
+      constructor
+      · rintro ⟨i, hiE, rfl⟩
+        refine ⟨⟨i, rfl⟩, ?_⟩
+        rcases hiE.1 with hmin | hmax
+        · left; rintro s ⟨j, rfl⟩ hdet; exact hmin j hdet
+        · right; rintro s ⟨j, rfl⟩ hdet; exact hmax j hdet
+      · rintro ⟨⟨i₀, rfl⟩, hcond⟩
+        let pre : Finset (Fin n) := Finset.univ.filter fun j ↦ ω j = ω i₀
+        have hpre_ne : pre.Nonempty := ⟨i₀, Finset.mem_filter.mpr ⟨Finset.mem_univ _, rfl⟩⟩
+        let i : Fin n := pre.min' hpre_ne
+        have hi_eq : ω i = ω i₀ := (Finset.mem_filter.mp (Finset.min'_mem pre hpre_ne)).2
+        refine ⟨i, ⟨?_, fun j hj hjeq ↦ ?_⟩, hi_eq⟩
+        · rcases hcond with hmin | hmax
+          · left; intro j hdet
+            rw [hi_eq] at hdet ⊢
+            exact hmin (ω j) ⟨j, rfl⟩ hdet
+          · right; intro j hdet
+            rw [hi_eq] at hdet ⊢
+            exact hmax (ω j) ⟨j, rfl⟩ hdet
+        · have hj_pre : j ∈ pre := Finset.mem_filter.mpr ⟨Finset.mem_univ _, hjeq.trans hi_eq⟩
+          exact not_le.mpr hj (Finset.min'_le pre j hj_pre)
+    have hinj : Set.InjOn ω (I : Set (Fin n)) := by
+      intro i hi j hj heq
+      rcases lt_trichotomy i j with hlt | rfl | hgt
+      · exact False.elim ((Finset.mem_filter.mp hj).2.2 i hlt heq)
+      · rfl
+      · exact False.elim ((Finset.mem_filter.mp hi).2.2 j hgt heq.symm)
+    have hcard :
+        (polygonalVertices (dConvexHull ({v₀, -v₀} : Set Plane) (Set.range ω))).ncard = I.card := by
+      rw [Set.ncard_eq_toFinset_card _ hPV_fin]
+      change S'.card = I.card
+      rw [← hbij, Finset.card_image_of_injOn hinj]
+    rw [hcard, Finset.card_eq_sum_ones, Nat.cast_sum, Finset.sum_filter]
+    refine Finset.sum_congr rfl fun i _ ↦ ?_
+    split_ifs with h
+    · rw [Nat.cast_one, Set.indicator_of_mem h]
+    · rw [Set.indicator_of_notMem h]
+  rw [hsum_eq]
+  exact Finset.measurable_sum _ fun i _ ↦ measurable_const.indicator (hE_meas i)
 
 end Papers.arxiv_1111_5340

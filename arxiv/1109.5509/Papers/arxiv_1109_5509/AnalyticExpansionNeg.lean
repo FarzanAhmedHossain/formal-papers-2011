@@ -30,32 +30,33 @@ import Papers.arxiv_1109_5509.OrthogonalityAndContour
 /-!
 # Negative-Parameter Gegenbauer Expansions (Appendix A, Proposition A.1)
 
-Completes Proposition A.1 (`\label{propadd1}`, eqs. `(A.1)–(A.2)`) of Xie, Wang, and Zhao
+Completes Proposition A.1 (eqs. `(A.1)–(A.2)`, `ExpConv-arXiv-Sept2011.tex:1288–1327`) of Xie, Wang,
+and Zhao
 (`arXiv:1109.5509`) for `-1/2 < λ < 0` and the unified range `λ > -1/2` (`λ ≠ 0`) under standard
 Lean axioms, replacing the flawed real-`√λ`/`Γ(2λ)` bound cited in the original proof with
 holomorphic continuation onto a Bernstein ellipse `E_{ρ₀}` (`ρ₀ > 2δ`) and Theorem 4.1(ii).
 
 ## Main declarations
 
-* `Papers.«arxiv-1109.5509».integral_gegenbauerInterp_mul_gegenbauerPoly_eq_zero`:
+* `Papers.arxiv_1109_5509.integral_gegenbauerInterp_mul_gegenbauerPoly_eq_zero`:
   weighted orthogonality of `I_{l-1}^{GG} f` against `C_l^λ` on `[-1, 1]`.
-* `Papers.«arxiv-1109.5509».hasSum_gegenbauerFourierCoeff_mul_gegenbauerPoly_neg`:
+* `Papers.arxiv_1109_5509.hasSum_gegenbauerFourierCoeff_mul_gegenbauerPoly_neg`:
   uniformly convergent Gegenbauer–Fourier series on `[-1, 1]` for `-1/2 < λ < 0`.
-* `Papers.«arxiv-1109.5509».gegenbauer_expansion_error_of_deriv_bound_neg`:
-  Proposition A.1 (`\label{propadd1}`) for `-1/2 < λ < 0`.
-* `Papers.«arxiv-1109.5509».gegenbauer_expansion_error_of_deriv_bound_all`:
-  unified Proposition A.1 (`\label{propadd1}`) for all `λ > -1/2` (`λ ≠ 0`).
+* `Papers.arxiv_1109_5509.gegenbauer_expansion_error_of_deriv_bound_neg`:
+  Proposition A.1 (`ExpConv-arXiv-Sept2011.tex:1288–1327`) for `-1/2 < λ < 0`.
+* `Papers.arxiv_1109_5509.gegenbauer_expansion_error_of_deriv_bound_all`:
+  unified Proposition A.1 (`ExpConv-arXiv-Sept2011.tex:1288–1327`) for all `λ > -1/2` (`λ ≠ 0`).
 
 ## Source correspondence
 
 * `ExpConv-arXiv-Sept2011.tex` (`arXiv:1109.5509`):
-  - `\label{propadd1}`, `\label{ShuGotform}`, `\label{modelmm}` (`eqs. (A.1)–(A.2)`):
+  - Proposition A.1 (`eqs. (A.1)–(A.2)`, `ExpConv-arXiv-Sept2011.tex:1276–1327`):
     `gegenbauer_expansion_error_of_deriv_bound_neg`,
     `gegenbauer_expansion_error_of_deriv_bound_all`.
 
 ## Formalization notes
 
-* In the proof of Proposition A.1 (`\label{propadd1}`, line 1302 of `ExpConv-arXiv-Sept2011.tex`),
+* In the proof of Proposition A.1 (`ExpConv-arXiv-Sept2011.tex:1302`),
   the cited Gottlieb–Shu intermediate bound involves `√λ` and `Γ(2λ)` and does not hold as a
   positive real bound when `-1/2 < λ < 0`; our proof restores the conclusion for `-1/2 < λ < 0`
   directly via analytic continuation and Theorem 4.1(ii).
@@ -628,8 +629,8 @@ private lemma abs_gegenbauerFourierCoeff_mul_poly_le_neg {lam δ C_δ : ℝ}
   obtain ⟨_, hρ₀_1, M₀, hM₀_pos, hstrip_sub, hstrip_bd⟩ :=
     exists_bernsteinEllipse_in_strip hδ hCδ
   obtain ⟨D_poly, hD_poly, hD_poly_bd⟩ := exists_const_abs_gegenbauerPoly_eval_le hlam1 hlam2
-  obtain ⟨D_int, hD_int, c, hc_pos, hc_lim, hinterp⟩ :=
-    gegenbauerGaussInterp_error_neg hρ₀_1 hlam1 hlam2
+  obtain ⟨c, hc_pos, hc_lim, hinterp⟩ :=
+    gegenbauerGaussInterp_error_neg hρ₀_1 hlam1 hlam2 D_poly hD_poly hD_poly_bd
   obtain ⟨Nc, hNc⟩ := (Metric.tendsto_atTop.mp hc_lim) 1 one_pos
   let cMax : ℝ := Finset.sup' (Finset.range (Nc + 1)) Finset.nonempty_range_add_one c ⊔ 2
   have hc_ub : ∀ m : ℕ, c m ≤ cMax := fun m ↦ by
@@ -651,14 +652,14 @@ private lemma abs_gegenbauerFourierCoeff_mul_poly_le_neg {lam δ C_δ : ℝ}
   have h1mr : 0 < 1 - ρ₀⁻¹ ^ 2 := by nlinarith [inv_nonneg.mpr hρ₀_pos.le]
   have hΓlam_pos : 0 < |Real.Gamma lam| :=
     abs_pos.mpr (gamma_ne_zero_of_neg_half_lt hlam1 hlam2.ne)
-  let K_interp : ℝ := cMax * ρ₀ * (D_int * |Real.Gamma lam| * M₀ * Real.sqrt (ρ₀ ^ 2 + ρ₀⁻¹ ^ 2) /
+  let K_interp : ℝ := cMax * ρ₀ * (D_poly * |Real.Gamma lam| * M₀ * Real.sqrt (ρ₀ ^ 2 + ρ₀⁻¹ ^ 2) /
     ((ρ₀ - 1) ^ 2 * (1 - ρ₀⁻¹ ^ 2) ^ (-lam)))
   have hK_interp_pos : 0 < K_interp := by
     dsimp [K_interp]
     have hsqrt : 0 < Real.sqrt (ρ₀ ^ 2 + ρ₀⁻¹ ^ 2) :=
       Real.sqrt_pos.mpr (add_pos (sq_pos_of_pos hρ₀_pos) (sq_pos_of_pos (inv_pos.mpr hρ₀_pos)))
     exact mul_pos (mul_pos hcMax_pos hρ₀_pos)
-      (div_pos (mul_pos (mul_pos (mul_pos hD_int hΓlam_pos) hM₀_pos) hsqrt)
+      (div_pos (mul_pos (mul_pos (mul_pos hD_poly hΓlam_pos) hM₀_pos) hsqrt)
         (mul_pos (sq_pos_of_pos (sub_pos.mpr hρ₀_1)) (Real.rpow_pos_of_pos h1mr _)))
   let C_t : ℝ := C_h * K_interp * D_poly ^ 2 * gegenbauerNormConst lam 0
   have hCt_pos : 0 < C_t := by dsimp [C_t]; positivity
@@ -684,20 +685,20 @@ private lemma abs_gegenbauerFourierCoeff_mul_poly_le_neg {lam δ C_δ : ℝ}
         Complex.ofReal_re]
     rw [stripExt_ofReal_eq hδ hu_smooth hu_bound ht, Complex.ofReal_re, hinterp_eq] at h41
     have hc_le := hc_ub (l - 1)
-    have h1 : c (l - 1) * (D_int * |Real.Gamma lam| * M₀ * Real.sqrt (ρ₀ ^ 2 + ρ₀⁻¹ ^ 2) /
+    have h1 : c (l - 1) * (D_poly * |Real.Gamma lam| * M₀ * Real.sqrt (ρ₀ ^ 2 + ρ₀⁻¹ ^ 2) /
           ((ρ₀ - 1) ^ 2 * (1 - ρ₀⁻¹ ^ 2) ^ (-lam))) / ρ₀ ^ (l - 1) ≤ K_interp / ρ₀ ^ l := by
       have hpow : ρ₀ ^ l = ρ₀ * ρ₀ ^ (l - 1) := by
         conv_lhs => rw [show l = (l - 1) + 1 by omega, pow_succ']
-      have hle_num : c (l - 1) * (D_int * |Real.Gamma lam| * M₀ * Real.sqrt (ρ₀ ^ 2 + ρ₀⁻¹ ^ 2) /
+      have hle_num : c (l - 1) * (D_poly * |Real.Gamma lam| * M₀ * Real.sqrt (ρ₀ ^ 2 + ρ₀⁻¹ ^ 2) /
             ((ρ₀ - 1) ^ 2 * (1 - ρ₀⁻¹ ^ 2) ^ (-lam))) ≤ K_interp / ρ₀ := by
         dsimp [K_interp]
-        have heq : cMax * ρ₀ * (D_int * |Real.Gamma lam| * M₀ * Real.sqrt (ρ₀ ^ 2 + ρ₀⁻¹ ^ 2) /
+        have heq : cMax * ρ₀ * (D_poly * |Real.Gamma lam| * M₀ * Real.sqrt (ρ₀ ^ 2 + ρ₀⁻¹ ^ 2) /
             ((ρ₀ - 1) ^ 2 * (1 - ρ₀⁻¹ ^ 2) ^ (-lam))) / ρ₀ =
-            cMax * (D_int * |Real.Gamma lam| * M₀ * Real.sqrt (ρ₀ ^ 2 + ρ₀⁻¹ ^ 2) /
+            cMax * (D_poly * |Real.Gamma lam| * M₀ * Real.sqrt (ρ₀ ^ 2 + ρ₀⁻¹ ^ 2) /
               ((ρ₀ - 1) ^ 2 * (1 - ρ₀⁻¹ ^ 2) ^ (-lam))) := by field_simp [hρ₀_pos.ne']
         rw [heq]
         exact mul_le_mul_of_nonneg_right hc_le (by positivity)
-      calc c (l - 1) * (D_int * |Real.Gamma lam| * M₀ * Real.sqrt (ρ₀ ^ 2 + ρ₀⁻¹ ^ 2) /
+      calc c (l - 1) * (D_poly * |Real.Gamma lam| * M₀ * Real.sqrt (ρ₀ ^ 2 + ρ₀⁻¹ ^ 2) /
               ((ρ₀ - 1) ^ 2 * (1 - ρ₀⁻¹ ^ 2) ^ (-lam))) / ρ₀ ^ (l - 1)
           ≤ (K_interp / ρ₀) / ρ₀ ^ (l - 1) :=
             div_le_div_of_nonneg_right hle_num (pow_nonneg hρ₀_pos.le _)
@@ -989,7 +990,8 @@ theorem hasSum_gegenbauerFourierCoeff_mul_gegenbauerPoly_neg {lam δ C_δ : ℝ}
   rw [← hvx]
   exact (hsummable x hx).hasSum
 
-/-- **Proposition A.1** (`\label{propadd1}`, eqs. `(A.1)–(A.2)`) for `-1/2 < λ < 0`:
+/-- **Proposition A.1** (eqs. `(A.1)–(A.2)`, `ExpConv-arXiv-Sept2011.tex:1288–1327`) for `-1/2 < λ <
+0`:
 for fixed `-1/2 < lam < 0`, `1 ≤ δ`, and `0 < C_δ`, there exists `C > 0` depending only on
 `lam`, `δ`, `C_δ` such that for any smooth `u : ℝ → ℝ` on `[-1, 1]` satisfying the Gottlieb–Shu
 derivative bound `|iteratedDeriv k u x| ≤ C_δ * k! / δ ^ k` on `[-1, 1]`, all `n ≥ 1` and
@@ -1105,7 +1107,8 @@ theorem gegenbauer_expansion_error_of_deriv_bound_neg {lam δ C_δ : ℝ}
         gcongr; exact hB_bd n hn
     _ = C_bd * ((n : ℝ) ^ lam / (2 * δ) ^ n) := by dsimp [C_bd]
 
-/-- **Unified Proposition A.1** (`\label{propadd1}`, eqs. `(A.1)–(A.2)`): for every `λ > -1/2`
+/-- **Unified Proposition A.1** (eqs. `(A.1)–(A.2)`, `ExpConv-arXiv-Sept2011.tex:1288–1327`): for
+every `λ > -1/2`
 (`λ ≠ 0`), `1 ≤ δ`, and `0 < C_δ`, there exists `C > 0` depending only on `λ`, `δ`, and `C_δ`
 such that for any smooth `u : ℝ → ℝ` on `[-1, 1]` satisfying the Gottlieb–Shu derivative bound
 `|iteratedDeriv k u x| ≤ C_δ * k! / δ ^ k` on `[-1, 1]`, all `n ≥ 1` and `x ∈ [-1, 1]` satisfy

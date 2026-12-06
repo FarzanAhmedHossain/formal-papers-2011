@@ -23,24 +23,24 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
 /-!
-# Large Inscribed Disk and Unsafe Cap Coverings for `𝒟`-Convex Hulls (Lemmas 3.11 and 3.13)
+# Large Inscribed Disk and Unsafe Cap Coverings for `𝒟`-Convex Hulls (Lemmas 3.10 and 3.12)
 
 This module proves the two geometric probability and covering lemmas used in the proof of
-Theorem 3.14 for generalized `𝒟`-convex hulls of random point sets in the unit disk:
+Theorem 3.13 for generalized `𝒟`-convex hulls of random point sets in the unit disk:
 
-* **Lemma 3.11** (`lemma:big:disk`, `main.tex:933-942`): for any direction set `D` with
-  `directionDensity D ≤ π / 2`, the `D`-convex hull of `n` i.i.d. uniform points in `unitDisk`
-  contains `disk (1 - c √(log n / n))` in its interior with probability at least `1 - n⁻¹⁰`.
-* **Lemma 3.13** (`lamma:bad:bad:bad:caps`, `main.tex:1028-1038`): the unsafe region
-  `unsafeSet D r` relative to `disk r` is covered by at most `16` circular caps of `unitDisk`
-  with height `O(1 - r)` and base length `O(√(1 - r²))`.
+* **Lemma 3.10** (`main.tex:933-942`): for any direction set `D` with `directionDensity D ≤ π / 2`,
+  the `D`-convex hull of `n` i.i.d. uniform points in `unitDisk` contains
+  `disk (1 - c √(log n / n))` in its interior with probability at least `1 - n⁻¹⁰`.
+* **Lemma 3.12** (`main.tex:1028-1038`): the unsafe region `unsafeSet D r` relative to `disk r`
+  is covered by at most `16` circular caps of `unitDisk` with height `O(1 - r)` and base length
+  `O(√(1 - r²))`.
 
 ## Main results
 
-* `exists_badEvent_big_disk`: explicit `c = 40` measurable bad-event form of Lemma 3.11.
-* `lemma_big_disk`: **Lemma 3.11** (`lemma:big:disk`, `main.tex:933-942`).
+* `exists_badEvent_big_disk`: explicit `c = 40` measurable bad-event form of Lemma 3.10.
+* `lemma_big_disk`: **Lemma 3.10** (`main.tex:933-942`).
 * `unsafeSet_covered_by_caps`: general `≤ 16`-cap covering for all `0 ≤ r ≤ 1`.
-* `lemma_unsafe_caps`: **Lemma 3.13** (`lamma:bad:bad:bad:caps`, `main.tex:1028-1038`).
+* `lemma_unsafe_caps`: **Lemma 3.12** (`main.tex:1028-1038`).
 -/
 
 public section
@@ -481,9 +481,9 @@ private theorem ball_subset_dConvexHull_circle_grid {D : Set Plane} (hD : IsDire
     exact hsec t ht φ hφ
   exact ⟨g, hg_in_I, ⟨j, rfl⟩⟩
 
-/-! ### Lemma 3.11 (`lemma:big:disk`, `main.tex:933-942`) -/
+/-! ### Lemma 3.10 (`main.tex:933-942`) -/
 
-/-- Explicit measurable bad-event form of **Lemma 3.11** with constant `c = 40`:
+/-- Explicit measurable bad-event form of **Lemma 3.10** with constant `c = 40`:
 there exists a measurable event `E` of probability at most `n⁻¹⁰` outside of which
 `disk (1 - 40 √(log n / n)) ⊆ interior (dConvexHull D (Set.range ω))`. -/
 theorem exists_badEvent_big_disk {D : Set Plane} (hD : IsDirectionSet D)
@@ -666,7 +666,7 @@ theorem exists_badEvent_big_disk {D : Set Plane} (hD : IsDirectionSet D)
     exact (mem_disk_iff.mp hp).trans_lt hr_lt_r₀
   exact hdisk_sub.trans (interior_maximal hball_sub Metric.isOpen_ball)
 
-/-- **Lemma 3.11** (`lemma:big:disk`, `main.tex:933-942`):
+/-- **Lemma 3.10** (`main.tex:933-942`):
 Let `D` be a direction set with `directionDensity D ≤ π / 2`, and let `N` be `n ≥ 1` points chosen
 uniformly and independently from `unitDisk`. Then with probability at least `1 - n⁻¹⁰`, the
 `D`-convex hull `dConvexHull D N` contains `disk (1 - c √(log n / n))` in its interior for a
@@ -696,7 +696,7 @@ theorem lemma_big_disk {D : Set Plane} (hD : IsDirectionSet D)
             interior (dConvexHull D (Set.range ω))} :=
         measureReal_mono hsub (measure_ne_top _ _)
 
-/-! ### Safe-point criterion and Lemma 3.13 (`lamma:bad:bad:bad:caps`, `main.tex:1028-1038`) -/
+/-! ### Safe-point criterion and Lemma 3.12 (`main.tex:1028-1038`) -/
 
 /-- Orthogonal rotation inner-product identity: `inner ℝ p (planarRot (π / 2) v) = det2 v p`. -/
 private theorem inner_planarRot_pi_div_two (v p : Plane) :
@@ -1217,7 +1217,7 @@ theorem unsafeSet_covered_by_caps {D : Set Plane} (hD : IsDirectionSet D)
     rw [DiskCap.baseLength_eq, hch, show (1 - r) * (2 - (1 - r)) = 1 - r ^ 2 by ring]
     linarith [Real.sqrt_nonneg (1 - r ^ 2)]
 
-/-- **Lemma 3.13** (`lamma:bad:bad:bad:caps`, `main.tex:1028-1038`):
+/-- **Lemma 3.12** (`main.tex:1028-1038`):
 Let `D` be a direction set with `directionDensity D ≤ π / 2`, and let
 `r = max 0 (1 - c₀ √(log n / n))` (`c₀ > 0`). Then for all `n ≥ 1`, the unsafe area
 `unsafeSet D r` in `unitDisk` is covered by at most `K = 16` circular caps of `unitDisk`, each

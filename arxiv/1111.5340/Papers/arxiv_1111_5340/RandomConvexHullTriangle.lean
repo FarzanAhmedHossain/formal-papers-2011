@@ -23,9 +23,9 @@ import Mathlib.Tactic.Ring
 # Expected Complexity of the Random Convex Hull in a Triangle (Lemma 2.5)
 
 This module proves the equal-area trapezoid tiling bound for the standard right triangle
-`stdTriangle` and **Lemma 2.5** (`lemma:triangle`, `main.tex:595-601`): the expected number of
-vertices of the convex hull of `n` i.i.d. uniform points in any non-degenerate triangle is
-`O(log n)` with a universal constant.
+`stdTriangle` and **Lemma 2.5** (`main.tex:595-601`): the expected number of vertices of the
+convex hull of `n` i.i.d. uniform points in any non-degenerate triangle is `O(log n)` with a
+universal constant.
 
 ## Main results
 
@@ -1317,7 +1317,7 @@ theorem expectedConvexHullVertices_stdTriangle_le {n : ℕ} (hn : 1 ≤ n) :
           nlinarith
       _ = 63 * (Real.log (n : ℝ) + 1) := by ring
 
-/-- **Lemma 2.5** (`lemma:triangle`, `main.tex:595-601`):
+/-- **Lemma 2.5** (`main.tex:595-601`):
 There exists a universal constant `C > 0` such that for every non-degenerate triangle
 `T = convexHull ℝ {a, b, c}` in the plane (`0 < volume T`) and every `n ≥ 1`, the expected number
 of vertices of the convex hull of `n` points chosen uniformly and independently from `T` is at most

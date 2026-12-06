@@ -47,43 +47,48 @@ Sharifi, *"Some results for the Apostol-Genocchi polynomials of higher order"*
   `Polynomial.genocchi_five`, `Polynomial.genocchi_six`, `Polynomial.degree_genocchi`,
   `Polynomial.natDegree_genocchi`, `Polynomial.leadingCoeff_genocchi`
 - `genocchiKernelPhi`, `genocchiKernelPhi_of_ne_zero`, `deriv_genocchiKernelPhi_left`,
-  `pde_genocchiKernelPhi`, `not_exists_hasSum_genocchiKernelPhi_neg_one`,
+  `pde_genocchiKernelPhi_slitPlane`, `pde_genocchiKernelPhi`,
+  `not_exists_hasSum_genocchiKernelPhi_neg_one`,
   `exists_hasSum_genocchiKernelPhi_iff_mem_range_natCast`
 
 ## Source correspondence
 
-- `arXiv:1104.1501v1`, Section 1 (pp. 2–4):
-  - Tangent, hyperbolic, and complex generating series: `unsignedGenocchiNumber`,
-    `hasSum_unsignedGenocchiNumber_two_mul_tan`, `hasSum_genocchiNumber_two_mul_tanh`,
-    `hasSum_neg_pow_unsignedGenocchiNumber_tanh`, `hasSum_genocchiNumber_mul_pow_div_factorial`,
-    `hasSum_aeval_genocchi_mul_pow_div_factorial`
-  - Euler expansions, polynomial bridge, and values $G_8, G_{10}, G_{12}$:
+- `arXiv:1104.1501v1`, Section 1 (`main.tex:129-258`, pp. 2–4):
+  - Tangent, hyperbolic, and complex generating series (`main.tex:133-161`):
+    `unsignedGenocchiNumber`, `hasSum_unsignedGenocchiNumber_two_mul_tan`,
+    `hasSum_genocchiNumber_two_mul_tanh`, `hasSum_neg_pow_unsignedGenocchiNumber_tanh`,
+    `hasSum_genocchiNumber_mul_pow_div_factorial`, `hasSum_aeval_genocchi_mul_pow_div_factorial`
+  - Euler expansions, polynomial bridge, and values $G_8, G_{10}, G_{12}$ (`main.tex:145-157`):
     `genocchiNumber_two_mul_eq_sum_eulerNumber`,
     `unsignedGenocchiNumber_two_mul_eq_sum_unsigned_euler`,
     `genocchiNumber_two_mul_eq_euler_eval_zero`, `genocchiNumber_eight`, `genocchiNumber_ten`,
     `genocchiNumber_twelve`
-  - Explicit polynomials $G_3, \dots, G_6$, degree, kernel PDEs, and Maclaurin integrality:
-    `Polynomial.genocchi_three`, `Polynomial.genocchi_four`, `Polynomial.genocchi_five`,
-    `Polynomial.genocchi_six`, `Polynomial.degree_genocchi`, `Polynomial.natDegree_genocchi`,
-    `Polynomial.leadingCoeff_genocchi`, `genocchiKernelPhi`, `deriv_genocchiKernelPhi_left`,
-    `pde_genocchiKernelPhi`, `not_exists_hasSum_genocchiKernelPhi_neg_one`,
+  - Explicit polynomials $G_3, \dots, G_6$, degree, kernel PDEs, and Maclaurin integrality
+    (`main.tex:163-169,242-257`): `Polynomial.genocchi_three`, `Polynomial.genocchi_four`,
+    `Polynomial.genocchi_five`, `Polynomial.genocchi_six`, `Polynomial.degree_genocchi`,
+    `Polynomial.natDegree_genocchi`, `Polynomial.leadingCoeff_genocchi`, `genocchiKernelPhi`,
+    `deriv_genocchiKernelPhi_left`, `pde_genocchiKernelPhi_slitPlane`, `pde_genocchiKernelPhi`,
+    `not_exists_hasSum_genocchiKernelPhi_neg_one`,
     `exists_hasSum_genocchiKernelPhi_iff_mem_range_natCast`
 
 ## Formalization notes
 
-- Section 1 (p. 2) writes $G_{2n} = 2(1 - 2^{2n})B_{2n} = 2n E_{2n-1}$ with $E_n$ called Euler
-  numbers; classical odd Euler numbers vanish ($E_{2n-1} = 0$), and the identity holds for the
+- Section 1 (`main.tex:153`) writes $G_{2n} = 2(1 - 2^{2n})B_{2n} = 2n E_{2n-1}$ with $E_n$ called
+  Euler numbers; classical odd Euler numbers vanish ($E_{2n-1} = 0$), and the identity holds for the
   Euler polynomial value $E_{2n-1}(0)$ (`genocchiNumber_two_mul_eq_euler_eval_zero`).
-- Section 1 (p. 3) states that $G_k(x)$ has degree $k$, whereas $G_0 = 0$ and $G_1 = 1$ give degree
-  $k - 1$ for $k \ge 1$, matching $G_1(x), \dots, G_6(x)$ (`Polynomial.degree_genocchi`,
+- Section 1 (`main.tex:166`) states that $G_k(x)$ has degree $k$, whereas $G_0 = 0$ and $G_1 = 1$
+  give degree $k - 1$ for $k \ge 1$, matching $G_1(x), \dots, G_6(x)$ (`Polynomial.degree_genocchi`,
   `Polynomial.natDegree_genocchi`).
-- Section 1 (p. 4) writes $\left(\frac{2z}{\lambda e^z + 1}\right)^\alpha e^{xz} =
+- Section 1 (`main.tex:242-247`) writes $\left(\frac{2z}{\lambda e^z + 1}\right)^\alpha e^{xz} =
   \sum_{n=0}^\infty G_n^{(\alpha)}(x; \lambda)\frac{z^n}{n!}$ for general $\alpha \in \mathbb{C}$;
   at $\lambda = 1$ and $x = 0$, a convergent Maclaurin series on $(0, r)$ ($r > 0$) exists if and
   only if $\alpha \in \mathbb{N}$ (`exists_hasSum_genocchiKernelPhi_iff_mem_range_natCast`).
+- Section 1 (`main.tex:251-257`): `pde_genocchiKernelPhi_slitPlane` establishes the kernel PDE on
+  the full complex slit-plane domain $\frac{2t}{e^t + 1} \in \mathbb{C} \setminus (-\infty, 0]$
+  (off the principal-branch cut), and `pde_genocchiKernelPhi` specializes it to real $t > 0$.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_1104_1501
 
@@ -94,11 +99,12 @@ open scoped Topology
 
 /-- The unsigned Genocchi numbers $(-1)^{\lfloor n / 2 \rfloor} G_n \in \mathbb{Q}$, whose even
 entries $(-1)^n G_{2n}$ ($n \ge 1$) form the positive sequence $1, 1, 3, 17, 155, 2073, \dots$. -/
+@[nolint defsWithUnderscore]
 def unsignedGenocchiNumber (n : ℕ) : ℚ := (-1) ^ (n / 2) * genocchiNumber n
 
 /-- Definitional formula for `unsignedGenocchiNumber`. -/
 theorem unsignedGenocchiNumber_def (n : ℕ) :
-    unsignedGenocchiNumber n = (-1) ^ (n / 2) * genocchiNumber n := rfl
+    unsignedGenocchiNumber n = (-1) ^ (n / 2) * genocchiNumber n := by rfl
 
 /-- At even index $2n$, `unsignedGenocchiNumber (2 * n)` equals $(-1)^n G_{2n}$. -/
 @[simp, grind =]
@@ -458,6 +464,7 @@ open scoped Topology
 $\phi(x, t; \alpha) = \left(\frac{2t}{e^t + 1}\right)^\alpha e^{xt}$ on $\mathbb{C}^3$, evaluated
 via the principal branch of the complex power off its singular locus $t = 0$ and $e^t + 1 = 0$ (and
 set to $0$ on the singular locus so division by zero and $0^\alpha$ are never evaluated). -/
+@[nolint defsWithUnderscore]
 noncomputable def genocchiKernelPhi (x t α : ℂ) : ℂ :=
   @ite ℂ (t ≠ 0 ∧ Complex.exp t + 1 ≠ 0) (Classical.propDecidable _)
     ((2 * t / (Complex.exp t + 1)) ^ α * Complex.exp (x * t)) 0
@@ -466,7 +473,7 @@ noncomputable def genocchiKernelPhi (x t α : ℂ) : ℂ :=
 theorem genocchiKernelPhi_def (x t α : ℂ) :
     genocchiKernelPhi x t α =
       @ite ℂ (t ≠ 0 ∧ Complex.exp t + 1 ≠ 0) (Classical.propDecidable _)
-        ((2 * t / (Complex.exp t + 1)) ^ α * Complex.exp (x * t)) 0 := rfl
+        ((2 * t / (Complex.exp t + 1)) ^ α * Complex.exp (x * t)) 0 := by rfl
 
 /-- Off the singular locus $t = 0$ and $e^t + 1 = 0$, `genocchiKernelPhi x t α` equals
 $\left(\frac{2t}{e^t + 1}\right)^\alpha e^{xt}$. -/
@@ -495,7 +502,53 @@ theorem deriv_genocchiKernelPhi_left (x : ℂ) {t : ℂ} (ht0 : t ≠ 0) (ht : C
   rw [hd.deriv, genocchiKernelPhi_of_ne_zero x ht0 ht α]; ring
 
 /-- Partial differential equation satisfied by `genocchiKernelPhi` for every $x, \alpha \in
-\mathbb{C}$ and real $t > 0$:
+\mathbb{C}$ and every complex $t \in \mathbb{C}$ off the principal-branch cut
+($\frac{2t}{e^t + 1} \in \mathbb{C} \setminus (-\infty, 0]$, `main.tex:251-257`):
+$t \frac{\partial \phi}{\partial t}(x, t; \alpha) -
+\left(\frac{\alpha + tx}{t} - \frac{\alpha e^t}{e^t + 1}\right)
+\frac{\partial \phi}{\partial x}(x, t; \alpha) = 0$. -/
+theorem pde_genocchiKernelPhi_slitPlane (x α : ℂ) {t : ℂ}
+    (ht : 2 * t / (Complex.exp t + 1) ∈ Complex.slitPlane) :
+    t * deriv (fun s : ℂ ↦ genocchiKernelPhi x s α) t -
+      ((α + t * x) / t - α * Complex.exp t / (Complex.exp t + 1)) *
+        deriv (fun u : ℂ ↦ genocchiKernelPhi u t α) x = 0 := by
+  let g : ℂ → ℂ := fun s ↦ 2 * s / (Complex.exp s + 1)
+  have hg_ne : g t ≠ 0 := Complex.slitPlane_ne_zero ht
+  have ht_ne : t ≠ 0 := by
+    intro h0; apply hg_ne; simp [g, h0]
+  have hep_ne : Complex.exp t + 1 ≠ 0 := by
+    intro h0; apply hg_ne; simp [g, h0]
+  have hg_deriv : HasDerivAt g
+      ((2 * (Complex.exp t + 1) - 2 * t * Complex.exp t) / (Complex.exp t + 1) ^ 2) t := by
+    have hnum : HasDerivAt (fun s : ℂ ↦ 2 * s) 2 t := by
+      simpa only [mul_one] using (hasDerivAt_id' t).const_mul (2 : ℂ)
+    exact hnum.div ((Complex.hasDerivAt_exp t).add_const 1) hep_ne
+  have hexp_deriv : HasDerivAt (fun s : ℂ ↦ Complex.exp (x * s))
+      (Complex.exp (x * t) * x) t := by
+    simpa only [mul_one] using ((hasDerivAt_id' t).const_mul x).cexp
+  have hphi_eq : (fun s : ℂ ↦ genocchiKernelPhi x s α) =ᶠ[𝓝 t]
+      fun s ↦ g s ^ α * Complex.exp (x * s) := by
+    have hopen : IsOpen {s : ℂ | s ≠ 0 ∧ Complex.exp s + 1 ≠ 0} :=
+      isOpen_ne.inter (isOpen_ne.preimage (Complex.continuous_exp.add continuous_const))
+    filter_upwards [hopen.mem_nhds ⟨ht_ne, hep_ne⟩] with s hs
+    exact genocchiKernelPhi_of_ne_zero x hs.1 hs.2 α
+  have hphi_deriv : HasDerivAt (fun s : ℂ ↦ genocchiKernelPhi x s α) _ t :=
+    ((hg_deriv.cpow_const ht (c := α)).fun_mul hexp_deriv).congr_of_eventuallyEq hphi_eq
+  have hpow_sub : g t ^ (α - 1) * g t = g t ^ α := by
+    rw [Complex.cpow_sub _ _ hg_ne, Complex.cpow_one, div_mul_cancel₀ _ hg_ne]
+  have hg_logderiv : (2 * (Complex.exp t + 1) - 2 * t * Complex.exp t) /
+      (Complex.exp t + 1) ^ 2 = g t * (1 / t - Complex.exp t / (Complex.exp t + 1)) := by
+    dsimp only [g]; field_simp [ht_ne, hep_ne]
+  rw [hphi_deriv.deriv, deriv_genocchiKernelPhi_left x ht_ne hep_ne α,
+    genocchiKernelPhi_of_ne_zero x ht_ne hep_ne α]
+  change t * _ - _ * (t * (g t ^ α * Complex.exp (x * t))) = 0
+  rw [hg_logderiv, show α * g t ^ (α - 1) * (g t * (1 / t - Complex.exp t /
+      (Complex.exp t + 1))) = α * (g t ^ (α - 1) * g t) *
+      (1 / t - Complex.exp t / (Complex.exp t + 1)) by ring, hpow_sub]
+  field_simp [ht_ne, hep_ne]; ring
+
+/-- Partial differential equation satisfied by `genocchiKernelPhi` for every $x, \alpha \in
+\mathbb{C}$ and real $t > 0$ (`main.tex:251-257`):
 $t \frac{\partial \phi}{\partial t}(x, t; \alpha) -
 \left(\frac{\alpha + tx}{t} - \frac{\alpha e^t}{e^t + 1}\right)
 \frac{\partial \phi}{\partial x}(x, t; \alpha) = 0$. -/
@@ -503,45 +556,14 @@ theorem pde_genocchiKernelPhi (x α : ℂ) {t : ℝ} (ht : 0 < t) :
     (t : ℂ) * deriv (fun s : ℂ ↦ genocchiKernelPhi x s α) (t : ℂ) -
       ((α + (t : ℂ) * x) / (t : ℂ) - α * Complex.exp t / (Complex.exp t + 1)) *
         deriv (fun u : ℂ ↦ genocchiKernelPhi u (t : ℂ) α) x = 0 := by
-  set tC : ℂ := (t : ℂ)
-  have htC_ne : tC ≠ 0 := Complex.ofReal_ne_zero.mpr ht.ne'
   have hep_pos : 0 < Real.exp t + 1 := by positivity
-  have hep_eq : Complex.exp tC + 1 = ((Real.exp t + 1 : ℝ) : ℂ) := by simp [tC, Complex.ofReal_exp]
-  have hep_ne : Complex.exp tC + 1 ≠ 0 := hep_eq ▸ Complex.ofReal_ne_zero.mpr hep_pos.ne'
-  let g : ℂ → ℂ := fun s ↦ 2 * s / (Complex.exp s + 1)
-  have hg_slit : g tC ∈ Complex.slitPlane := by
-    have hg_real : g tC = ((2 * t / (Real.exp t + 1) : ℝ) : ℂ) := by
-      dsimp only [g]; rw [hep_eq]; push_cast; rfl
-    rw [hg_real]; exact Complex.ofReal_mem_slitPlane.mpr (div_pos (by positivity) hep_pos)
-  have hg_ne : g tC ≠ 0 := Complex.slitPlane_ne_zero hg_slit
-  have hg_deriv : HasDerivAt g
-      ((2 * (Complex.exp tC + 1) - 2 * tC * Complex.exp tC) / (Complex.exp tC + 1) ^ 2) tC := by
-    have hnum : HasDerivAt (fun s : ℂ ↦ 2 * s) 2 tC := by
-      simpa only [mul_one] using (hasDerivAt_id' tC).const_mul (2 : ℂ)
-    exact hnum.div ((Complex.hasDerivAt_exp tC).add_const 1) hep_ne
-  have hexp_deriv : HasDerivAt (fun s : ℂ ↦ Complex.exp (x * s))
-      (Complex.exp (x * tC) * x) tC := by
-    simpa only [mul_one] using ((hasDerivAt_id' tC).const_mul x).cexp
-  have hphi_eq : (fun s : ℂ ↦ genocchiKernelPhi x s α) =ᶠ[𝓝 tC]
-      fun s ↦ g s ^ α * Complex.exp (x * s) := by
-    have hopen : IsOpen {s : ℂ | s ≠ 0 ∧ Complex.exp s + 1 ≠ 0} :=
-      isOpen_ne.inter (isOpen_ne.preimage (Complex.continuous_exp.add continuous_const))
-    filter_upwards [hopen.mem_nhds ⟨htC_ne, hep_ne⟩] with s hs
-    exact genocchiKernelPhi_of_ne_zero x hs.1 hs.2 α
-  have hphi_deriv : HasDerivAt (fun s : ℂ ↦ genocchiKernelPhi x s α) _ tC :=
-    ((hg_deriv.cpow_const hg_slit (c := α)).fun_mul hexp_deriv).congr_of_eventuallyEq hphi_eq
-  have hpow_sub : g tC ^ (α - 1) * g tC = g tC ^ α := by
-    rw [Complex.cpow_sub _ _ hg_ne, Complex.cpow_one, div_mul_cancel₀ _ hg_ne]
-  have hg_logderiv : (2 * (Complex.exp tC + 1) - 2 * tC * Complex.exp tC) /
-      (Complex.exp tC + 1) ^ 2 = g tC * (1 / tC - Complex.exp tC / (Complex.exp tC + 1)) := by
-    dsimp only [g]; field_simp [htC_ne, hep_ne]
-  rw [hphi_deriv.deriv, deriv_genocchiKernelPhi_left x htC_ne hep_ne α,
-    genocchiKernelPhi_of_ne_zero x htC_ne hep_ne α]
-  change tC * _ - _ * (tC * (g tC ^ α * Complex.exp (x * tC))) = 0
-  rw [hg_logderiv, show α * g tC ^ (α - 1) * (g tC * (1 / tC - Complex.exp tC /
-      (Complex.exp tC + 1))) = α * (g tC ^ (α - 1) * g tC) *
-      (1 / tC - Complex.exp tC / (Complex.exp tC + 1)) by ring, hpow_sub]
-  field_simp [htC_ne, hep_ne]; ring
+  have hep_eq : Complex.exp (t : ℂ) + 1 = ((Real.exp t + 1 : ℝ) : ℂ) := by
+    simp [Complex.ofReal_exp]
+  have hg_slit : 2 * (t : ℂ) / (Complex.exp (t : ℂ) + 1) ∈ Complex.slitPlane := by
+    rw [hep_eq, show 2 * (t : ℂ) / ((Real.exp t + 1 : ℝ) : ℂ) =
+      ((2 * t / (Real.exp t + 1) : ℝ) : ℂ) by push_cast; rfl]
+    exact Complex.ofReal_mem_slitPlane.mpr (div_pos (by positivity) hep_pos)
+  simpa only [Complex.ofReal_exp] using pde_genocchiKernelPhi_slitPlane x α hg_slit
 
 end HigherOrderKernelPDE
 

@@ -33,40 +33,42 @@ nodes, Lagrange interpolants, interpolatory quadrature rules, and Gegenbauer Fou
 
 ## Main declarations
 
-* `Papers.«arxiv-1109.5509».gegenbauerCoeff`, `Papers.«arxiv-1109.5509».gegenbauerCoeffC`,
-  `Papers.«arxiv-1109.5509».gegenbauerRatioDiff`,
-  `Papers.«arxiv-1109.5509».gegenbauerEllipseRemainder`,
-  `Papers.«arxiv-1109.5509».gegenbauerAsymptoticConst`.
-* `Papers.«arxiv-1109.5509».gegenbauerNormConst`,
-  `Papers.«arxiv-1109.5509».bernsteinPerimeterBound`,
-  `Papers.«arxiv-1109.5509».bernsteinDist`.
-* `Papers.«arxiv-1109.5509».gegenbauerGaussNodes`,
-  `Papers.«arxiv-1109.5509».gegenbauerGaussInterp`,
-  `Papers.«arxiv-1109.5509».gegenbauerLobattoNodal`,
-  `Papers.«arxiv-1109.5509».gegenbauerGaussLobattoNodes`,
-  `Papers.«arxiv-1109.5509».gegenbauerGaussLobattoInterp`,
-  `Papers.«arxiv-1109.5509».gegenbauerGaussQuad`,
-  `Papers.«arxiv-1109.5509».gegenbauerGaussLobattoQuad`.
-* `Papers.«arxiv-1109.5509».gegenbauerFourierCoeff`,
-  `Papers.«arxiv-1109.5509».gegenbauerPartialSum`.
+* `Papers.arxiv_1109_5509.gegenbauerCoeff`, `Papers.arxiv_1109_5509.gegenbauerCoeffC`,
+  `Papers.arxiv_1109_5509.gegenbauerRatioDiff`,
+  `Papers.arxiv_1109_5509.gegenbauerEllipseRemainder`,
+  `Papers.arxiv_1109_5509.gegenbauerAsymptoticConst`.
+* `Papers.arxiv_1109_5509.gegenbauerNormConst`,
+  `Papers.arxiv_1109_5509.bernsteinPerimeterBound`,
+  `Papers.arxiv_1109_5509.bernsteinDist`.
+* `Papers.arxiv_1109_5509.gegenbauerGaussNodes`,
+  `Papers.arxiv_1109_5509.gegenbauerGaussInterp`,
+  `Papers.arxiv_1109_5509.gegenbauerLobattoNodal`,
+  `Papers.arxiv_1109_5509.gegenbauerGaussLobattoNodes`,
+  `Papers.arxiv_1109_5509.gegenbauerGaussLobattoInterp`,
+  `Papers.arxiv_1109_5509.gegenbauerGaussQuad`,
+  `Papers.arxiv_1109_5509.gegenbauerGaussLobattoQuad`.
+* `Papers.arxiv_1109_5509.gegenbauerFourierCoeff`,
+  `Papers.arxiv_1109_5509.gegenbauerPartialSum`.
 
 ## Source correspondence
 
 * `ExpConv-arXiv-Sept2011.tex` (`arXiv:1109.5509`):
-  - `\label{gammafd}`: `gegenbauerNormConst`.
-  - `\label{Lehp}`, `\label{drho}`: `bernsteinPerimeterBound`, `bernsteinDist`.
-  - `\label{ajexp0}`: `gegenbauerCoeff`, `gegenbauerCoeffC`.
-  - `\label{asympto}`, `\label{asympto2}`, `\label{Arhoconst}`:
+  - Eq. `(2.4)` (`ExpConv-arXiv-Sept2011.tex:253`): `gegenbauerNormConst`.
+  - Eqs. `(2.17)–(2.18)` (`ExpConv-arXiv-Sept2011.tex:364–368`):
+    `bernsteinPerimeterBound`, `bernsteinDist`.
+  - Eq. `(3.2)` (`ExpConv-arXiv-Sept2011.tex:414`): `gegenbauerCoeff`, `gegenbauerCoeffC`.
+  - Eqs. `(3.7)–(3.8)` and `(3.22)` (`ExpConv-arXiv-Sept2011.tex:467–476,650`):
     `gegenbauerRatioDiff`, `gegenbauerEllipseRemainder`, `gegenbauerAsymptoticConst`.
-  - `\label{Hermite}`, `\label{formulass}`:
+  - Section 2.3 and Section 4.3 (`eqs. (2.19), (4.24)`, `ExpConv-arXiv-Sept2011.tex:385,1159`):
     `gegenbauerGaussNodes`, `gegenbauerGaussInterp`, `gegenbauerLobattoNodal`,
     `gegenbauerGaussLobattoNodes`, `gegenbauerGaussLobattoInterp`,
     `gegenbauerGaussQuad`, `gegenbauerGaussLobattoQuad`.
-  - `\label{propadd1}`: `gegenbauerFourierCoeff`, `gegenbauerPartialSum`.
+  - Proposition A.1 (`ExpConv-arXiv-Sept2011.tex:1288`): `gegenbauerFourierCoeff`,
+    `gegenbauerPartialSum`.
 
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -78,7 +80,7 @@ namespace Papers.arxiv_1109_5509
 section CoefficientsAndRemainder
 
 /-- Real Gegenbauer binomial coefficient `g_k^λ = Ring.choose (k + λ - 1) k` (`g_0^λ = 1`). -/
-noncomputable def gegenbauerCoeff (lam : ℝ) (k : ℕ) : ℝ :=
+@[expose] noncomputable def gegenbauerCoeff (lam : ℝ) (k : ℕ) : ℝ :=
   Ring.choose ((k : ℝ) + lam - 1) k
 
 /-- Definitional expansion of `gegenbauerCoeff`. -/
@@ -176,7 +178,7 @@ theorem gegenbauerCoeff_one_param (k : ℕ) : gegenbauerCoeff 1 k = 1 := by
     exact mul_left_cancel₀ hk1 (by linear_combination h)
 
 /-- Complex Gegenbauer binomial coefficient `g_k^λ = Ring.choose (k + λ - 1) k` for `λ : ℂ`. -/
-noncomputable def gegenbauerCoeffC (lam : ℂ) (k : ℕ) : ℂ :=
+@[expose] noncomputable def gegenbauerCoeffC (lam : ℂ) (k : ℕ) : ℂ :=
   Ring.choose ((k : ℂ) + lam - 1) k
 
 /-- Definitional expansion of `gegenbauerCoeffC`. -/
@@ -215,7 +217,7 @@ theorem gegenbauerCoeffC_ofReal (lam : ℝ) (k : ℕ) :
   exact (Ring.map_choose (algebraMap ℝ ℂ) ((k : ℝ) + lam - 1) k).symm
 
 /-- Ratio difference `d_{n,k}^λ = 1 - g_{n-k}^λ / g_n^λ`. -/
-noncomputable def gegenbauerRatioDiff (lam : ℝ) (n k : ℕ) : ℝ :=
+@[expose] noncomputable def gegenbauerRatioDiff (lam : ℝ) (n k : ℕ) : ℝ :=
   1 - gegenbauerCoeff lam (n - k) / gegenbauerCoeff lam n
 
 /-- Definitional expansion of `gegenbauerRatioDiff`. -/
@@ -235,7 +237,7 @@ theorem gegenbauerRatioDiff_self (lam : ℝ) (n : ℕ) :
 
 /-- Remainder series `R_n(ρ, λ) = ∑_{k=1}^n |d_{n,k}^λ| |g_k^λ| ρ^{-2k} +
 ∑_{k=n+1}^∞ |g_k^λ| ρ^{-2k}` bounding the asymptotic error on the Bernstein ellipse. -/
-noncomputable def gegenbauerEllipseRemainder (ρ lam : ℝ) (n : ℕ) : ℝ :=
+@[expose] noncomputable def gegenbauerEllipseRemainder (ρ lam : ℝ) (n : ℕ) : ℝ :=
   (∑ k ∈ Finset.Icc 1 n,
     |gegenbauerRatioDiff lam n k| * |gegenbauerCoeff lam k| * ρ ^ (-(2 * (k : ℤ)))) +
   ∑' k : ℕ, |gegenbauerCoeff lam (k + n + 1)| * ρ ^ (-(2 * ((k + n + 1 : ℕ) : ℤ)))
@@ -249,7 +251,7 @@ theorem gegenbauerEllipseRemainder_def (ρ lam : ℝ) (n : ℕ) :
   rfl
 
 /-- Leading asymptotic constant `A(ρ, λ) = |1 - λ| * |(1 - ρ^{-2})^{-λ} - 1|`. -/
-noncomputable def gegenbauerAsymptoticConst (ρ lam : ℝ) : ℝ :=
+@[expose] noncomputable def gegenbauerAsymptoticConst (ρ lam : ℝ) : ℝ :=
   |1 - lam| * |(1 - ρ⁻¹ ^ 2) ^ (-lam) - 1|
 
 /-- Definitional expansion of `gegenbauerAsymptoticConst`. -/
@@ -262,7 +264,7 @@ end CoefficientsAndRemainder
 section GeometryAndNorms
 
 /-- Squared weighted `L²` norm `h_n^λ` of `C_n^λ` on `[-1, 1]` against `(1 - x^2)^{λ - 1/2}`. -/
-noncomputable def gegenbauerNormConst (lam : ℝ) (n : ℕ) : ℝ :=
+@[expose] noncomputable def gegenbauerNormConst (lam : ℝ) (n : ℕ) : ℝ :=
   Real.pi * (2 : ℝ) ^ (1 - 2 * lam) * Real.Gamma ((n : ℝ) + 2 * lam) /
     ((n ! : ℝ) * ((n : ℝ) + lam) * (Real.Gamma lam) ^ 2)
 
@@ -286,7 +288,7 @@ theorem gegenbauerNormConst_pos {lam : ℝ} (hlam : 0 < lam) (n : ℕ) :
   exact div_pos hnum hden
 
 /-- Perimeter upper bound `π * √(ρ^2 + ρ^{-2})` for the Bernstein ellipse `E_ρ`. -/
-noncomputable def bernsteinPerimeterBound (ρ : ℝ) : ℝ :=
+@[expose] noncomputable def bernsteinPerimeterBound (ρ : ℝ) : ℝ :=
   Real.pi * Real.sqrt (ρ ^ 2 + ρ⁻¹ ^ 2)
 
 /-- Definitional expansion of `bernsteinPerimeterBound`. -/
@@ -295,7 +297,7 @@ theorem bernsteinPerimeterBound_def (ρ : ℝ) :
   rfl
 
 /-- Distance `δ_ρ = (ρ + ρ^{-1})/2 - 1` from the Bernstein ellipse `E_ρ` to `[-1, 1]`. -/
-noncomputable def bernsteinDist (ρ : ℝ) : ℝ :=
+@[expose] noncomputable def bernsteinDist (ρ : ℝ) : ℝ :=
   (ρ + ρ⁻¹) / 2 - 1
 
 /-- Definitional expansion of `bernsteinDist`. -/
@@ -356,7 +358,7 @@ theorem gegenbauerPoly_eq_C_mul_ultrasphericalPoly {lam : ℝ} (hlam : -1 / 2 < 
 
 /-- The `n + 1` Gegenbauer–Gauss nodes, defined as the strictly increasing zeros of
 `C_{n+1}^λ(x)` on `(-1, 1)`. -/
-noncomputable def gegenbauerGaussNodes (lam : ℝ) (n : ℕ) (j : Fin (n + 1)) : ℝ :=
+@[expose] noncomputable def gegenbauerGaussNodes (lam : ℝ) (n : ℕ) (j : Fin (n + 1)) : ℝ :=
   gegenbauerZero lam (n + 1) j
 
 /-- Definitional expansion of `gegenbauerGaussNodes`. -/
@@ -393,7 +395,7 @@ theorem eval_gegenbauerPoly_gegenbauerGaussNodes {lam : ℝ} (hlam : -1 / 2 < la
 
 /-- Lagrange polynomial interpolant `I_n u` of degree `≤ n` at the `n + 1` Gegenbauer–Gauss
 nodes. -/
-noncomputable def gegenbauerGaussInterp (lam : ℝ) (n : ℕ) (u : ℝ → ℝ) : ℝ[X] :=
+@[expose] noncomputable def gegenbauerGaussInterp (lam : ℝ) (n : ℕ) (u : ℝ → ℝ) : ℝ[X] :=
   Lagrange.interpolate Finset.univ (gegenbauerGaussNodes lam n) (u ∘ gegenbauerGaussNodes lam n)
 
 /-- Definitional expansion of `gegenbauerGaussInterp`. -/
@@ -425,7 +427,7 @@ theorem degree_gegenbauerGaussInterp_le {lam : ℝ} (hlam : -1 / 2 < lam) (n : �
 
 /-- Nodal polynomial `Q_{n+1}(x) = (1 - x^2) * C_{n-1}^{λ+1}(x)` for Gegenbauer–Gauss–Lobatto
 interpolation (`n ≥ 1`). -/
-noncomputable def gegenbauerLobattoNodal (lam : ℝ) (n : ℕ) : ℝ[X] :=
+@[expose] noncomputable def gegenbauerLobattoNodal (lam : ℝ) (n : ℕ) : ℝ[X] :=
   (1 - X ^ 2) * gegenbauerPoly ℝ (lam + 1) (n - 1)
 
 /-- Definitional expansion of `gegenbauerLobattoNodal`. -/
@@ -455,7 +457,7 @@ where
 
 /-- The `n + 1` Gegenbauer–Gauss–Lobatto nodes (`-1`, the `n - 1` interior zeros of
 `C_{n-1}^{λ+1}`, and `1`, for `n ≥ 1`; defaulting to `0` at `n = 0`). -/
-noncomputable def gegenbauerGaussLobattoNodes (lam : ℝ) : (n : ℕ) → Fin (n + 1) → ℝ
+@[expose] noncomputable def gegenbauerGaussLobattoNodes (lam : ℝ) : (n : ℕ) → Fin (n + 1) → ℝ
   | 0, _ => 0
   | m + 1, j =>
       if hj0 : j.1 = 0 then -1
@@ -559,7 +561,7 @@ theorem eval_gegenbauerLobattoNodal_node {lam : ℝ} (hlam : -1 / 2 < lam)
 
 /-- Lagrange polynomial interpolant `I_n u` of degree `≤ n` at the `n + 1`
 Gegenbauer–Gauss–Lobatto nodes. -/
-noncomputable def gegenbauerGaussLobattoInterp (lam : ℝ) (n : ℕ) (u : ℝ → ℝ) : ℝ[X] :=
+@[expose] noncomputable def gegenbauerGaussLobattoInterp (lam : ℝ) (n : ℕ) (u : ℝ → ℝ) : ℝ[X] :=
   Lagrange.interpolate Finset.univ (gegenbauerGaussLobattoNodes lam n)
     (u ∘ gegenbauerGaussLobattoNodes lam n)
 
@@ -594,7 +596,7 @@ theorem degree_gegenbauerGaussLobattoInterp_le {lam : ℝ} (hlam : -1 / 2 < lam)
     exact WithBot.coe_le_coe.mpr (Nat.lt_succ_iff.mp (WithBot.coe_lt_coe.mp h))
 
 /-- Interpolatory Gegenbauer–Gauss quadrature rule `∫_{-1}^1 (I_n u)(x) (1 - x^2)^{λ - 1/2} dx`. -/
-noncomputable def gegenbauerGaussQuad (lam : ℝ) (n : ℕ) (u : ℝ → ℝ) : ℝ :=
+@[expose] noncomputable def gegenbauerGaussQuad (lam : ℝ) (n : ℕ) (u : ℝ → ℝ) : ℝ :=
   ∫ x in (-1 : ℝ)..1, (gegenbauerGaussInterp lam n u).eval x * (1 - x ^ 2) ^ (lam - 1 / 2)
 
 /-- Definitional expansion of `gegenbauerGaussQuad`. -/
@@ -605,7 +607,7 @@ theorem gegenbauerGaussQuad_def (lam : ℝ) (n : ℕ) (u : ℝ → ℝ) :
 
 /-- Interpolatory Gegenbauer–Gauss–Lobatto quadrature rule
 `∫_{-1}^1 (I_n u)(x) (1 - x^2)^{λ - 1/2} dx`. -/
-noncomputable def gegenbauerGaussLobattoQuad (lam : ℝ) (n : ℕ) (u : ℝ → ℝ) : ℝ :=
+@[expose] noncomputable def gegenbauerGaussLobattoQuad (lam : ℝ) (n : ℕ) (u : ℝ → ℝ) : ℝ :=
   ∫ x in (-1 : ℝ)..1, (gegenbauerGaussLobattoInterp lam n u).eval x * (1 - x ^ 2) ^ (lam - 1 / 2)
 
 /-- Definitional expansion of `gegenbauerGaussLobattoQuad`. -/
@@ -621,7 +623,7 @@ section Expansions
 
 /-- Orthogonal Gegenbauer–Fourier expansion coefficient
 `û_l^λ = (h_l^λ)⁻¹ ∫_{-1}^1 u(x) C_l^λ(x) (1 - x^2)^{λ - 1/2} dx`. -/
-noncomputable def gegenbauerFourierCoeff (lam : ℝ) (l : ℕ) (u : ℝ → ℝ) : ℝ :=
+@[expose] noncomputable def gegenbauerFourierCoeff (lam : ℝ) (l : ℕ) (u : ℝ → ℝ) : ℝ :=
   (gegenbauerNormConst lam l)⁻¹ *
     ∫ x in (-1 : ℝ)..1, u x * (gegenbauerPoly ℝ lam l).eval x * (1 - x ^ 2) ^ (lam - 1 / 2)
 
@@ -633,7 +635,7 @@ theorem gegenbauerFourierCoeff_def (lam : ℝ) (l : ℕ) (u : ℝ → ℝ) :
   rfl
 
 /-- Orthogonal Gegenbauer partial sum `(π_n^λ u)(x) = ∑_{l=0}^n û_l^λ C_l^λ(x)`. -/
-noncomputable def gegenbauerPartialSum (lam : ℝ) (n : ℕ) (u : ℝ → ℝ) : ℝ[X] :=
+@[expose] noncomputable def gegenbauerPartialSum (lam : ℝ) (n : ℕ) (u : ℝ → ℝ) : ℝ[X] :=
   ∑ l ∈ Finset.range (n + 1), C (gegenbauerFourierCoeff lam l u) * gegenbauerPoly ℝ lam l
 
 /-- Definitional expansion of `gegenbauerPartialSum`. -/

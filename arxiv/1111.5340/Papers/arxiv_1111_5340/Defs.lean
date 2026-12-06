@@ -32,7 +32,7 @@ import Mathlib.Tactic.Ring
 # Shared Definitions for "On the Expected Complexity of Random Convex Hulls"
 
 Core definitions and semantic API for the formalization of Sariel Har-Peled's paper
-*"On the Expected Complexity of Random Convex Hulls"* (`arXiv:1111.5340`).
+*"On the Expected Complexity of Random Convex Hulls"* (`arXiv:1111.5340v1`).
 
 ## Main definitions
 
