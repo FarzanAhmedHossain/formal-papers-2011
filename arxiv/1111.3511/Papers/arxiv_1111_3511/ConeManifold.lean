@@ -10,7 +10,7 @@ import Mathlib.GroupTheory.Perm.Fin
 
 This module constructs the `(n - 1)`-dimensional spherical cone-manifold `ConeManifold` and its
 isometric angle-reversal involution for Section 7 (`Spherical cone-manifolds`) of François
-Fillastre, *Polygons of the Lorentzian plane and spherical simplexes* (`arXiv:1111.3511v3`),
+Fillastre, *Polygons of the Lorentzian plane and spherical simplexes* (`arXiv:1111.3511v2`),
 under standard Lean axioms, together with a formal verification of the `n = 3` discrepancy and the
 separate spherical-double construction `SphereTriangleDouble`:
 
@@ -45,7 +45,7 @@ separate spherical-double construction `SphereTriangleDouble`:
 
 ## Source correspondence
 
-- `polymink3b.tex` (`arXiv:1111.3511v3`), Section 7 (`Spherical
+- `polymink3b.tex` (`arXiv:1111.3511v2`), Section 7 (`Spherical
   cone-manifolds`, lines 642–655 and 685–686).
 
 ## Formalization notes

@@ -8,7 +8,7 @@ import Mathlib.Analysis.Real.Cardinality
 # $t$-Convex Polygons in the Lorentzian Plane
 
 Formalization of Section 3 (and the $d = 1$ specialization of Section 8) of François Fillastre,
-*Polygons of the Lorentzian plane and spherical simplexes* (`arXiv:1111.3511v3`).
+*Polygons of the Lorentzian plane and spherical simplexes* (`arXiv:1111.3511v2`).
 
 ## Main declarations
 
@@ -26,7 +26,7 @@ Formalization of Section 3 (and the $d = 1$ specialization of Section 8) of Fran
 
 ## Source correspondence
 
-`polymink3b.tex` (`arXiv:1111.3511v3`):
+`polymink3b.tex` (`arXiv:1111.3511v2`):
 * `\label{sec:tcvxe}`, `\label{def:gen}`: `orthLine`, `inwardHalfPlane`, `elemTConvexPolygon`,
   `tConvexPolygon`, `tConvexPolygon_eq_iInter_hypTransGL`.
 * `\label{ex}`: `exampleT0`, `hypTransMatrix_exampleT0`, `exampleP1`,

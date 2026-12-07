@@ -1,5 +1,7 @@
 # The Influence Lower Bound Via Query Elimination
 
+> This formalization is of the published version of the paper (DOI `10.4086/toc.2011.v007a010`) — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then, e.g. in a subsequent revision or extended publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Rahul Jain and Shengyu Zhang,
 *The Influence Lower Bound Via Query Elimination*, *Theory of Computing* 7(10), 2011
 (`toc-v007a010`, DOI: https://doi.org/10.4086/toc.2011.v007a010).

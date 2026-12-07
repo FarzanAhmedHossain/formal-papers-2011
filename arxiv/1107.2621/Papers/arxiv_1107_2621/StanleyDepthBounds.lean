@@ -17,7 +17,7 @@ public import Papers.arxiv_1107_2621.DepthBound
 
 Combinatorial Stanley depth formulas, Stanley's Conjecture corollaries, and explicit interval
 partitions for squarefree monomial ideals following the final section of Popescu's paper
-(`main.tex`, `arXiv:1107.2621v1`, lines 275–293).
+(`main.tex`, `arXiv:1107.2621v3`, lines 275–293).
 
 ## Main declarations
 
@@ -48,7 +48,7 @@ partitions for squarefree monomial ideals following the final section of Popescu
 
 ## Source correspondence
 
-Cites `main.tex` (`arXiv:1107.2621v2`):
+Cites `main.tex` (`arXiv:1107.2621v3`):
 
 - Lines 275–278 (Herzog–Vlădoiu–Zheng interval-partition characterization of `sdepth_S I`):
   reuses `MvPolynomial.stanleyDepth_ideal_eq_sSup_intervalPartition`,

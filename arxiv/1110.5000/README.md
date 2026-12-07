@@ -1,16 +1,18 @@
 # On Noisy Network Coding for a Gaussian Relay Chain Network with Correlated Noises
 
-Lean 4 formalization of **Lei Zhou and Wei Yu**, *"On Noisy Network Coding for a Gaussian Relay Chain Network with Correlated Noises"*, `arXiv:1110.5000v1` (2011).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of **Lei Zhou and Wei Yu**, *"On Noisy Network Coding for a Gaussian Relay Chain Network with Correlated Noises"*, `arXiv:1110.5000v2` (2011).
 
 ## Formalization Notes
 
-The notes below record two mathematical statement discrepancies encountered while formalizing **Lei Zhou and Wei Yu**, *"On Noisy Network Coding for a Gaussian Relay Chain Network with Correlated Noises"* (`arXiv:1110.5000v1`, `cwit2011.tex`), together with their compiling Lean 4 counterexamples and amended statements.
+The notes below record two mathematical statement discrepancies encountered while formalizing **Lei Zhou and Wei Yu**, *"On Noisy Network Coding for a Gaussian Relay Chain Network with Correlated Noises"* (`arXiv:1110.5000v2`, `cwit2011.tex`), together with their compiling Lean 4 counterexamples and amended statements.
 
 ---
 
 ### 1. Omitted Conditioning on $\hat{Y}_2$ in the Cut-Set $\mathcal{S}_2$ Rate $R(\mathcal{S}_2)$ (Section III, Equation (10), lines 309–315; lines 380–382; Equation (17), lines 399–404; lines 436–440)
 
-#### Source Statement (`arXiv:1110.5000v1`)
+#### Source Statement (`arXiv:1110.5000v2`)
 
 In Section III (`cwit2011.tex`, lines 309–315), applying Theorem 1 to the second cut-set $\mathcal{S}_2 = \{X, X_1\}$ with independent unit-variance Gaussian inputs $X, X_1, X_2 \sim \mathcal{N}(0, 1)$ and independent Gaussian quantization noises $\hat{Y}_i = Y_i + \hat{Z}_i$ ($\hat{Z}_i \sim \mathcal{N}(0, \mathsf{q}_i)$), Equation (10) states:
 $$R(\mathcal{S}_2) = I(X X_1; \hat{Y}_2 Y_3 \mid X_2) - I(Y_1; \hat{Y}_1 \mid X X_1 X_2 \hat{Y}_2 Y_3) = \frac{1}{2}\log\left(1 + \frac{h_2^2}{1 + \mathsf{q}_2 - \rho_{23}^2}\right) - \frac{1}{2}\log\left(1 + \frac{1 - \rho_{13}^2}{\mathsf{q}_1}\right).$$
@@ -48,7 +50,7 @@ However, because Equation (11) for $R(\mathcal{S}_3)$ and Equation (18) for $\De
 
 ### 2. Non-Strict vs. Strict Half-Bit Inequality at $\mathsf{q}_1^* = 1 - \rho_{12}^2$ (Section IV, line 529)
 
-#### Source Statement (`arXiv:1110.5000v1`)
+#### Source Statement (`arXiv:1110.5000v2`)
 
 In Section IV (`cwit2011.tex`, lines 520–530), after deriving the gap upper bound (Equation (25))
 $$\overline{C} - R \le \max \left\{ \frac{1}{2}\log\left(1 + \frac{\mathsf{q}_1}{1 - \rho_{12}^2}\right), \; \frac{1}{2}\log\left(1 + \frac{1 - \rho_{12}^2}{\mathsf{q}_1}\right) \right\}$$
@@ -77,7 +79,7 @@ which yields the non-strict inequality $\overline{C} - R \le \frac{1}{2}$ bit. M
 - **Title**: *On Noisy Network Coding for a Gaussian Relay Chain Network with Correlated Noises*
 - **Author(s)**: Lei Zhou, Wei Yu
 - **Copyright**: Copyright © 2011 Lei Zhou, Wei Yu (retained under CC BY 3.0).
-- **Source**: https://arxiv.org/abs/1110.5000 (`arXiv:1110.5000v1`); arXiv cs.IT (2011)
+- **Source**: https://arxiv.org/abs/1110.5000 (`arXiv:1110.5000v2`); arXiv cs.IT (2011)
 - **Source Paper License**: Creative Commons Attribution 3.0 Unported (CC BY 3.0) (https://creativecommons.org/licenses/by/3.0/, legal code: https://creativecommons.org/licenses/by/3.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Sections 5–6 of CC BY 3.0; see https://creativecommons.org/licenses/by/3.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -88,7 +90,7 @@ Every definition, lemma, and theorem in this formalization is proved under stand
 
 - **Measure-theoretic multivariate Gaussian and discrete memoryless carriers**: The four-node Gaussian relay chain network is modeled using genuine multivariate Gaussian measures (`ProbabilityTheory.multivariateGaussian`), regular conditional Gaussian kernels (`EuclideanSpace.gaussianCondKernel`), Schur complement conditional covariances (`Matrix.gaussianCondCov`), and measure-theoretic mutual information (`InformationTheory.mutualInfo` and its base-$2$ bit conversion `mutualInfoBits`). The discrete memoryless network (DMN) formulation of Theorem 1 is modeled on finite discrete alphabets (`Fintype` equipped with the canonical discrete $\sigma$-algebra `⊤`), probability mass functions (`PMF`), and discrete conditional mutual information (`InformationTheory.condMutualInfoRVReal`), quantifying over nonempty cuts `S.Nonempty` with `d ∈ Sᶜ ∩ dmn.dest`. An operational block-code achievability bridge (`isAchievableMaxRate_of_pointToPoint_nnc`) connects `IsNNCAchievableRate` to `InformationTheory.IsAchievableMaxRate` on the two-node point-to-point specialization (`pointToPointDMN W` with `Q = Unit`, `YHat = fun _ ↦ Unit`) via Shannon's channel coding theorem (`InformationTheory.isAchievableMaxRate_of_lt_infoCapacity`), with sufficiency and non-vacuity proved by `isNNCAchievableRate_pointToPointDMN_of_lt_channelMutualInfo` and `exists_pointToPoint_nnc_witness` (covering the two-node point-to-point specialization of the cited Lim–Kim–El Gamal–Chung Theorem 1).
 - **Single-letter rate analysis**: Following the paper, the four-node and three-node Gaussian noisy network coding and decode-and-forward rate comparisons are conducted at the level of single-letter mutual information and cut-set capacity functionals evaluated on multivariate Gaussian distributions.
-- **Statement discrepancies**: Two statement discrepancies in `arXiv:1110.5000v1` (an omitted conditioning variable $\hat{Y}_2$ in the second term of $R(\mathcal{S}_2)$ in Equation (10) / Equation (17), and a strict `< 1/2` vs. non-strict `≤ 1/2` half-bit inequality in base-$2$ bits at the optimal quantization variance $\mathsf{q}_1^* = 1 - \rho_{12}^2$ on line 529) are documented in `## Formalization Notes` with counterexamples and amended statements.
+- **Statement discrepancies**: Two statement discrepancies in `arXiv:1110.5000v2` (an omitted conditioning variable $\hat{Y}_2$ in the second term of $R(\mathcal{S}_2)$ in Equation (10) / Equation (17), and a strict `< 1/2` vs. non-strict `≤ 1/2` half-bit inequality in base-$2$ bits at the optimal quantization variance $\mathsf{q}_1^* = 1 - \rho_{12}^2$ on line 529) are documented in `## Formalization Notes` with counterexamples and amended statements.
 
 ## Module Structure
 

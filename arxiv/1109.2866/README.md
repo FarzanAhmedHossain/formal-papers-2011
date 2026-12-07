@@ -1,16 +1,18 @@
-# Extension of Maps on the Unit Sphere of an Inner Product Space (`arXiv:1109.2866v1`)
+# Extension of Maps on the Unit Sphere of an Inner Product Space (`arXiv:1109.2866v2`)
 
-Lean 4 formalization of Jose Edson Sampaio, *"Extensão de aplicações na esfera de um espaço vetorial com produto interno"* (`arXiv:1109.2866v1`, written in Portuguese; formalized in English Lean 4 with 1-to-1 correspondence to the compiled source numbering).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Jose Edson Sampaio, *"Extensão de aplicações na esfera de um espaço vetorial com produto interno"* (`arXiv:1109.2866v2`, written in Portuguese; formalized in English Lean 4 with 1-to-1 correspondence to the compiled source numbering).
 
 ## Source & Attribution
 
 - **Title**: *Extensão de aplicações na esfera de um espaço vetorial com produto interno*
 - **Author(s)**: Jose Edson Sampaio (Instituto Federal de Educação, Ciência e Tecnologia do Ceará)
-- **Source**: https://arxiv.org/abs/1109.2866 (`arXiv:1109.2866v1`, submitted 2011-09-13, updated 2011-09-16)
+- **Source**: https://arxiv.org/abs/1109.2866 (`arXiv:1109.2866v2`, submitted 2011-09-13, updated 2011-09-16)
 - **Copyright**: Copyright © 2011 Jose Edson Sampaio, retained under the Creative Commons Attribution 3.0 Unported license.
 - **Source Paper License**: Creative Commons Attribution 3.0 Unported (`CC BY 3.0`, https://creativecommons.org/licenses/by/3.0/, legal code: https://creativecommons.org/licenses/by/3.0/legalcode)
 - **Disclaimer of Warranties**: The original paper is provided on an "as-is" basis without warranties or conditions of any kind (see Sections 5–6 of https://creativecommons.org/licenses/by/3.0/legalcode).
-- **Modifications / Adaptation Notice**: These Lean 4 modules (`Papers/arxiv_1109_2866/*.lean`) and companion documentation (`README.md`) are an AI-generated formalization adapted from the `arXiv:1109.2866v1` preprint, translating the mathematical definitions, statements, and proofs into machine-checked Lean 4. No endorsement by or affiliation with the original author is implied.
+- **Modifications / Adaptation Notice**: These Lean 4 modules (`Papers/arxiv_1109_2866/*.lean`) and companion documentation (`README.md`) are an AI-generated formalization adapted from the `arXiv:1109.2866v2` preprint, translating the mathematical definitions, statements, and proofs into machine-checked Lean 4. No endorsement by or affiliation with the original author is implied.
 
 ## Axioms
 

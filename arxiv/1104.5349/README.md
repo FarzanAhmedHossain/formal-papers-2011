@@ -1,10 +1,12 @@
 # Lie Groups as Four-Dimensional Special Complex Manifolds with Norden Metric (`arXiv:1104.5349v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Marta Teofilova, *"Lie groups as four-dimensional special complex manifolds with Norden metric"* (`arXiv:1104.5349v1`), developed **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) with no external axioms and no `sorry`s.
 
 ## Formalization Notes
 
-The notes below record two statement discrepancies in Marta Teofilova, *"Lie groups as four-dimensional special complex manifolds with Norden metric"* (`main.tex`, `arXiv:1104.5349v1`), verified against the formalization in `Papers/arxiv-1104.5349/IsotropicKahlerAndWeyl.lean`.
+The notes below record two statement discrepancies in Marta Teofilova, *"Lie groups as four-dimensional special complex manifolds with Norden metric"* (`main.tex`, `arXiv:1104.5349v1`), verified against the formalization in `Papers/arxiv_1104_5349/IsotropicKahlerAndWeyl.lean`.
 
 ### 1. Theorem 3.2 (`main.tex`, lines 424–427): Constant Holomorphic Sectional Curvature
 

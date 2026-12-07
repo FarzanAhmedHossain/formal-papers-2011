@@ -56,7 +56,7 @@ ideals in `MvPolynomial V K`, following Popescu's paper on depth and minimal num
 
 ## Source correspondence
 
-Cites `main.tex` (`arXiv:1107.2621v2`):
+Cites `main.tex` (`arXiv:1107.2621v3`):
 
 - Lines 222, 230–241 (notation $\rho_d(I)$, $\nu_i$, and double counting for Proposition 1):
   `Papers.arxiv_1107_2621.squarefreeCount`, `Papers.arxiv_1107_2621.squarefreeCountWithVar`,

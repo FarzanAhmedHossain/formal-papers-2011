@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Marek Eliáš, Jiří Matoušek, "Higher-order
-   Erdős–Szekeres theorems", arXiv:1111.3824 (v2), https://arxiv.org/abs/1111.3824. Original
+   Erdős–Szekeres theorems", arXiv:1111.3824 (v3), https://arxiv.org/abs/1111.3824. Original
    paper copyright (c) 2011–2012 the author(s), licensed under CC BY 3.0
    (https://creativecommons.org/licenses/by/3.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/3.0/legalcode). Modifications: mathematical
@@ -26,7 +26,7 @@ import Mathlib.Tactic.Ring
 # Geometric Cluster Construction and Slope Lemma for $\mathrm{ES}_3$
 
 Section 4 (lines 1025–1126) of Marek Eliáš and Jiří Matoušek,
-*Higher-order Erdős–Szekeres theorems* (`arXiv:1111.3824v2`):
+*Higher-order Erdős–Szekeres theorems* (`arXiv:1111.3824v3`):
 
 - `exists_min_x_gap`, `exists_normalized_pointSet` (lines 1025–1029): normalization into
   $[1, 19/10] \times [0, 1]$; `exists_perturbation_delta` (lines 1030–1036): stability radius.

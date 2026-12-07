@@ -1,5 +1,7 @@
 # A Non Explicit Counterexample to a Problem of Quasi-Normality (`arXiv:1111.0841v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Shahar Nevo and Xuecheng Pang, *A Non explicit counterexample to a problem
 of quasi-normality* (`arXiv:1111.0841v1`, 2011-11-03).
 

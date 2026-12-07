@@ -11,7 +11,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 # Support-Cone Geometry Bridge for `t`-Convex Polygons
 
 Formalization of Sections 2–4 of François Fillastre,
-*Polygons of the Lorentzian plane and spherical simplexes* (`arXiv:1111.3511v3`), under standard
+*Polygons of the Lorentzian plane and spherical simplexes* (`arXiv:1111.3511v2`), under standard
 Lean axioms (`propext`, `Classical.choice`, `Quot.sound`):
 1. **Section 2 induced metric on $\mathbb{H}$**: `hasDerivAt_rapidityVec`,
    `intervalIntegral_speed_rapidityVec`, `lorentzAngle_eq_intervalIntegral_unitNormalize`.
@@ -22,7 +22,7 @@ Lean axioms (`propext`, `Classical.choice`, `Quot.sound`):
    `mem_openSupportCone_iff_forall_inter_nontrivial`, `supportNumber_eq_sInf_neg_lorentzInner`,
    support-vector uniqueness, basepoint / cyclic-shift invariance.
 
-## Source correspondence (`polymink3b.tex`, `arXiv:1111.3511v3`)
+## Source correspondence (`polymink3b.tex`, `arXiv:1111.3511v2`)
 * Section 2 (275–276), Section 3 (`\label{ex}`, 343–391), Section 4 (444–482).
 -/
 

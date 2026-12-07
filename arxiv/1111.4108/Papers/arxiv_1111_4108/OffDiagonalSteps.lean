@@ -10,8 +10,10 @@ module
    authors is implied. See README.md.
 -/
 
-public import Papers.arxiv_1111_4108.Defs
+public import Mathlib.Data.Matrix.Basis
+public import Mathlib.LinearAlgebra.BilinearMap
 
+import Papers.arxiv_1111_4108.Defs
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Module
 

@@ -1,5 +1,7 @@
 # An identity on the $2m$-th power mean value of the generalized Gauss sums (`arXiv:1107.2470v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 (using `module`) of Feng Liu and Quan-Hui Yang, *An identity on the $2m$-th power mean value of the generalized Gauss sums* (`arXiv:1107.2470v1`, Bull. Korean Math. Soc. 49(2012), 1327-1334).
 
 ## Formalization Notes

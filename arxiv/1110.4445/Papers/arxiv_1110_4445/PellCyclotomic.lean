@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Kabalan Gaspard, "On the Applications of Cyclotomic Fields in Introductory Number Theory",
-arXiv:1110.4445 (v2), https://arxiv.org/abs/1110.4445. Original paper copyright (c) 2011-2012
+arXiv:1110.4445 (v3), https://arxiv.org/abs/1110.4445. Original paper copyright (c) 2011-2012
 Kabalan Gaspard, licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/3.0/legalcode,
 Sections 5-6). Modifications: mathematical statements and proofs translated and formalized in
@@ -14,7 +14,7 @@ import TauCeti.NumberTheory.Cyclotomic.Adjoin
 /-!
 # Cyclotomic Pell Solutions ($p \equiv 3 \pmod 4$), Composite $pq$ Identities, and Solution Group
 This module formalizes the second part of Section 3 of Kabalan Gaspard, *On the Applications of
-Cyclotomic Fields in Introductory Number Theory* (`arXiv:1110.4445v2`, lines 647–655 and 879–1109):
+Cyclotomic Fields in Introductory Number Theory* (`arXiv:1110.4445v3`, lines 647–655 and 879–1109):
 Case 2 cyclotomic Pell solutions for primes $p \equiv 3 \pmod 4$ ($p > 3$), the $p = 3$ boundary
 analysis and uniform odd-prime solution, composite $pq$ cyclotomic Gauss identities, square-factor
 incorporation, and the Ireland–Rosen Pell group theorem.

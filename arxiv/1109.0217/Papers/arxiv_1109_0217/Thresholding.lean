@@ -71,7 +71,7 @@ Sgallari, *"Vessel Segmentation in Medical Imaging Using a Tight-Frame Based Alg
     `boundaryUpperMean`, `boundaryAlpha`, `boundaryBeta`,
     `boundaryAlpha_le_boundaryBeta_of_mem_Icc`.
   - Step (ii), stopping criterion, and cardinality decrease (Eqs. (11)–(13) and Theorem 1,
-    lines 428–475, 517–560): `activeRangeSet`, `boundaryMin`, `boundaryMax`,
+    TeX label `thm1`, lines 428–475, 517–560): `activeRangeSet`, `boundaryMin`, `boundaryMax`,
     `contrastThresholdStep`, `nextBoundarySet`,
     `isBinaryImage_contrastThresholdStep_iff_nextBoundarySet_eq_empty`,
     `nextBoundarySet_subset_of_outside_extreme`, `card_nextBoundarySet_add_two_le_card_univ`,
@@ -80,7 +80,7 @@ Sgallari, *"Vessel Segmentation in Medical Imaging Using a Tight-Frame Based Alg
 ## Formalization notes
 
 Two statement discrepancies in Section III of `arXiv:1109.0217v1` affect Step (ii) and the $i = 0$
-cardinality step in Theorem 1 (see `Papers/arxiv_1109_0217/README.md`, `## Formalization Notes`):
+cardinality step in Theorem 1 (see `README.md`, `## Formalization Notes`):
 
 1. **Step (ii) contrast-stretch degeneracy and exterior pixels (Eqs. (11)–(13))**:
    $M_i$ and $m_i$ in Eq. (11) are taken over $j \in \Lambda^{(i)}$ in $[\alpha_i, \beta_i]$,
@@ -90,9 +90,9 @@ cardinality step in Theorem 1 (see `Papers/arxiv_1109_0217/README.md`, `## Forma
    pixel $j \notin \Lambda^{(0)}$ can lie in $(\alpha_0, m_0)$ with $m_0 < M_0$, giving a negative
    stretched value so $f^{(1/2)}$ is non-binary while $\{j \in \Omega \mid 0 < f^{(1/2)}_j < 1\} =
    \emptyset$ (`outOfBoundsStretchImage2D_discrepancy`). Clamping to $[m_i, M_i]$ (with binary
-   fallback when $M_i = m_i$) in `contrastThresholdStep` preserves $[0, 1]$ and coincides with
-   `literalPaperThresholdStep` on $\Lambda^{(i)}$ and globally whenever exterior pixels lie outside
-   $(0, 1)$ (all steps $i \ge 1$).
+   `{0, 1}` fallback when `activeRangeSet` is empty or $M_i = m_i$) in `contrastThresholdStep`
+   preserves $[0, 1]$ and coincides with `literalPaperThresholdStep` on $\Lambda^{(i)}$ and
+   globally whenever $m_i < M_i$ and exterior pixels lie outside $(0, 1)$ (all steps $i \ge 1$).
 2. **Initial-step ($i = 0$) cardinality non-monotonicity (Eq. (6), Eq. (13), Theorem 1)**:
    At $i = 0$, plateau pixels $j \notin \Lambda^{(0)}$ with $m_0 < f^{(0)}_j < M_0$ enter
    $\Lambda^{(1)}$, so $|\Lambda^{(0)}| < |\Lambda^{(1)}|$ can occur even when
@@ -469,7 +469,8 @@ theorem exists_mem_activeRangeSet_eq_boundaryMax {Λ : Finset Ω} {f : Ω → �
   obtain ⟨j, hj, hfj⟩ := Finset.exists_mem_eq_sup' hs f; exact ⟨j, hj, hfj.symm⟩
 
 /-- Step (ii) three-part contrast-stretching thresholding operator producing `f^{(i+1/2)}` in
-`[0, 1]`, clamping values outside `(m_i, M_i)` to `{0, 1}` and stretching `(m_i, M_i)` linearly. -/
+`[0, 1]`, clamping values outside `(m_i, M_i)` to `{0, 1}` (falling back to `{0, 1}` when
+`activeRangeSet Λ f` is empty or `m_i = M_i`) and stretching `(m_i, M_i)` linearly. -/
 noncomputable def contrastThresholdStep (Λ : Finset Ω) (f : Ω → ℝ) (j : Ω) : ℝ :=
   if (activeRangeSet Λ f).Nonempty then
     if f j ≤ 0 then 0

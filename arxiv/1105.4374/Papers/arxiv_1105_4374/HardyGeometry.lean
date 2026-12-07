@@ -7,8 +7,8 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4
 formalization) from: Marijan Marković, "A Sharp inequality for holomorphic
-functions on the polydisc", arXiv:1105.4374v1,
-https://arxiv.org/abs/1105.4374v1. Original paper copyright (c) 2011 the
+functions on the polydisc", arXiv:1105.4374v3,
+https://arxiv.org/abs/1105.4374v3. Original paper copyright (c) 2011 the
 author(s), licensed under CC BY 3.0
 (https://creativecommons.org/licenses/by/3.0/), provided without warranties
 (see https://creativecommons.org/licenses/by/3.0/legalcode). Modifications:
@@ -25,7 +25,7 @@ import TauCeti.MeasureTheory.Integral.Circle.Haar
 
 Formalizes the Section 1.1 polydisc torus geometry, Euclidean inner-product
 convention, diagonal radial-dilation norm equivalence, and `1 ≤ p` Banach
-instances on `PolydiscHardy p n` from Marković's `arXiv:1105.4374v1`.
+instances on `PolydiscHardy p n` from Marković's `arXiv:1105.4374v3`.
 
 ## Main declarations
 

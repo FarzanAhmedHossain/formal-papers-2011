@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Marek Eliáš, Jiří Matoušek, "Higher-order
-   Erdős–Szekeres theorems", arXiv:1111.3824 (v2), https://arxiv.org/abs/1111.3824. Original
+   Erdős–Szekeres theorems", arXiv:1111.3824 (v3), https://arxiv.org/abs/1111.3824. Original
    paper copyright (c) 2011–2012 the author(s), licensed under CC BY 3.0
    (https://creativecommons.org/licenses/by/3.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/3.0/legalcode). Modifications: mathematical
@@ -26,7 +26,7 @@ import Mathlib.Tactic.Ring
 # Doubly Exponential Lower Bound for $\mathrm{ES}_3$
 
 This module formalizes the second half of Section 4 and Theorem 1.5
-of Marek Eliáš and Jiří Matoušek, *Higher-order Erdős–Szekeres theorems* (`arXiv:1111.3824v2`),
+of Marek Eliáš and Jiří Matoušek, *Higher-order Erdős–Szekeres theorems* (`arXiv:1111.3824v3`),
 under standard Lean axioms:
 
 1. **4-tuple cluster types**: `TupleType4`, `tupleType4`, `clusterIdxEmb`, and `innerIdxEmb`.

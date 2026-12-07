@@ -1,14 +1,16 @@
-# On the Applications of Cyclotomic Fields in Introductory Number Theory (`arXiv:1110.4445v2`)
+# On the Applications of Cyclotomic Fields in Introductory Number Theory (`arXiv:1110.4445v3`)
 
-Lean 4 (`v4.36.0`) formalization of Kabalan Gaspard, *On the Applications of Cyclotomic Fields in Introductory Number Theory* (`arXiv:1110.4445v2`).
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 (`v4.36.0`) formalization of Kabalan Gaspard, *On the Applications of Cyclotomic Fields in Introductory Number Theory* (`arXiv:1110.4445v3`).
 
 ## Formalization Notes
 
-The notes below document compiled-source statement and proof-step discrepancies encountered while formalizing `main.tex` (`arXiv:1110.4445v2`), together with their Lean counterexamples on canonical carriers and amended statements.
+The notes below document compiled-source statement and proof-step discrepancies encountered while formalizing `main.tex` (`arXiv:1110.4445v3`), together with their Lean counterexamples on canonical carriers and amended statements.
 
 ### 1. Boundary Prime $p = 3$ in Section 3, Case 2 ($p \equiv 3 \pmod 4$)
 
-- **Source location**: `main.tex` (`arXiv:1110.4445v2`), Section 3, Case 2 (`p ≡ 3 (4)`), lines 879–1064 (specifically lines 929–937 and lines 1060–1063).
+- **Source location**: `main.tex` (`arXiv:1110.4445v3`), Section 3, Case 2 (`p ≡ 3 (4)`), lines 879–1064 (specifically lines 929–937 and lines 1060–1063).
 - **Note**: Under the paper's standing assumption that $p$ is an odd prime and Case 2's hypothesis $p \equiv 3 \pmod 4$, line 930 writes `"3 \mid p^2 - 1 since p \neq 3 (p \equiv 3 (4))"` and concludes that $24 \mid p^2 - 1$, that the constant term of $f(x)$ is $a_0 = -2$, that $f(i) = y_2 (1 + i^*)$ for $y_2 \in \mathbb{Z}$, and that lines 1060–1063,
   $$(a, b) = \left(\frac{i^*}{4}\bigl(p\, g(i)^2 - f(i)^2\bigr),\; \frac{1}{2}\, g(i) f(i)\right),$$
   yield an integer solution $(a, b) \in \mathbb{Z}^2$ to $x^2 - p y^2 = 1$. However, $p = 3$ satisfies $3 \equiv 3 \pmod 4$. At $p = 3$ ($\zeta = e^{2\pi i / 3}$, $p^* = -3$, $i^* = -i$), the unique integer polynomials of Lemma 3 are $f(x) = 2x + 1$ and $g(x) = \mp 1$:
@@ -24,7 +26,7 @@ The notes below document compiled-source statement and proof-step discrepancies 
 
 ### 2. Odd-Prime Requirement in the Composite $pq$ Cyclotomic Decomposition (Section 3)
 
-- **Source location**: `main.tex` (`arXiv:1110.4445v2`), Section 3, lines 1068–1094.
+- **Source location**: `main.tex` (`arXiv:1110.4445v3`), Section 3, lines 1068–1094.
 - **Note**: For general square-free $d = \prod_{k=1}^r p_k$ factored into rational primes, lines 1071–1094 consider $d = pq$ for distinct primes $p$ and $q$ inside $\mathbb{Q}(\zeta_{pq})$ and state that $4 m_{pq}(x) = f(x)^2 \pm pq\, g(x)^2$ for some $f(x), g(x) \in \mathbb{Z}[x]$. While the cyclotomic polynomial identity $m_{pq}(x)(x^p - 1)(x^q - 1) = (x^{pq} - 1)(x - 1)$ and the irreducibility of $m_{pq}(x)$ hold for all distinct primes (`Papers.arxiv_1110_4445.ZMod.cyclotomic_mul_prime_mul` and `Papers.arxiv_1110_4445.ZMod.irreducible_cyclotomic_mul_prime`), the quadratic Gauss decomposition requires both $p$ and $q$ to be odd primes ($p \neq 2$, $q \neq 2$). When $p = 2$ and $q = 3$ ($d = 6$, square-free), $\mathbb{Q}(\zeta_6) = \mathbb{Q}(\zeta_3)$ does not contain $\sqrt{\pm 6}$, and $4 \Phi_6(X) = 4(X^2 - X + 1)$ cannot be written as $f(X)^2 - 6 g(X)^2$ or $f(X)^2 + 6 g(X)^2$ in $\mathbb{Z}[X]$.
 - **Lean counterexample** (`Papers/arxiv_1110_4445/PellCyclotomic.lean`):
   - `Papers.arxiv_1110_4445.ZMod.not_exists_four_mul_cyclotomic_six_eq_sq_pm_six_mul_sq`
@@ -32,7 +34,7 @@ The notes below document compiled-source statement and proof-step discrepancies 
 
 ### 3. Auxiliary Square Root $\theta$ in the Proof of Lemma 3
 
-- **Source location**: `main.tex` (`arXiv:1110.4445v2`), Section 3, proof of Lemma 3, lines 692–694.
+- **Source location**: `main.tex` (`arXiv:1110.4445v3`), Section 3, proof of Lemma 3, lines 692–694.
 - **Note**: The proof defines $\theta = \zeta^{(p^2 - 1)/8} \prod_{k=1}^{(p-1)/2} (1 - \zeta^k)^2$ and states $\theta^2 = p^* = (-1)^{(p-1)/2} p$. Because the product already squares $(1 - \zeta^k)$, squaring $\theta$ produces fourth powers $(1 - \zeta^k)^4$; at $p = 3$ and $\zeta = e^{2\pi i / 3}$, $\theta = \zeta(1 - \zeta)^2 = -3\zeta^2$ has $\theta^2 = 9\zeta \neq -3 = p^*$.
 - **Lean counterexample** (`Papers/arxiv_1110_4445/GaussDirichletPoly.lean`):
   - `Papers.arxiv_1110_4445.ZMod.pow_mul_prod_one_sub_sq_three_sq_ne_oddPrimeDiscriminant`
@@ -40,7 +42,7 @@ The notes below document compiled-source statement and proof-step discrepancies 
 
 ### 4. Power-of-Two Exponents in the Introductory Odd-Prime Reduction (Section 2)
 
-- **Source location**: `main.tex` (`arXiv:1110.4445v2`), Section 2, lines 465–470.
+- **Source location**: `main.tex` (`arXiv:1110.4445v3`), Section 2, lines 465–470.
 - **Note**: When reducing $x^n + y^n = z^n$ ($n \ge 3$) to odd prime exponents, line 468 writes `"where p is an odd prime dividing n (exists since n ≥ 3)"`. Powers of $2$ with $n \ge 4$ (such as $n = 4$) have no odd prime divisor.
 - **Lean counterexample** (`Papers/arxiv_1110_4445/RegularFermat.lean`):
   - `Papers.arxiv_1110_4445.IsCyclotomicExtension.Rat.not_exists_odd_prime_dvd_four`
@@ -51,14 +53,14 @@ The notes below document compiled-source statement and proof-step discrepancies 
 - **Title**: On the Applications of Cyclotomic Fields in Introductory Number Theory
 - **Author**: Kabalan Gaspard
 - **Copyright**: Copyright © 2011–2012 Kabalan Gaspard (retained under the Creative Commons license below)
-- **Source**: https://arxiv.org/abs/1110.4445 — formalized version `arXiv:1110.4445v2` (`main.tex`, dated June 22, 2011, re-edited February 11–13, 2012)
+- **Source**: https://arxiv.org/abs/1110.4445 — formalized version `arXiv:1110.4445v3` (`main.tex`, dated June 22, 2011, re-edited February 11–13, 2012)
 - **Source Paper License**: Creative Commons Attribution 3.0 Unported (`CC BY 3.0`) — https://creativecommons.org/licenses/by/3.0/ (legal code: https://creativecommons.org/licenses/by/3.0/legalcode)
 - **Disclaimer of Warranties**: The original paper is licensed under `CC BY 3.0` on an "AS IS" basis without warranties or conditions of any kind, and subject to the limitation of liability in Sections 5–6 of the `CC BY 3.0` legal code (https://creativecommons.org/licenses/by/3.0/legalcode).
-- **Modifications / Adaptation Notice**: The Lean 4 modules under `Papers/arxiv_1110_4445/`, together with this `README.md`, constitute an AI-generated formalization adapted from the source preprint `arXiv:1110.4445v2` by translating and formalizing its mathematical definitions, lemmas, propositions, and theorems in Lean 4. No endorsement by or affiliation with the original author is implied.
+- **Modifications / Adaptation Notice**: The Lean 4 modules under `Papers/arxiv_1110_4445/`, together with this `README.md`, constitute an AI-generated formalization adapted from the source preprint `arXiv:1110.4445v3` by translating and formalizing its mathematical definitions, lemmas, propositions, and theorems in Lean 4. No endorsement by or affiliation with the original author is implied.
 
 ## Mathematical Scope
 
-Every definition, proposition, lemma, theorem, and explicit Pell construction in `main.tex` (`arXiv:1110.4445v2`) is formalized with zero `sorry`s in **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound` only — zero external `megatheorem` axioms and zero conditional conjecture hypotheses), all scoped under `namespace Papers.arxiv_1110_4445`:
+Every definition, proposition, lemma, theorem, and explicit Pell construction in `main.tex` (`arXiv:1110.4445v3`) is formalized with zero `sorry`s in **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound` only — zero external `megatheorem` axioms and zero conditional conjecture hypotheses), all scoped under `namespace Papers.arxiv_1110_4445`:
 
 1. **Primary elements and real units in prime cyclotomic fields (Section 1)**:
    - Formalized both for arbitrary number fields `K` satisfying `IsCyclotomicExtension {p} ℚ K` (with ring of integers `𝓞 K`) and concretely on `Papers.arxiv_1110_4445.Complex.primeCyclotomicField p = ℚ(e^{2πi/p}) ⊆ ℂ`.

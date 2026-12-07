@@ -1,5 +1,7 @@
 # Formalization of `arXiv:1104.5337v1`: Complex Connections on Conformal Kähler Manifolds with Norden Metric
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Marta Teofilova's paper *"Complex connections on conformal Kähler manifolds with Norden metric"* (`arXiv:1104.5337v1`, `main.tex`, 2011-04-28).
 
 All declarations and proofs in this formalization are verified **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s and zero external axioms. Every definition, construction, formula, proposition, theorem, corollary, and Section 5 example from the source paper is formalized on shared smooth manifold, covariant derivative, and Norden-geometry carriers, with six statement/typographical discrepancies documented in [Formalization Notes](#formalization-notes), refuted literally in [`Counterexamples.lean`](Papers/arxiv_1104_5337/Counterexamples.lean), and proved in sharp repaired form alongside an explicit six-dimensional joint non-vacuity witness.

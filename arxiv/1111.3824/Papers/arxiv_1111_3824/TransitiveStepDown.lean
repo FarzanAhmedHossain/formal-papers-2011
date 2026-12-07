@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Marek Eliáš, Jiří Matoušek, "Higher-order
-   Erdős–Szekeres theorems", arXiv:1111.3824 (v2), https://arxiv.org/abs/1111.3824. Original
+   Erdős–Szekeres theorems", arXiv:1111.3824 (v3), https://arxiv.org/abs/1111.3824. Original
    paper copyright (c) 2011–2012 the author(s), licensed under CC BY 3.0
    (https://creativecommons.org/licenses/by/3.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/3.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ import Mathlib.Tactic.Ring
 # Transitive Erdős–Rado Step-Down and Tower Upper Bounds
 
 This module formalizes Section 3 of Marek Eliáš and Jiří Matoušek,
-*Higher-order Erdős–Szekeres theorems* (`arXiv:1111.3824v2`): the inductive Erdős–Rado step-down
+*Higher-order Erdős–Szekeres theorems* (`arXiv:1111.3824v3`): the inductive Erdős–Rado step-down
 construction for two-color transitive hypergraph Ramsey numbers and the resulting iterated
 exponential tower upper bound $\mathrm{R}^{\mathrm{trans}}_{k+1}(n) \le \mathrm{twr}_k(O(n))$.
 
@@ -35,7 +35,7 @@ exponential tower upper bound $\mathrm{R}^{\mathrm{trans}}_{k+1}(n) \le \mathrm{
 
 ## Source correspondence
 
-Corresponds to `arxiv.tex` (`arXiv:1111.3824v2`), Section 3 (lines 912–1008):
+Corresponds to `arxiv.tex` (`arXiv:1111.3824v3`), Section 3 (lines 912–1008):
 - Eq. (1): `transitiveRamsey₂_succ_le_two_pow`.
 - Section 3 proof of Theorem 1.4: `transitiveRamsey₂_succ_le_tower`.
 -/

@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Kabalan Gaspard, "On the Applications of Cyclotomic Fields in Introductory Number Theory",
-arXiv:1110.4445 (v2), https://arxiv.org/abs/1110.4445. Original paper copyright (c) 2011-2012
+arXiv:1110.4445 (v3), https://arxiv.org/abs/1110.4445. Original paper copyright (c) 2011-2012
 Kabalan Gaspard, licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/3.0/legalcode,
 Sections 5-6). Modifications: mathematical statements and proofs translated and formalized in
@@ -19,7 +19,7 @@ import Mathlib.NumberTheory.NumberField.Cyclotomic.PID
 
 This module formalizes Section 2 ("Application to a Special Case of Fermat's Last Theorem",
 lines 450–635) of Kabalan Gaspard, *"On the Applications of Cyclotomic Fields in Introductory
-Number Theory"*, `arXiv:1110.4445v2`, under standard Lean axioms.
+Number Theory"*, `arXiv:1110.4445v3`, under standard Lean axioms.
 
 Let $p$ be an odd prime and $K = \mathbb{Q}(\zeta_p)$ be a $p$-th cyclotomic number field with ring
 of integers $\mathcal{O}_K = \mathbb{Z}[\zeta_p]$ and class number

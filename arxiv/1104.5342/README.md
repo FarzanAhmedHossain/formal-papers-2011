@@ -1,5 +1,7 @@
 # Linear Connections on Normal Almost Contact Manifolds with Norden Metric
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Marta Teofilova, *Linear Connections on Normal Almost Contact Manifolds with Norden Metric* (`arXiv:1104.5342v1`), built on canonical manifold, covariant derivative, and almost contact $B$-metric carriers from `Mathlib`, `TauCeti`, and `PaperLib`.
 
 All declarations live in `namespace Papers.arxiv_1104_5342` and are proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). All definitions, equations, intermediate lemmas, propositions, theorems, and corollaries of Sections 1–3 of `main.tex` (`arXiv:1104.5342v1`) are formalized; four local statement discrepancies in Sections 1–2 are repaired with exact necessary-and-sufficient conditions, counterexamples, and nondegeneracy witnesses documented in [Formalization Notes](#formalization-notes).

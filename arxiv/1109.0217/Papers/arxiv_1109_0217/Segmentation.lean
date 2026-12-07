@@ -61,18 +61,20 @@ iterative segmentation procedure (Algorithm 1), and its finite-step convergence 
     `segmentationHalfStepFrom`, `segmentationIterateGrid`, `segmentationHalfStepGrid`,
     `segmentationIterate2D`, `segmentationHalfStep2D`, `segmentationIterate3D`,
     `segmentationHalfStep3D`.
-  - Theorem 1 (lines 546–559): `segmentationIterateFrom_outside_binary`,
-    `segmentationIterateFrom_succ_snd_subset`, `segmentationIterateFrom_card_add_two_le`,
-    `segmentationIterateFrom_card_bound`, `tightFrameSegmentation_converges`,
-    `tightFrameSegmentationGrid_converges`, `tightFrameSegmentation2D_converges`,
-    `tightFrameSegmentation3D_converges`, `segmentationHalfStepFrom_eq_of_isBinaryImage`.
+  - Theorem 1 (TeX label `thm1`,
+    `Vessel_Segmentation_in_Medical_Imaging_Using_a_Tight-Frame_Based_Algorithm.tex:546-559`):
+    `segmentationIterateFrom_outside_binary`, `segmentationIterateFrom_succ_snd_subset`,
+    `segmentationIterateFrom_card_add_two_le`, `segmentationIterateFrom_card_bound`,
+    `tightFrameSegmentation_converges`, `tightFrameSegmentationGrid_converges`,
+    `tightFrameSegmentation2D_converges`, `tightFrameSegmentation3D_converges`,
+    `segmentationHalfStepFrom_eq_of_isBinaryImage`.
 
 ## Formalization notes
 
 * For the $i = 0$ cardinality step in Theorem 1 (`|\Lambda^{(1)}| \le |\Omega| - 2` rather
   than `|\Lambda^{(1)}| < |\Lambda^{(0)}|`, while `|\Lambda^{(i+1)}| \le |\Lambda^{(i)}| - 2` holds
   for all $i \ge 1$), see `Papers/arxiv_1109_0217/Thresholding.lean` and
-  `Papers/arxiv_1109_0217/README.md` (`## Formalization Notes`).
+  `README.md` (`## Formalization Notes`).
 -/
 
 public section
@@ -292,8 +294,10 @@ theorem segmentationIterateFrom_card_bound (Λ₀ : Finset Ω) (A : Matrix M Ω 
       change (segmentationIterateFrom Λ₀ A lam f (k + 2)).2.card + 2 * (k + 2) ≤ Fintype.card Ω
       omega
 
-/-- **Theorem 1**: On any finite image domain `Ω`, Algorithm 1 terminates at a
-binary half-step image `f^{(k + 1/2)}` (with `Λ^{(k + 1)} = ∅`) in at most `|Ω| / 2` steps. -/
+/-- **Theorem 1** (TeX label `thm1`,
+`Vessel_Segmentation_in_Medical_Imaging_Using_a_Tight-Frame_Based_Algorithm.tex:546-548`): on any
+finite image domain `Ω`, Algorithm 1 terminates at a binary half-step image `f^{(k + 1/2)}` (with
+`Λ^{(k + 1)} = ∅`) in at most `|Ω| / 2` steps. -/
 theorem tightFrameSegmentation_converges (Λ₀ : Finset Ω) (A : Matrix M Ω ℝ) (lam : M → ℝ)
     (f : Ω → ℝ) :
     ∃ k : ℕ, 2 * k ≤ Fintype.card Ω ∧
@@ -360,7 +364,8 @@ theorem segmentationHalfStepFrom_eq_of_isBinaryImage (Λ₀ : Finset Ω) (A : Ma
 
 end Convergence
 
-/-- Finite-step binary convergence of Algorithm 1 on a `d`-dimensional grid. -/
+/-- Finite-step binary convergence of Algorithm 1 on a `d`-dimensional grid (`d`-dimensional
+specialization of Theorem 1, TeX label `thm1`). -/
 theorem tightFrameSegmentationGrid_converges {M : Type*} [Fintype M] {d : ℕ} {N : Fin d → ℕ}
     (A : Matrix M (∀ a : Fin d, Fin (N a)) ℝ) (lam : M → ℝ) (ε : ℝ)
     (f : (∀ a : Fin d, Fin (N a)) → ℝ) :
@@ -369,7 +374,8 @@ theorem tightFrameSegmentationGrid_converges {M : Type*} [Fintype M] {d : ℕ} {
       (segmentationIterateGrid A lam ε f (k + 1)).2 = ∅ :=
   tightFrameSegmentation_converges (initialBoundarySetGrid ε f) A lam f
 
-/-- Finite-step binary convergence of Algorithm 1 on a 2D pixel grid. -/
+/-- Finite-step binary convergence of Algorithm 1 on a 2D pixel grid (2D specialization of
+Theorem 1, TeX label `thm1`). -/
 theorem tightFrameSegmentation2D_converges {M : Type*} [Fintype M] {nr nc : ℕ}
     (A : Matrix M (Fin nr × Fin nc) ℝ) (lam : M → ℝ) (ε : ℝ) (f : Fin nr × Fin nc → ℝ) :
     ∃ k : ℕ, 2 * k ≤ nr * nc ∧
@@ -379,7 +385,8 @@ theorem tightFrameSegmentation2D_converges {M : Type*} [Fintype M] {nr nc : ℕ}
     tightFrameSegmentation_converges (initialBoundarySet2D ε f) A lam f
   exact ⟨k, by simpa [Fintype.card_prod, Fintype.card_fin] using hk, hbin, hempty⟩
 
-/-- Finite-step binary convergence of Algorithm 1 on a 3D voxel grid. -/
+/-- Finite-step binary convergence of Algorithm 1 on a 3D voxel grid (3D specialization of
+Theorem 1, TeX label `thm1`). -/
 theorem tightFrameSegmentation3D_converges {M : Type*} [Fintype M] {n₁ n₂ n₃ : ℕ}
     (A : Matrix M (Fin n₁ × Fin n₂ × Fin n₃) ℝ) (lam : M → ℝ) (ε : ℝ)
     (f : Fin n₁ × Fin n₂ × Fin n₃ → ℝ) :

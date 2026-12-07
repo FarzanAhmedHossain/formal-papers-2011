@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-1106.5423"
-  description: "Lean 4 formalization of \"A law of large numbers for weighted plurality\" (arXiv:1106.5423v1)."
+  description: "Lean 4 formalization of \"A law of large numbers for weighted plurality\" (arXiv:1106.5423v2)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -22,7 +22,7 @@ sources:
     url: "https://arxiv.org/abs/1106.5423"
     source_category: "arxiv"
     arxiv: "1106.5423"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     venue: "arXiv math.PR (2011)"
 
 related_formalizations:

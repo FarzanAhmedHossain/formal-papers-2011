@@ -11,7 +11,7 @@ import Mathlib.Topology.Order.IntermediateValue
 
 This module formalizes the codimension-2 face geometry and cone-angle computations from Section 7
 (`Spherical cone-manifolds`) of François Fillastre, *Polygons of the Lorentzian plane and
-spherical simplexes* (`arXiv:1111.3511v3`), under standard Lean axioms:
+spherical simplexes* (`arXiv:1111.3511v2`), under standard Lean axioms:
 
 1. **Non-singular codimension-2 face `N` (`4 ≤ n`)**: for non-adjacent facets `i` and `j`,
    `swapPrev i` and `swapPrev j` commute (`swapPrev_comm_of_nonadj`), the four adjacent-swap
@@ -48,7 +48,7 @@ spherical simplexes* (`arXiv:1111.3511v3`), under standard Lean axioms:
 
 ## Source correspondence
 
-- `polymink3b.tex` (`arXiv:1111.3511v3`), Section 7 (`Spherical
+- `polymink3b.tex` (`arXiv:1111.3511v2`), Section 7 (`Spherical
   cone-manifolds`, lines 656–684).
 
 ## Formalization notes

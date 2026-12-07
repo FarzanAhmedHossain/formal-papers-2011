@@ -11,7 +11,7 @@ public import TauCeti.Geometry.Hyperbolic.Hyperboloid.Basic
 # The Lorentzian Plane and Higher-Dimensional $\Gamma$-Convex Polyhedra
 
 Formalization of Sections 2 and 8 of François Fillastre, *Polygons of the Lorentzian plane and
-spherical simplexes* (`arXiv:1111.3511v3`).
+spherical simplexes* (`arXiv:1111.3511v2`).
 
 ## Main declarations
 
@@ -26,7 +26,7 @@ spherical simplexes* (`arXiv:1111.3511v3`).
 
 ## Source correspondence
 
-`polymink3b.tex` (`arXiv:1111.3511v3`):
+`polymink3b.tex` (`arXiv:1111.3511v2`):
 * `\label{eq:angle}`: `lorentzAngle`, `cosh_lorentzAngle`,
   `existsUnique_nonneg_cosh_eq_of_mem_futureCone`,
   `existsUnique_pos_cosh_eq_of_unitNormalize_ne`,

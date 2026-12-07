@@ -66,7 +66,7 @@ namespace Papers.arxiv_1111_4108
 section CoreDefinitions
 
 /-- The `R`-submodule `M_n(R)^2`, defined as the `R`-linear span of all matrix products `x * y`
-with `x, y : Matrix (Fin n) (Fin n) R`. -/
+with `x, y : Matrix (Fin n) (Fin n) R` (`main.tex:34`). -/
 def matrixSquare (R : Type*) [CommRing R] (n : ℕ) :
     Submodule R (Matrix (Fin n) (Fin n) R) :=
   Submodule.span R {z : Matrix (Fin n) (Fin n) R | ∃ x y : Matrix (Fin n) (Fin n) R, x * y = z}
@@ -97,10 +97,10 @@ theorem jordanMul_mem_matrixSquare {R : Type*} [CommRing R] {n : ℕ}
     x * y + y * x ∈ matrixSquare R n :=
   mem_matrixSquare (x * y + y * x)
 
-/-- A matrix `A : Matrix (Fin n) (Fin n) R` is a **Jordan product determined point** if for every
-`R`-module `X : Type v` and every symmetric `R`-bilinear map `φ`, constancy of `φ x y` on pairs
-satisfying `x * y + y * x = A` is equivalent to `φ` factoring through `matrixSquare R n` via an
-`R`-linear map `T`. -/
+/-- A matrix `A : Matrix (Fin n) (Fin n) R` is a **Jordan product determined point**
+(`main.tex:18-20, 38`) if for every `R`-module `X : Type v` and every symmetric `R`-bilinear map
+`φ`, constancy of `φ x y` on pairs satisfying `x * y + y * x = A` is equivalent to `φ` factoring
+through `matrixSquare R n` via an `R`-linear map `T`. -/
 def IsJordanProductDeterminedPoint.{u, v} {R : Type u} [CommRing R] {n : ℕ}
     (A : Matrix (Fin n) (Fin n) R) : Prop :=
   ∀ (X : Type v) [AddCommGroup X] [Module R X]
@@ -232,9 +232,9 @@ end InvertibleHelpers
 
 section Lemma21
 
-/-- Over a commutative ring `R` with `2` invertible, a matrix `A` is a Jordan product
-determined point if and only if every symmetric `R`-bilinear map `φ` constant on pairs
-satisfying `x * y + y * x = A` vanishes on finite sums `∑ t, φ (x t) (y t)` whenever
+/-- Lemma 2.1 (`main.tex:46-48`): over a commutative ring `R` with `2` invertible, a matrix `A` is a
+Jordan product determined point if and only if every symmetric `R`-bilinear map `φ` constant on
+pairs satisfying `x * y + y * x = A` vanishes on finite sums `∑ t, φ (x t) (y t)` whenever
 `∑ t, (x t * y t + y t * x t) = 0`. -/
 theorem isJordanProductDeterminedPoint_iff_sum_jordanMul_eq_zero.{u, v} {R : Type u} [CommRing R]
     (h2 : IsUnit (2 : R)) {n : ℕ} (A : Matrix (Fin n) (Fin n) R) :
@@ -297,9 +297,9 @@ theorem isJordanProductDeterminedPoint_iff_sum_jordanMul_eq_zero.{u, v} {R : Typ
       congr 1
       exact Subtype.ext hxy
 
-/-- Over a commutative ring `R` with `6` invertible, a matrix `A` is a Jordan product
-determined point if and only if every symmetric `R`-bilinear map `φ` constant on pairs
-satisfying `x * y + y * x = A` vanishes on finite sums `∑ t, φ (x t) (y t)` whenever
+/-- Lemma 2.1 (`main.tex:46-48`): over a commutative ring `R` with `6` invertible, a matrix `A` is a
+Jordan product determined point if and only if every symmetric `R`-bilinear map `φ` constant on
+pairs satisfying `x * y + y * x = A` vanishes on finite sums `∑ t, φ (x t) (y t)` whenever
 `∑ t, (x t * y t + y t * x t) = 0`. -/
 theorem isJordanProductDeterminedPoint_iff_of_isUnit_six.{u, v} {R : Type u} [CommRing R]
     (h6 : IsUnit (6 : R)) {n : ℕ} (A : Matrix (Fin n) (Fin n) R) :

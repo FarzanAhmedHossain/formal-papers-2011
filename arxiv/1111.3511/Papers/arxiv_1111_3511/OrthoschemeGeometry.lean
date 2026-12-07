@@ -12,7 +12,7 @@ import Mathlib.Analysis.InnerProductSpace.GramMatrix
 # Spherical Orthoschemes, Coxeter Obstruction, Cross-Ratio, and Realization
 
 This module formalizes Section 6 of François Fillastre, *Polygons of the Lorentzian plane and
-spherical simplexes* (`arXiv:1111.3511v3`), under standard Lean axioms:
+spherical simplexes* (`arXiv:1111.3511v2`), under standard Lean axioms:
 
 1. **Dual extreme rays, unit vertices, and `n = 3` spherical triangles**: `orthoschemeDualRay`,
    `orthoschemeDualRayBasis`, dual-cone characterization of `closedSupportCone`,
@@ -53,7 +53,7 @@ spherical simplexes* (`arXiv:1111.3511v3`), under standard Lean axioms:
 
 ## Source correspondence
 
-- `polymink3b.tex` (`arXiv:1111.3511v3`), Section 6:
+- `polymink3b.tex` (`arXiv:1111.3511v2`), Section 6:
   - Lines 579–599 (`Spherical orthoschemes` and `n = 3` triangles): `orthoschemeDualRay`,
     `orthoschemeDualRayBasis`, `orthoschemeVertex`,
     `image_toEuclideanSpace_openOrthoscheme_eq_sphericalTriangle`.
@@ -70,10 +70,10 @@ spherical simplexes* (`arXiv:1111.3511v3`), under standard Lean axioms:
 
 ## Formalization notes
 
-- Section 6 (`n = 2` arc length, lines 592–593, `arXiv:1111.3511v3`): the printed numerator
+- Section 6 (`n = 2` arc length, lines 592–593, `arXiv:1111.3511v2`): the printed numerator
   `sinh φ₂` omits `sinh φ₁`; the true cosine is `(sinh φ₁ + sinh φ₂) / sinh (φ₁ + φ₂)`
   (`cos_sphericalDist_orthoschemeVertex_fin_two_ne_printed`).
-- Section 6 (sequential realization of `φ_k`, lines 629–635, `arXiv:1111.3511v3`): after fixing
+- Section 6 (sequential realization of `φ_k`, lines 629–635, `arXiv:1111.3511v2`): after fixing
   `(φ₁, φ₂, φ₃)` in Step 1, Step 2's equation for `φ₄` need not admit a positive solution on a
   valid `4`-facet acute spherical orthoscheme (`not_exists_sequential_step_four_one_fifth`); the
   global realization `exists_angles_linearIsometryEquiv_closedOrthoscheme` uses the monotone

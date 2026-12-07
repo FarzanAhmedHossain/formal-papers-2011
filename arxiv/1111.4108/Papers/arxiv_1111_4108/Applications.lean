@@ -11,10 +11,10 @@ module
 -/
 
 public import Papers.arxiv_1111_4108.Defs
-public import Papers.arxiv_1111_4108.DiagonalUnits
-public import Papers.arxiv_1111_4108.OffDiagonalUnits
 public import Mathlib.Algebra.Field.Rat
 
+import Papers.arxiv_1111_4108.DiagonalUnits
+import Papers.arxiv_1111_4108.OffDiagonalUnits
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.NormNum
 
@@ -67,6 +67,10 @@ Definition 3.1 / Corollary 3.2, all proved under standard Lean axioms.
   multiplicative, yet fails to be multiplicative (`transpose_jordanMultiplicative_not_mul`).
   `IsJordanAllMultiplicativePoint` and `isJordanAllMultiplicativePoint_single` formulate the
   sharp repaired statement into unital `R`-algebras `B` concluding global Jordan multiplicativity.
+* In `main.tex` lines 38 and 419-435, Definition 3.3 and Corollary 3.4 quantify over
+  `"$M_n(R)$-module $X$"` and form `φ S ∘ T + S ∘ φ T` as an `R`-bilinear map.
+  `IsJordanAllDerivablePoint` makes explicit the unital left and right `M_n(R)`-module actions
+  compatible with `R` (`IsScalarTower`), and cancels `2` at `S = I` via `smul_two_cancel`.
 -/
 
 public section
@@ -75,9 +79,9 @@ namespace Papers.arxiv_1111_4108
 
 section UnifiedMainTheorem
 
-/-- Over any commutative ring `R` with `6` invertible and `3 ≤ n`, every matrix unit
-`Matrix.single i j (1 : R)` is a Jordan product determined point in
-`Matrix (Fin n) (Fin n) R`. -/
+/-- Unified main result (`main.tex:20, 38, 48, 176`): over any commutative ring `R` with `6`
+invertible and `3 ≤ n`, every matrix unit `Matrix.single i j (1 : R)` is a Jordan product
+determined point in `Matrix (Fin n) (Fin n) R`. -/
 theorem isJordanProductDeterminedPoint_single.{u, v} {R : Type u} [CommRing R]
     (h6 : IsUnit (6 : R)) {n : ℕ} (hn : 3 ≤ n) (i j : Fin n) :
     IsJordanProductDeterminedPoint.{u, v} (Matrix.single i j (1 : R)) := by
@@ -90,9 +94,10 @@ end UnifiedMainTheorem
 
 section Section3Applications
 
-/-- A matrix `G : Matrix (Fin n) (Fin n) R` is a **Jordan all-multiplicative point** if for
-every unital `R`-algebra `B : Type v`, every `R`-linear map
-`φ : Matrix (Fin n) (Fin n) R →ₗ[R] B` with `φ 1 = 1` that preserves Jordan products equal to `G`
+/-- Definition 3.1 (`main.tex:38, 403`, sharp repaired statement): a matrix
+`G : Matrix (Fin n) (Fin n) R` is a **Jordan all-multiplicative point** if for every unital
+`R`-algebra `B : Type v`, every `R`-linear map `φ : Matrix (Fin n) (Fin n) R →ₗ[R] B` with
+`φ 1 = 1` that preserves Jordan products equal to `G`
 (`φ (S * T + T * S) = φ S * φ T + φ T * φ S` whenever `S * T + T * S = G`) is globally Jordan
 multiplicative on `Matrix (Fin n) (Fin n) R`. -/
 def IsJordanAllMultiplicativePoint.{u, v} {R : Type u} [CommRing R] {n : ℕ}
@@ -156,19 +161,19 @@ theorem isJordanAllMultiplicativePoint_of_isJordanProductDeterminedPoint.{u, v}
   simp only [Ψ, LinearMap.mk₂_apply] at hST
   rw [hphi_eq (S * T + T * S), ← hST]
 
-/-- Over a commutative ring `R` with `6` invertible and `3 ≤ n`, every matrix unit
-`Matrix.single i j (1 : R)` is a Jordan all-multiplicative point in
-`Matrix (Fin n) (Fin n) R`. -/
+/-- Corollary 3.2 (`main.tex:403-419`, sharp repaired statement): over a commutative ring `R`
+with `6` invertible and `3 ≤ n`, every matrix unit `Matrix.single i j (1 : R)` is a Jordan
+all-multiplicative point in `Matrix (Fin n) (Fin n) R`. -/
 theorem isJordanAllMultiplicativePoint_single.{u, v} {R : Type u} [CommRing R]
     (h6 : IsUnit (6 : R)) {n : ℕ} (hn : 3 ≤ n) (i j : Fin n) :
     IsJordanAllMultiplicativePoint.{u, v} (Matrix.single i j (1 : R)) :=
   isJordanAllMultiplicativePoint_of_isJordanProductDeterminedPoint
     (isUnit_two_of_isUnit_six h6) (isJordanProductDeterminedPoint_single h6 hn i j)
 
-/-- A matrix `H : Matrix (Fin n) (Fin n) R` is a **Jordan all-derivable point** if for every
-unital `Matrix (Fin n) (Fin n) R`-bimodule `X : Type v` compatible with `R`, every `R`-linear map
-`φ : Matrix (Fin n) (Fin n) R →ₗ[R] X` with `φ 1 = 0` that is Jordan derivable at `H` is a
-global Jordan derivation on `Matrix (Fin n) (Fin n) R`. -/
+/-- Definition 3.3 (`main.tex:38, 419`): a matrix `H : Matrix (Fin n) (Fin n) R` is a
+**Jordan all-derivable point** if for every unital `Matrix (Fin n) (Fin n) R`-bimodule `X : Type v`
+compatible with `R`, every `R`-linear map `φ : Matrix (Fin n) (Fin n) R →ₗ[R] X` with `φ 1 = 0`
+that is Jordan derivable at `H` is a global Jordan derivation on `Matrix (Fin n) (Fin n) R`. -/
 def IsJordanAllDerivablePoint.{u, v} {R : Type u} [CommRing R] {n : ℕ}
     (H : Matrix (Fin n) (Fin n) R) : Prop :=
   ∀ (X : Type v) [AddCommGroup X] [Module R X]
@@ -273,8 +278,9 @@ theorem isJordanAllDerivablePoint_of_isJordanProductDeterminedPoint.{u, v}
   simp only [Ψ, LinearMap.mk₂_apply] at hST
   rw [hphi_eq (S * T + T * S), ← hST]
 
-/-- Over a commutative ring `R` with `6` invertible and `3 ≤ n`, every matrix unit
-`Matrix.single i j (1 : R)` is a Jordan all-derivable point in `Matrix (Fin n) (Fin n) R`. -/
+/-- Corollary 3.4 (`main.tex:419-435`): over a commutative ring `R` with `6` invertible and
+`3 ≤ n`, every matrix unit `Matrix.single i j (1 : R)` is a Jordan all-derivable point in
+`Matrix (Fin n) (Fin n) R`. -/
 theorem isJordanAllDerivablePoint_single.{u, v} {R : Type u} [CommRing R]
     (h6 : IsUnit (6 : R)) {n : ℕ} (hn : 3 ≤ n) (i j : Fin n) :
     IsJordanAllDerivablePoint.{u, v} (Matrix.single i j (1 : R)) :=

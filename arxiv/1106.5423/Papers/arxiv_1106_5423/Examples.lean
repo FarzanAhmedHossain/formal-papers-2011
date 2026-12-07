@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Joe Neeman, "A law of large numbers for
-   weighted plurality", arXiv:1106.5423 (v1), https://arxiv.org/abs/1106.5423v1. Original paper
+   weighted plurality", arXiv:1106.5423 (v2), https://arxiv.org/abs/1106.5423v2. Original paper
    copyright (c) 2011 the author(s), licensed under CC BY 3.0
    (https://creativecommons.org/licenses/by/3.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/3.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ import TauCeti.Data.Nat.Choose.Central
 # Examples of Voter Effect for Weighted Plurality
 
 This module formalizes Example 2.5 (`plurality.tex:162-189`) from Joe Neeman, *A law of large
-numbers for weighted plurality* (`arXiv:1106.5423v1`), proved under standard Lean axioms
+numbers for weighted plurality* (`arXiv:1106.5423v2`), proved under standard Lean axioms
 (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Main declarations
@@ -45,7 +45,7 @@ numbers for weighted plurality* (`arXiv:1106.5423v1`), proved under standard Lea
 
 ## Source correspondence
 
-From `plurality.tex` (`arXiv:1106.5423v1`):
+From `plurality.tex` (`arXiv:1106.5423v2`):
 - Section 2.2, Example 2.5 (`plurality.tex:162-189`).
 -/
 

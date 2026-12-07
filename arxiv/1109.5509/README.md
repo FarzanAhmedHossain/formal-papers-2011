@@ -1,5 +1,7 @@
 # On Exponential Convergence of Gegenbauer Interpolation and Spectral Differentiation (`arXiv:1109.5509v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 This file records the four statement discrepancies identified in `ExpConv-arXiv-Sept2011.tex` (`arXiv:1109.5509v1`, 26 September 2011) during formalization under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), together with compiling counterexamples and amended statements. Minor tacit non-degeneracy hypotheses (such as `0 < x` and `x ∉ ℤ` at Gamma poles in `(2.9)–(2.10)`, `1 ≤ n` in Theorems 4.1–4.3, `λ ≠ 1` in `(3.26)`, real-valuedness on `[-1, 1]`, and the paper's standing `λ ≠ 0` hypothesis from Section 2) are incorporated directly in the corresponding theorems without separate listing.

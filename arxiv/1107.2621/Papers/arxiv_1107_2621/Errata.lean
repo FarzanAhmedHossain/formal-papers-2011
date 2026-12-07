@@ -16,11 +16,11 @@ public import Papers.arxiv_1107_2621.TightIdeals
 import PaperLib.RingTheory.GradedResolution.HomogeneousDepth
 
 /-!
-# Statement Discrepancies, Counterexamples, and Sharp Repairs for arXiv:1107.2621v1
+# Statement Discrepancies, Counterexamples, and Sharp Repairs for arXiv:1107.2621v3
 
 Formal counterexamples on genuine polynomial ideals and interval partitions together with sharp
 repairs for the four statement discrepancies in `main.tex`
-(`arXiv:1107.2621v1`).
+(`arXiv:1107.2621v3`).
 
 ## Main declarations
 
@@ -47,7 +47,7 @@ repairs for the four statement discrepancies in `main.tex`
 
 ## Source correspondence
 
-Cites `main.tex` (`arXiv:1107.2621v2`):
+Cites `main.tex` (`arXiv:1107.2621v3`):
 
 - Line 234 (Proposition 1, Case 1 at $d = 1$):
   `Papers.arxiv_1107_2621.erratum1_prop1_d1_colon_ideal_counterexample`.

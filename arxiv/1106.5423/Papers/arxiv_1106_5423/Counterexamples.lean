@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Joe Neeman, "A law of large numbers for
-   weighted plurality", arXiv:1106.5423 (v1), https://arxiv.org/abs/1106.5423v1. Original paper
+   weighted plurality", arXiv:1106.5423 (v2), https://arxiv.org/abs/1106.5423v2. Original paper
    copyright (c) 2011 the author(s), licensed under CC BY 3.0
    (https://creativecommons.org/licenses/by/3.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/3.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ import Mathlib.Data.Fin.VecNotation
 # Counterexamples for Formalization Notes
 
 Concrete counterexamples on genuine probability carriers witnessing the source discrepancies in
-Joe Neeman, *A law of large numbers for weighted plurality* (`arXiv:1106.5423v1`), proved under
+Joe Neeman, *A law of large numbers for weighted plurality* (`arXiv:1106.5423v2`), proved under
 standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Main declarations
@@ -44,7 +44,7 @@ standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Source correspondence
 
-From `plurality.tex` (`arXiv:1106.5423v1`):
+From `plurality.tex` (`arXiv:1106.5423v2`):
 - Section 2.2 covariance inequality (`plurality.tex:155, 159, 274`), Example 2.5 unanimous effect
   (`plurality.tex:172`), Theorem 2.6(a) (`plurality.tex:196-205, 282`), Theorem 2.6(b)
   (`plurality.tex:207`), Proposition 2.7 (`plurality.tex:308-312`).

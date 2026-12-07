@@ -14,7 +14,7 @@ import Mathlib.Topology.Order.MonotoneConvergence
 This module develops the algebraic, matrix-theoretic, and Euclidean foundations of the coarea
 quadratic and bilinear forms on the support-vector parameter space `Fin n → ℝ` of `t`-convex
 polygons in the Lorentzian plane, following François Fillastre,
-*Polygons of the Lorentzian plane and spherical simplexes* (`arXiv:1111.3511v3`):
+*Polygons of the Lorentzian plane and spherical simplexes* (`arXiv:1111.3511v2`):
 
 1. **Cyclic shifts & formal edge lengths**: `cyclicPrev`, `cyclicNext`,
    `formalEdgeLength`, `formalEdgeLengthLM`,
@@ -70,7 +70,7 @@ polygons in the Lorentzian plane, following François Fillastre,
 
 ## Source correspondence
 
-- `polymink3b.tex` (`arXiv:1111.3511v3`), Sections 4–7:
+- `polymink3b.tex` (`arXiv:1111.3511v2`), Sections 4–7:
   - Sections 4–5 (`\label{sec:coarea}`, Eq. `\label{li}`): `cyclicPrev`, `cyclicNext`,
     `formalEdgeLength`, `formalEdgeLengthLM`, `formalEdgeLength_fin_one`,
     `formalEdgeLength_const_pos`, `pos_of_forall_formalEdgeLength_pos`.
@@ -83,11 +83,11 @@ polygons in the Lorentzian plane, following François Fillastre,
 
 ## Formalization notes
 
-- Section 5, Equation (5) (`\label{li}`, lines 529–530, `arXiv:1111.3511v3`): the display prints an
+- Section 5, Equation (5) (`\label{li}`, lines 529–530, `arXiv:1111.3511v2`): the display prints an
   extra `h_i` before the second quotient, making `printedFormalEdgeLength` inhomogeneous and
   distinct from `formalEdgeLength` (`printedFormalEdgeLength_ne_formalEdgeLength`,
   `printedFormalEdgeLength_two_smul_ne`).
-- Section 5, Equation (6) (`\label{eq: mui}`, lines 543–551, `arXiv:1111.3511v3`): for `n = 2`
+- Section 5, Equation (6) (`\label{eq: mui}`, lines 543–551, `arXiv:1111.3511v2`): for `n = 2`
   (within line 537's scope `n ≥ 2`), `k - 1` and `k + 1` coincide modulo `2`, so the off-diagonal
   entry is `-(1 / (2 sinh φ_0) + 1 / (2 sinh φ_1))` (`coareaMatrix_fin_two_zero_one`,
   `coareaMatrix_fin_two_ne_printed`), while the separate-branch display holds for `3 ≤ n`.
@@ -244,7 +244,7 @@ theorem formalEdgeLength_const_pos {n : ℕ} {φ : Fin n → ℝ} (hφ : ∀ j, 
     exact mul_pos hc (cosh_sub_one_div_sinh_pos (hφ j))
   exact add_pos (hterm (cyclicPrev i)) (hterm i)
 
-/-- The verbatim printed edge-length formula from Equation (5) of `arXiv:1111.3511v3`, containing an
+/-- The verbatim printed edge-length formula from Equation (5) of `arXiv:1111.3511v2`, containing an
 extraneous factor of `h i` before the second quotient. -/
 def printedFormalEdgeLength {n : ℕ} (φ : Fin n → ℝ) (i : Fin n) (h : Fin n → ℝ) : ℝ :=
   (h i * Real.cosh (φ (cyclicPrev i)) - h (cyclicPrev i)) / Real.sinh (φ (cyclicPrev i)) +

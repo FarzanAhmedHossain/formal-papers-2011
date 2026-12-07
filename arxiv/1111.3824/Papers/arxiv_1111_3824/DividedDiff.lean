@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Marek Eliáš, Jiří Matoušek, "Higher-order
-   Erdős–Szekeres theorems", arXiv:1111.3824 (v2), https://arxiv.org/abs/1111.3824. Original
+   Erdős–Szekeres theorems", arXiv:1111.3824 (v3), https://arxiv.org/abs/1111.3824. Original
    paper copyright (c) 2011–2012 the author(s), licensed under CC BY 3.0
    (https://creativecommons.org/licenses/by/3.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/3.0/legalcode). Modifications: mathematical
@@ -24,7 +24,7 @@ import Mathlib.Tactic.Ring
 # Divided Differences, Interpolation Signs, Transitivity, and Rote's Example
 
 Formalizes Section 2 of Marek Eliáš and Jiří Matoušek, *Higher-order Erdős–Szekeres theorems*
-(`arXiv:1111.3824v2`, lines 700–911):
+(`arXiv:1111.3824v3`, lines 700–911):
 
 - Lemma 2.1: `cauchy_dividedDiff` (Cauchy's mean-value theorem for divided differences).
 - Lemma 2.2: `newtonPoly`, `newtonPoly_eq_lagrange_interpolate`, `newtonPoly_unique`,

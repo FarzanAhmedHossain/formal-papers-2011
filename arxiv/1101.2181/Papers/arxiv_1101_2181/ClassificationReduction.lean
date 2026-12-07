@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Le Anh Vu, Ha Van Hieu, Tran Thi Hieu
    Nghia, "Classification of 5-Dimensional MD-Algebras Having Non-Commutative Derived Ideals",
-   arXiv:1101.2181 (v1), https://arxiv.org/abs/1101.2181. Original paper copyright (c) 2011 the
+   arXiv:1101.2181 (v2), https://arxiv.org/abs/1101.2181. Original paper copyright (c) 2011 the
    author(s), licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided
    without warranties (see Sections 5-6 of https://creativecommons.org/licenses/by/3.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -17,7 +17,7 @@ public import Papers.arxiv_1101_2181.ClassificationLemmas
 
 Formalization of the first half of the proof of Theorem 2.2.1 (Subsection 2.2) from Le Anh Vu,
 Ha Van Hieu, and Tran Thi Hieu Nghia, *Classification of 5-Dimensional MD-Algebras Having
-Non-Commutative Derived Ideals*, `arXiv:1101.2181v1` (`https://arxiv.org/abs/1101.2181`). All
+Non-Commutative Derived Ideals*, `arXiv:1101.2181v2` (`https://arxiv.org/abs/1101.2181`). All
 proofs use standard Lean axioms.
 
 ## Source correspondence

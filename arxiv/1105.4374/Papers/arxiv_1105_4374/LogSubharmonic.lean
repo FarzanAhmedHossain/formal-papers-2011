@@ -8,7 +8,7 @@ module
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Marijan Marković,
 "A Sharp inequality for holomorphic functions on the polydisc",
-arXiv:1105.4374v1, https://arxiv.org/abs/1105.4374v1. Original paper
+arXiv:1105.4374v3, https://arxiv.org/abs/1105.4374v3. Original paper
 copyright (c) 2011 Marijan Marković, licensed under CC BY 3.0
 (https://creativecommons.org/licenses/by/3.0/), provided without warranties
 (see Sections 5-6 of https://creativecommons.org/licenses/by/3.0/legalcode).

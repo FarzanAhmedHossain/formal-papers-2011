@@ -8,7 +8,7 @@ module
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Marijan Marković,
 "A Sharp inequality for holomorphic functions on the polydisc",
-arXiv:1105.4374v1, https://arxiv.org/abs/1105.4374v1. Original paper
+arXiv:1105.4374v3, https://arxiv.org/abs/1105.4374v3. Original paper
 copyright (c) 2011 Marijan Marković, licensed under CC BY 3.0
 (https://creativecommons.org/licenses/by/3.0/), provided without warranties
 (see Sections 5-6 of https://creativecommons.org/licenses/by/3.0/legalcode).
@@ -28,7 +28,7 @@ import TauCeti.Analysis.Complex.Conformal.UnitDisc.Automorphism.Classification
 
 Completes Theorem 2.7 (`main.tex`, lines 831–845) and the
 Mateljević–Pavlović specialization (Eq. (1.4), lines 453–460 and 842–844) from Marković's
-`arXiv:1105.4374v1`:
+`arXiv:1105.4374v3`:
 
 1. **Scalar Equality Characterization in Theorem 2.7 (`main.tex:831-840`)**:
    - Bremermann reproducing-kernel form $f_j = C_j K_{\Omega^n}^{2 / p_j}(\cdot, \zeta)$

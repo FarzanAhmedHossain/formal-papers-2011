@@ -149,22 +149,24 @@ theorem otLogPotential_eq_neg_sum {K : Type*} [Field K] [NumberField K] (z : OTU
     Real.log_prod fun w _ ↦ (inv_pos.mpr (z.im_pos w)).ne']
   simp_rw [Real.log_inv, Finset.sum_neg_distrib]
 
-/-- Under the action of `g : OTGroup K U`, `otLogPotential` shifts by a constant depending only on
-`g`. -/
+/-- Under the action of `g : OTActionGroup K U σ`, `otLogPotential` shifts by a constant depending
+only on `g` (Section 2.1, `main.tex:252-255`). -/
 theorem otLogPotential_smul {K : Type*} [Field K] [NumberField K] {U : Subgroup (𝓞 K)ˣ}
+    {σ : ComplexEmbeddingChoice K}
     [hU : Fact (U ≤ NumberField.totallyPositiveIntegerUnits)]
-    (g : OTGroup K U) (z : OTUniversalCover K) :
+    (g : OTActionGroup K U σ) (z : OTUniversalCover K) :
     otLogPotential K (g • z) =
-      otLogPotential K z - ∑ w : RealPlace K, Real.log (realEmbed w ((g.unit : (𝓞 K)ˣ) : K)) := by
+      otLogPotential K z -
+        ∑ w : RealPlace K, Real.log (realEmbed w ((g.val.unit : (𝓞 K)ˣ) : K)) := by
   rw [otLogPotential_eq_neg_sum, otLogPotential_eq_neg_sum]
   have hterm : ∀ w : RealPlace K,
       Real.log ((g • z).1.1 w).im =
-        Real.log (realEmbed w ((g.unit : (𝓞 K)ˣ) : K)) + Real.log (z.1.1 w).im := by
+        Real.log (realEmbed w ((g.val.unit : (𝓞 K)ˣ) : K)) + Real.log (z.1.1 w).im := by
     intro w
-    have hu_pos : 0 < realEmbed w ((g.unit : (𝓞 K)ˣ) : K) :=
+    have hu_pos : 0 < realEmbed w ((g.val.unit : (𝓞 K)ˣ) : K) :=
       (NumberField.isTotallyPositive_iff.mp
-        (NumberField.mem_totallyPositiveIntegerUnits.mp (hU.out g.unit.2))) w.1 w.2
-    have him : ((g • z).1.1 w).im = realEmbed w ((g.unit : (𝓞 K)ˣ) : K) * (z.1.1 w).im := by
+        (NumberField.mem_totallyPositiveIntegerUnits.mp (hU.out g.val.unit.2))) w.1 w.2
+    have him : ((g • z).1.1 w).im = realEmbed w ((g.val.unit : (𝓞 K)ˣ) : K) * (z.1.1 w).im := by
       simp only [coe_smul, ambientSMul_apply, realEmbedℂ_apply, Complex.add_im, Complex.ofReal_im,
         add_zero, Complex.mul_im, zero_mul, Complex.ofReal_re]
     rw [him, Real.log_mul hu_pos.ne' (z.im_pos w).ne']
@@ -175,18 +177,19 @@ end Potentials
 
 section TildeForms
 
-/-- The smooth real `1`-form `(1/2) d^c log φ` on `OTUniversalCover K`. -/
+/-- The smooth real `1`-form `(1/2) d^c log φ` on `OTUniversalCover K`, using the twisted
+differential `d^c = I⁻¹ d I` (Definition 2.3, `main.tex:261-263`). -/
 noncomputable def otTildeHalfDC (K : Type*) [Field K] [NumberField K] :
     SmoothForm 𝓘(ℝ, OTAmbientSpace K) (OTUniversalCover K) ℝ 1 :=
   realHalfDC (OTAmbientSpace K) (otLogPotential K)
 
 /-- The smooth real `(1, 1)`-form `ω̃ = i ∂ ∂bar log φ = (1/2) d d^c log φ` on
-`OTUniversalCover K`. -/
+`OTUniversalCover K` (Section 2.1, `main.tex:246, 263`). -/
 noncomputable def otTildeForm (K : Type*) [Field K] [NumberField K] :
     SmoothTwoForm 𝓘(ℝ, OTAmbientSpace K) (OTUniversalCover K) :=
   realIDelDelBar (OTAmbientSpace K) (otLogPotential K)
 
-/-- Exactness `d otTildeHalfDC = otTildeForm`. -/
+/-- Exactness `d otTildeHalfDC = otTildeForm` (`main.tex:263`). -/
 theorem mextDerivₗ_otTildeHalfDC {K : Type*} [Field K] [NumberField K] :
     mextDerivₗ 𝓘(ℝ, OTAmbientSpace K) 1 (otTildeHalfDC K) = otTildeForm K :=
   (realIDelDelBar_def (otLogPotential K)).symm
@@ -200,7 +203,8 @@ theorem otTildeForm_mem_exactForms {K : Type*} [Field K] [NumberField K] :
 theorem isClosed_otTildeForm {K : Type*} [Field K] [NumberField K] : (otTildeForm K).IsClosed :=
   isClosed_realIDelDelBar (otLogPotential K)
 
-/-- `otTildeForm` is a real `(1, 1)`-form. -/
+/-- `otTildeForm` is a real `(1, 1)`-form (Definition 2.1, `main.tex:230-231`, repaired per
+`README.md#formalization-notes`). -/
 theorem isRealOneOne_otTildeForm {K : Type*} [Field K] [NumberField K] :
     (otTildeForm K).IsRealOneOne (OTAmbientSpace K) :=
   SmoothTwoForm.isRealOneOne_realIDelDelBar (otLogPotential K)
@@ -357,7 +361,8 @@ theorem otTildeForm_eval₂ {K : Type*} [Field K] [NumberField K] (z : OTUnivers
   refine Finset.sum_congr rfl fun r _ ↦ ?_
   ring
 
-/-- `otTildeForm K` is a semipositive `(1, 1)`-form on `OTUniversalCover K`. -/
+/-- `otTildeForm K` is a semipositive `(1, 1)`-form on `OTUniversalCover K` (Definition 2.2,
+`main.tex:233-234, 246`). -/
 theorem isSemipositive_otTildeForm {K : Type*} [Field K] [NumberField K] :
     (otTildeForm K).IsSemipositive (OTAmbientSpace K) := by
   rw [SmoothTwoForm.isSemipositive_iff]
@@ -450,15 +455,16 @@ end TildeForms
 
 section InvarianceAndDescent
 
-/-- Left translation by `g : OTGroup K U` preserves `otTildeHalfDC K` (since `log φ` shifts by a
-constant). -/
+/-- Left translation by `g : OTActionGroup K U σ` preserves `otTildeHalfDC K` (since `log φ`
+shifts by a constant; Section 2.1, `main.tex:252-255, 263`). -/
 theorem mpullback_otTildeHalfDC_smul {K : Type*} [Field K] [NumberField K] {U : Subgroup (𝓞 K)ˣ}
-    [hU : Fact (U ≤ NumberField.totallyPositiveIntegerUnits)] (g : OTGroup K U) :
+    {σ : ComplexEmbeddingChoice K}
+    [hU : Fact (U ≤ NumberField.totallyPositiveIntegerUnits)] (g : OTActionGroup K U σ) :
     SmoothForm.mpullback (g • · : OTUniversalCover K → OTUniversalCover K)
       (contMDiff_const_smul g) (otTildeHalfDC K) = otTildeHalfDC K := by
   let φ : C^∞⟮𝓘(ℝ, OTAmbientSpace K), OTUniversalCover K; 𝓘(ℝ, ℝ), ℝ⟯ :=
     otLogPotential K
-  let c : ℝ := -∑ w : RealPlace K, Real.log (realEmbed w ((g.unit : (𝓞 K)ˣ) : K))
+  let c : ℝ := -∑ w : RealPlace K, Real.log (realEmbed w ((g.val.unit : (𝓞 K)ˣ) : K))
   ext z v
   have hv : v = ![v 0] := (FinVec.etaExpand_eq v).symm
   rw [hv, SmoothForm.coe_mpullback, mpullback_apply]
@@ -506,193 +512,216 @@ theorem mpullback_otTildeHalfDC_smul {K : Type*} [Field K] [NumberField K] {U : 
     rw [mvfderiv_add hd1 hd2, mvfderiv_const, add_zero]
   rw [hψ_deriv]
 
-/-- Left translation by `g : OTGroup K U` preserves `otTildeForm K`. -/
+/-- Left translation by `g : OTActionGroup K U σ` preserves `otTildeForm K`
+(Section 2.1, `main.tex:255-257`). -/
 theorem mpullback_otTildeForm_smul {K : Type*} [Field K] [NumberField K] {U : Subgroup (𝓞 K)ˣ}
-    [Fact (U ≤ NumberField.totallyPositiveIntegerUnits)] (g : OTGroup K U) :
+    {σ : ComplexEmbeddingChoice K}
+    [Fact (U ≤ NumberField.totallyPositiveIntegerUnits)] (g : OTActionGroup K U σ) :
     SmoothForm.mpullback (g • · : OTUniversalCover K → OTUniversalCover K)
       (contMDiff_const_smul g) (otTildeForm K) = otTildeForm K := by
   rw [← mextDerivₗ_otTildeHalfDC, ← SmoothForm.mextDerivₗ_mpullback,
     mpullback_otTildeHalfDC_smul g]
 
-/-- The descended smooth real `1`-form `η` on `OeljeklausTomaManifold K U` with
-`quotientProj^* η = otTildeHalfDC K`. -/
+/-- The descended smooth real `1`-form `η` on `OeljeklausTomaManifold K U σ` with
+`quotientProj^* η = otTildeHalfDC K` (Definition 2.3, `main.tex:261-263`). -/
 noncomputable def otHalfDC (K : Type*) [Field K] [NumberField K] (U : Subgroup (𝓞 K)ˣ)
+    (σ : ComplexEmbeddingChoice K)
     [Fact (0 < NumberField.InfinitePlace.nrRealPlaces K)]
     [Fact (NumberField.IsAdmissibleSubgroup K U)] :
-    SmoothForm 𝓘(ℝ, OTAmbientSpace K) (OeljeklausTomaManifold K U) ℝ 1 :=
+    SmoothForm 𝓘(ℝ, OTAmbientSpace K) (OeljeklausTomaManifold K U σ) ℝ 1 :=
   SmoothForm.descend (otTildeHalfDC K) mpullback_otTildeHalfDC_smul
 
-/-- The descended smooth real `(1, 1)`-form `ω` on `OeljeklausTomaManifold K U` with
-`quotientProj^* ω = otTildeForm K`. -/
+/-- The descended smooth real `(1, 1)`-form `ω` on `OeljeklausTomaManifold K U σ` with
+`quotientProj^* ω = otTildeForm K` (Section 2.1, `main.tex:257`). -/
 noncomputable def otForm (K : Type*) [Field K] [NumberField K] (U : Subgroup (𝓞 K)ˣ)
+    (σ : ComplexEmbeddingChoice K)
     [Fact (0 < NumberField.InfinitePlace.nrRealPlaces K)]
     [Fact (NumberField.IsAdmissibleSubgroup K U)] :
-    SmoothTwoForm 𝓘(ℝ, OTAmbientSpace K) (OeljeklausTomaManifold K U) :=
+    SmoothTwoForm 𝓘(ℝ, OTAmbientSpace K) (OeljeklausTomaManifold K U σ) :=
   SmoothForm.descend (otTildeForm K) mpullback_otTildeForm_smul
 
-/-- Pullback of `otHalfDC K U` along `quotientProj` equals `otTildeHalfDC K`. -/
+/-- Pullback of `otHalfDC K U σ` along `quotientProj` equals `otTildeHalfDC K`. -/
 @[simp]
 theorem mpullback_quotientProj_otHalfDC {K : Type*} [Field K] [NumberField K]
-    {U : Subgroup (𝓞 K)ˣ}
+    {U : Subgroup (𝓞 K)ˣ} {σ : ComplexEmbeddingChoice K}
     [Fact (0 < NumberField.InfinitePlace.nrRealPlaces K)]
     [Fact (NumberField.IsAdmissibleSubgroup K U)] :
-    SmoothForm.mpullback (quotientProj (K := K) (U := U))
-        (isLocalDiffeomorph_real_quotientProj (K := K) (U := U)).contMDiff
-        (otHalfDC K U) =
+    SmoothForm.mpullback (quotientProj (K := K) (U := U) (σ := σ))
+        (isLocalDiffeomorph_real_quotientProj (K := K) (U := U) (σ := σ)).contMDiff
+        (otHalfDC K U σ) =
       otTildeHalfDC K :=
   SmoothForm.mpullback_quotientMk_descend
 
-/-- Pullback of `otForm K U` along `quotientProj` equals `otTildeForm K`. -/
+/-- Pullback of `otForm K U σ` along `quotientProj` equals `otTildeForm K`. -/
 @[simp]
 theorem mpullback_quotientProj_otForm {K : Type*} [Field K] [NumberField K]
-    {U : Subgroup (𝓞 K)ˣ}
+    {U : Subgroup (𝓞 K)ˣ} {σ : ComplexEmbeddingChoice K}
     [Fact (0 < NumberField.InfinitePlace.nrRealPlaces K)]
     [Fact (NumberField.IsAdmissibleSubgroup K U)] :
-    SmoothForm.mpullback (quotientProj (K := K) (U := U))
-        (isLocalDiffeomorph_real_quotientProj (K := K) (U := U)).contMDiff
-        (otForm K U) =
+    SmoothForm.mpullback (quotientProj (K := K) (U := U) (σ := σ))
+        (isLocalDiffeomorph_real_quotientProj (K := K) (U := U) (σ := σ)).contMDiff
+        (otForm K U σ) =
       otTildeForm K :=
   SmoothForm.mpullback_quotientMk_descend
 
-/-- Exactness `mextDerivₗ 𝓘(ℝ, OTAmbientSpace K) 1 (otHalfDC K U) = otForm K U`. -/
+/-- Exactness `mextDerivₗ 𝓘(ℝ, OTAmbientSpace K) 1 (otHalfDC K U σ) = otForm K U σ`
+(`main.tex:263`). -/
 theorem mextDerivₗ_otHalfDC {K : Type*} [Field K] [NumberField K] {U : Subgroup (𝓞 K)ˣ}
+    {σ : ComplexEmbeddingChoice K}
     [Fact (0 < NumberField.InfinitePlace.nrRealPlaces K)]
     [Fact (NumberField.IsAdmissibleSubgroup K U)] :
-    mextDerivₗ 𝓘(ℝ, OTAmbientSpace K) 1 (otHalfDC K U) = otForm K U := by
+    mextDerivₗ 𝓘(ℝ, OTAmbientSpace K) 1 (otHalfDC K U σ) = otForm K U σ := by
   rw [otForm, SmoothForm.eq_descend_iff, ← SmoothForm.mextDerivₗ_mpullback]
   have hpb :
-      SmoothForm.mpullback (Quotient.mk (MulAction.orbitRel (OTGroup K U) (OTUniversalCover K)))
-          TauCeti.isLocalDiffeomorph_quotientMk.contMDiff (otHalfDC K U) =
+      SmoothForm.mpullback
+          (Quotient.mk (MulAction.orbitRel (OTActionGroup K U σ) (OTUniversalCover K)))
+          TauCeti.isLocalDiffeomorph_quotientMk.contMDiff (otHalfDC K U σ) =
         otTildeHalfDC K :=
-    mpullback_quotientProj_otHalfDC (K := K) (U := U)
+    mpullback_quotientProj_otHalfDC (K := K) (U := U) (σ := σ)
   rw [hpb, mextDerivₗ_otTildeHalfDC]
 
-/-- `otForm K U` lies in `exactForms` on `OeljeklausTomaManifold K U`. -/
+/-- `otForm K U σ` lies in `exactForms` on `OeljeklausTomaManifold K U σ` (`main.tex:263`). -/
 theorem otForm_mem_exactForms {K : Type*} [Field K] [NumberField K] {U : Subgroup (𝓞 K)ˣ}
+    {σ : ComplexEmbeddingChoice K}
     [Fact (0 < NumberField.InfinitePlace.nrRealPlaces K)]
     [Fact (NumberField.IsAdmissibleSubgroup K U)] :
-    otForm K U ∈ exactForms 𝓘(ℝ, OTAmbientSpace K) (OeljeklausTomaManifold K U) 2 := by
+    otForm K U σ ∈ exactForms 𝓘(ℝ, OTAmbientSpace K) (OeljeklausTomaManifold K U σ) 2 := by
   rw [exactForms_succ, LinearMap.mem_range]
-  exact ⟨otHalfDC K U, mextDerivₗ_otHalfDC⟩
+  exact ⟨otHalfDC K U σ, mextDerivₗ_otHalfDC⟩
 
-/-- `otForm K U` is `d`-closed on `OeljeklausTomaManifold K U`. -/
+/-- `otForm K U σ` is `d`-closed on `OeljeklausTomaManifold K U σ`. -/
 theorem isClosed_otForm {K : Type*} [Field K] [NumberField K] {U : Subgroup (𝓞 K)ˣ}
+    {σ : ComplexEmbeddingChoice K}
     [Fact (0 < NumberField.InfinitePlace.nrRealPlaces K)]
     [Fact (NumberField.IsAdmissibleSubgroup K U)] :
-    (otForm K U).IsClosed := by
+    (otForm K U σ).IsClosed := by
   rw [otForm, SmoothForm.isClosed_descend_iff]
   exact isClosed_otTildeForm
 
-/-- `otForm K U` is a real `(1, 1)`-form on `OeljeklausTomaManifold K U`. -/
+/-- `otForm K U σ` is a real `(1, 1)`-form on `OeljeklausTomaManifold K U σ` (Definition 2.1,
+`main.tex:230-231, 257`, repaired per `README.md#formalization-notes`). -/
 theorem isRealOneOne_otForm {K : Type*} [Field K] [NumberField K] {U : Subgroup (𝓞 K)ˣ}
+    {σ : ComplexEmbeddingChoice K}
     [Fact (0 < NumberField.InfinitePlace.nrRealPlaces K)]
     [Fact (NumberField.IsAdmissibleSubgroup K U)] :
-    (otForm K U).IsRealOneOne (OTAmbientSpace K) := by
+    (otForm K U σ).IsRealOneOne (OTAmbientSpace K) := by
   rw [SmoothTwoForm.isRealOneOne_def, SmoothTwoForm.invariant_iff]
   intro y v w
-  obtain ⟨z, rfl⟩ := quotientProj_surjective (K := K) (U := U) y
-  have hlocR := isLocalDiffeomorph_real_quotientProj (K := K) (U := U)
+  obtain ⟨z, rfl⟩ := quotientProj_surjective (K := K) (U := U) (σ := σ) y
+  have hlocR := isLocalDiffeomorph_real_quotientProj (K := K) (U := U) (σ := σ)
   have hinv := hlocR.isInvertible_mfderiv (by simp) z
   obtain ⟨v₀, rfl⟩ := hinv.surjective v
   obtain ⟨w₀, rfl⟩ := hinv.surjective w
-  have hq_hol := contMDiff_quotientProj (K := K) (U := U)
+  have hq_hol := contMDiff_quotientProj (K := K) (U := U) (σ := σ)
   have hJ := (isPseudoholomorphic_iff.mp
     (isPseudoholomorphic_ofComplexManifold_iff.mpr (hq_hol.mdifferentiable (by simp))) z)
   rw [← hJ.mfderiv_apply_commute v₀, ← hJ.mfderiv_apply_commute w₀]
-  have hpb1 := SmoothForm.eval₂_mpullback (quotientProj (K := K) (U := U)) hlocR.contMDiff
-    (otForm K U) z (SmoothAlmostComplexStructure.ofComplexManifold
+  have hpb1 := SmoothForm.eval₂_mpullback (quotientProj (K := K) (U := U) (σ := σ))
+    hlocR.contMDiff (otForm K U σ) z
+    (SmoothAlmostComplexStructure.ofComplexManifold
       (OTAmbientSpace K) (OTUniversalCover K) z v₀)
     (SmoothAlmostComplexStructure.ofComplexManifold
       (OTAmbientSpace K) (OTUniversalCover K) z w₀)
-  have hpb2 := SmoothForm.eval₂_mpullback (quotientProj (K := K) (U := U)) hlocR.contMDiff
-    (otForm K U) z v₀ w₀
+  have hpb2 := SmoothForm.eval₂_mpullback (quotientProj (K := K) (U := U) (σ := σ))
+    hlocR.contMDiff (otForm K U σ) z v₀ w₀
   rw [mpullback_quotientProj_otForm] at hpb1 hpb2
   rw [← hpb1, ← hpb2]
   exact SmoothTwoForm.invariant_iff.mp (SmoothTwoForm.isRealOneOne_iff.mp isRealOneOne_otTildeForm)
     z v₀ w₀
 
-/-- `otForm K U` is a semipositive `(1, 1)`-form on `OeljeklausTomaManifold K U`. -/
+/-- `otForm K U σ` is a semipositive `(1, 1)`-form on `OeljeklausTomaManifold K U σ`
+(Definition 2.2, `main.tex:233-234, 257`). -/
 theorem isSemipositive_otForm {K : Type*} [Field K] [NumberField K] {U : Subgroup (𝓞 K)ˣ}
+    {σ : ComplexEmbeddingChoice K}
     [Fact (0 < NumberField.InfinitePlace.nrRealPlaces K)]
     [Fact (NumberField.IsAdmissibleSubgroup K U)] :
-    (otForm K U).IsSemipositive (OTAmbientSpace K) := by
+    (otForm K U σ).IsSemipositive (OTAmbientSpace K) := by
   rw [SmoothTwoForm.isSemipositive_iff]
   refine ⟨SmoothTwoForm.isRealOneOne_iff.mp isRealOneOne_otForm, fun y v ↦ ?_⟩
-  obtain ⟨z, rfl⟩ := quotientProj_surjective (K := K) (U := U) y
-  have hlocR := isLocalDiffeomorph_real_quotientProj (K := K) (U := U)
+  obtain ⟨z, rfl⟩ := quotientProj_surjective (K := K) (U := U) (σ := σ) y
+  have hlocR := isLocalDiffeomorph_real_quotientProj (K := K) (U := U) (σ := σ)
   obtain ⟨v₀, rfl⟩ := (hlocR.isInvertible_mfderiv (by simp) z).surjective v
-  have hq_hol := contMDiff_quotientProj (K := K) (U := U)
+  have hq_hol := contMDiff_quotientProj (K := K) (U := U) (σ := σ)
   have hJ := (isPseudoholomorphic_iff.mp
     (isPseudoholomorphic_ofComplexManifold_iff.mpr (hq_hol.mdifferentiable (by simp))) z)
   rw [← hJ.mfderiv_apply_commute v₀]
-  have hpb := SmoothForm.eval₂_mpullback (quotientProj (K := K) (U := U)) hlocR.contMDiff
-    (otForm K U) z v₀ (SmoothAlmostComplexStructure.ofComplexManifold
+  have hpb := SmoothForm.eval₂_mpullback (quotientProj (K := K) (U := U) (σ := σ))
+    hlocR.contMDiff (otForm K U σ) z v₀
+    (SmoothAlmostComplexStructure.ofComplexManifold
       (OTAmbientSpace K) (OTUniversalCover K) z v₀)
   rw [mpullback_quotientProj_otForm] at hpb
   rw [← hpb]
   exact isSemipositive_otTildeForm.eval₂_nonneg z v₀
 
 /-- Under the tangent map of `quotientProj`, a tangent vector `v₀` at `z` maps into
-`ker (otForm K U)_(quotientProj z)` iff `v₀` lies in `ker (otTildeForm K)_z`. -/
+`ker (otForm K U σ)_(quotientProj z)` iff `v₀` lies in `ker (otTildeForm K)_z`. -/
 theorem mfderiv_quotientProj_mem_ker_otForm_iff {K : Type*} [Field K] [NumberField K]
-    {U : Subgroup (𝓞 K)ˣ}
+    {U : Subgroup (𝓞 K)ˣ} {σ : ComplexEmbeddingChoice K}
     [Fact (0 < NumberField.InfinitePlace.nrRealPlaces K)]
     [Fact (NumberField.IsAdmissibleSubgroup K U)]
     (z : OTUniversalCover K) (v₀ : TangentSpace 𝓘(ℝ, OTAmbientSpace K) z) :
     mfderiv 𝓘(ℝ, OTAmbientSpace K) 𝓘(ℝ, OTAmbientSpace K)
-        (quotientProj (K := K) (U := U)) z v₀ ∈
-        LinearMap.ker ((otForm K U).bilinFormAt (quotientProj (K := K) (U := U) z)) ↔
+        (quotientProj (K := K) (U := U) (σ := σ)) z v₀ ∈
+        LinearMap.ker
+          ((otForm K U σ).bilinFormAt (quotientProj (K := K) (U := U) (σ := σ) z)) ↔
       v₀ ∈ LinearMap.ker ((otTildeForm K).bilinFormAt z) := by
-  have hlocR := isLocalDiffeomorph_real_quotientProj (K := K) (U := U)
-  have hq_hol := contMDiff_quotientProj (K := K) (U := U)
+  have hlocR := isLocalDiffeomorph_real_quotientProj (K := K) (U := U) (σ := σ)
+  have hq_hol := contMDiff_quotientProj (K := K) (U := U) (σ := σ)
   rw [SmoothTwoForm.mem_ker_bilinFormAt_iff_eval₂_J_eq_zero isSemipositive_otForm,
     SmoothTwoForm.mem_ker_bilinFormAt_iff_eval₂_J_eq_zero isSemipositive_otTildeForm]
   have hJ := (isPseudoholomorphic_iff.mp
     (isPseudoholomorphic_ofComplexManifold_iff.mpr (hq_hol.mdifferentiable (by simp))) z)
   rw [← hJ.mfderiv_apply_commute v₀]
-  have hpb := SmoothForm.eval₂_mpullback (quotientProj (K := K) (U := U)) hlocR.contMDiff
-    (otForm K U) z v₀ (SmoothAlmostComplexStructure.ofComplexManifold
+  have hpb := SmoothForm.eval₂_mpullback (quotientProj (K := K) (U := U) (σ := σ))
+    hlocR.contMDiff (otForm K U σ) z v₀
+    (SmoothAlmostComplexStructure.ofComplexManifold
       (OTAmbientSpace K) (OTUniversalCover K) z v₀)
   rw [mpullback_quotientProj_otForm] at hpb
   rw [← hpb]
 
-/-- The pointwise kernel of `otForm K U` has constant real dimension `2 * nrComplexPlaces K`. -/
+/-- The pointwise kernel of `otForm K U σ` has constant real dimension `2 * nrComplexPlaces K`.
+-/
 theorem finrank_ker_otForm {K : Type*} [Field K] [NumberField K] {U : Subgroup (𝓞 K)ˣ}
+    {σ : ComplexEmbeddingChoice K}
     [Fact (0 < NumberField.InfinitePlace.nrRealPlaces K)]
     [Fact (NumberField.IsAdmissibleSubgroup K U)]
-    (y : OeljeklausTomaManifold K U) :
-    Module.finrank ℝ (LinearMap.ker ((otForm K U).bilinFormAt y)) =
+    (y : OeljeklausTomaManifold K U σ) :
+    Module.finrank ℝ (LinearMap.ker ((otForm K U σ).bilinFormAt y)) =
       2 * NumberField.InfinitePlace.nrComplexPlaces K := by
-  obtain ⟨z, rfl⟩ := quotientProj_surjective (K := K) (U := U) y
-  have hlocR := isLocalDiffeomorph_real_quotientProj (K := K) (U := U)
+  obtain ⟨z, rfl⟩ := quotientProj_surjective (K := K) (U := U) (σ := σ) y
+  have hlocR := isLocalDiffeomorph_real_quotientProj (K := K) (U := U) (σ := σ)
   let L : TangentSpace 𝓘(ℝ, OTAmbientSpace K) z ≃L[ℝ]
-      TangentSpace 𝓘(ℝ, OTAmbientSpace K) (quotientProj (K := K) (U := U) z) :=
+      TangentSpace 𝓘(ℝ, OTAmbientSpace K) (quotientProj (K := K) (U := U) (σ := σ) z) :=
     hlocR.mfderivToContinuousLinearEquiv (by simp) z
   have hL : ∀ v₀ : TangentSpace 𝓘(ℝ, OTAmbientSpace K) z,
       L v₀ = mfderiv 𝓘(ℝ, OTAmbientSpace K) 𝓘(ℝ, OTAmbientSpace K)
-        (quotientProj (K := K) (U := U)) z v₀ := by
+        (quotientProj (K := K) (U := U) (σ := σ)) z v₀ := by
     intro v₀
     change (hlocR.mfderivToContinuousLinearEquiv (by simp) z :
         TangentSpace 𝓘(ℝ, OTAmbientSpace K) z →L[ℝ]
-          TangentSpace 𝓘(ℝ, OTAmbientSpace K) (quotientProj (K := K) (U := U) z)) v₀ = _
+          TangentSpace 𝓘(ℝ, OTAmbientSpace K)
+            (quotientProj (K := K) (U := U) (σ := σ) z)) v₀ = _
     rw [IsLocalDiffeomorph.mfderivToContinuousLinearEquiv_coe]
   have hmap :
       (LinearMap.ker ((otTildeForm K).bilinFormAt z)).map L.toLinearEquiv.toLinearMap =
-        LinearMap.ker ((otForm K U).bilinFormAt (quotientProj (K := K) (U := U) z)) := by
+        LinearMap.ker
+          ((otForm K U σ).bilinFormAt (quotientProj (K := K) (U := U) (σ := σ) z)) := by
     ext u
     rw [Submodule.mem_map]
     constructor
     · rintro ⟨v₀, hv₀, rfl⟩
-      exact (hL v₀).symm ▸ (mfderiv_quotientProj_mem_ker_otForm_iff (U := U) z v₀).mpr hv₀
+      exact (hL v₀).symm ▸
+        (mfderiv_quotientProj_mem_ker_otForm_iff (U := U) (σ := σ) z v₀).mpr hv₀
     · intro hu
       obtain ⟨v₀, rfl⟩ := L.surjective u
       refine ⟨v₀, ?_, rfl⟩
       have hu' :
           mfderiv 𝓘(ℝ, OTAmbientSpace K) 𝓘(ℝ, OTAmbientSpace K)
-              (quotientProj (K := K) (U := U)) z v₀ ∈
-            LinearMap.ker ((otForm K U).bilinFormAt (quotientProj (K := K) (U := U) z)) := by
+              (quotientProj (K := K) (U := U) (σ := σ)) z v₀ ∈
+            LinearMap.ker
+              ((otForm K U σ).bilinFormAt (quotientProj (K := K) (U := U) (σ := σ) z)) := by
         simpa only [hL v₀] using hu
-      exact (mfderiv_quotientProj_mem_ker_otForm_iff (U := U) z v₀).mp hu'
+      exact (mfderiv_quotientProj_mem_ker_otForm_iff (U := U) (σ := σ) z v₀).mp hu'
   rw [← hmap, LinearEquiv.finrank_map_eq, finrank_ker_otTildeForm]
 
 end InvarianceAndDescent

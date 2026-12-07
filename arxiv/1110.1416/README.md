@@ -1,8 +1,10 @@
-# Formalization of *The matrices of argumentation frameworks* (`arXiv:1110.1416v1`)
+# Formalization of *The matrices of argumentation frameworks* (`arXiv:1110.1416v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Formalization Notes
 
-Eight items in Xu Yuming, *The matrices of argumentation frameworks* (`arXiv:1110.1416v1`), involve typographical slips, omitted edge-case extensions, or (in `Theorem 20(1)`) a mathematical discrepancy under the paper's standing definitions. Where counterexamples apply, they are formalized in [`Papers/arxiv_1110_1416/Errata.lean`](Papers/arxiv_1110_1416/Errata.lean); the corresponding definitions, characterizations, and example classifications appear in [`Defs.lean`](Papers/arxiv_1110_1416/Defs.lean), [`BlockCharacterizations.lean`](Papers/arxiv_1110_1416/BlockCharacterizations.lean), and [`Examples.lean`](Papers/arxiv_1110_1416/Examples.lean).
+Eight items in Xu Yuming, *The matrices of argumentation frameworks* (`arXiv:1110.1416v2`), involve typographical slips, omitted edge-case extensions, or (in `Theorem 20(1)`) a mathematical discrepancy under the paper's standing definitions. Where counterexamples apply, they are formalized in [`Papers/arxiv_1110_1416/Errata.lean`](Papers/arxiv_1110_1416/Errata.lean); the corresponding definitions, characterizations, and example classifications appear in [`Defs.lean`](Papers/arxiv_1110_1416/Defs.lean), [`BlockCharacterizations.lean`](Papers/arxiv_1110_1416/BlockCharacterizations.lean), and [`Examples.lean`](Papers/arxiv_1110_1416/Examples.lean).
 
 ### 1. Admissible Extension Quantifier (`Section 2, Definition 1(2)`, `main.tex:80–82`)
 
@@ -64,14 +66,14 @@ Eight items in Xu Yuming, *The matrices of argumentation frameworks* (`arXiv:111
 - **Title**: *The matrices of argumentation frameworks*
 - **Author(s)**: Xu Yuming
 - **Copyright**: Copyright © 2011 Xu Yuming (retained under CC BY 3.0).
-- **Source**: https://arxiv.org/abs/1110.1416 (`arXiv:1110.1416v1`); arXiv cs.IT (2011)
+- **Source**: https://arxiv.org/abs/1110.1416 (`arXiv:1110.1416v2`); arXiv cs.IT (2011)
 - **Source Paper License**: Creative Commons Attribution 3.0 Unported (CC BY 3.0) (https://creativecommons.org/licenses/by/3.0/, legal code: https://creativecommons.org/licenses/by/3.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Sections 5–6 of CC BY 3.0; see https://creativecommons.org/licenses/by/3.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Overview & Mathematical Scope
 
-This directory contains a Lean 4 formalization of Xu Yuming's preprint *The matrices of argumentation frameworks* (`arXiv:1110.1416v1`), developed strictly under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+This directory contains a Lean 4 formalization of Xu Yuming's preprint *The matrices of argumentation frameworks* (`arXiv:1110.1416v2`), developed strictly under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 An abstract argumentation framework $F = (A, R)$ is represented on Mathlib's `Digraph α`, its binary adjacency matrix $M(F)$ is represented over `ZMod 2` via `Digraph.adjMatrix` (`PaperLib.Combinatorics.Digraph.ExpanderMixing`), and the conflict-free (`cf`), stable (`s`), admissible (`a`), and complete (`c`) blocks are defined via `Matrix.submatrix`.
 

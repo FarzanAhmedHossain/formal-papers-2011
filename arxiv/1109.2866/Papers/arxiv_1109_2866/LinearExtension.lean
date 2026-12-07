@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jose Edson Sampaio,
    "Extensão de aplicações na esfera de um espaço vetorial com produto interno",
-   arXiv:1109.2866 (v1), https://arxiv.org/abs/1109.2866.
+   arXiv:1109.2866 (v2), https://arxiv.org/abs/1109.2866.
    Original paper copyright (c) 2011 the author(s), licensed under CC BY 3.0
    (https://creativecommons.org/licenses/by/3.0/), provided without warranties
    (see Sections 5-6 of https://creativecommons.org/licenses/by/3.0/legalcode).
@@ -19,7 +19,7 @@ import TauCeti.Analysis.InnerProductSpace.Isometry
 
 This file formalizes the radial extension construction and the main extension theorem from
 Sections 1–2 of Jose Edson Sampaio, *Extensão de aplicações na esfera de um espaço vetorial com
-produto interno* (`arXiv:1109.2866v1`), together with uniqueness and infinite-dimensional
+produto interno* (`arXiv:1109.2866v2`), together with uniqueness and infinite-dimensional
 non-surjective witnesses.
 
 We establish four main components:

@@ -1,5 +1,7 @@
 # Soundness and Completeness of the Cirquent Calculus System CL6 for Computability Logic
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Wenyan Xu and Sanyang Liu, *"Soundness and completeness of the cirquent calculus system CL6 for computability logic"* (`arXiv:1106.2272`), verified under standard Lean axioms with zero `sorry`s and zero external axioms.
 
 In addition to all syntactic lemmas of Xu and Liu (Lemmas 1–9, Theorem 10, and the warm-up exercises), this formalization develops Computability Logic's static-game semantics and Hard-Play Machines (backed by `Mathlib.Computability.Partrec`) from first principles and proves Japaridze's soundness and completeness theorem for **CL2** on **CL6**-formulas directly under standard Lean axioms.
@@ -9,7 +11,7 @@ In addition to all syntactic lemmas of Xu and Liu (Lemmas 1–9, Theorem 10, and
 - **Title**: *Soundness and completeness of the cirquent calculus system CL6 for computability logic*
 - **Author(s)**: Wenyan Xu, Sanyang Liu
 - **Copyright**: Copyright © 2011 Wenyan Xu, Sanyang Liu (retained under CC BY 3.0).
-- **Source**: https://arxiv.org/abs/1106.2272 (`arXiv:1106.2272`)
+- **Source**: https://arxiv.org/abs/1106.2272 (`arXiv:1106.2272v1`)
 - **Source Paper License**: Creative Commons Attribution 3.0 Unported (CC BY 3.0) (https://creativecommons.org/licenses/by/3.0/, legal code: https://creativecommons.org/licenses/by/3.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Sections 5–6 of CC BY 3.0; see https://creativecommons.org/licenses/by/3.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

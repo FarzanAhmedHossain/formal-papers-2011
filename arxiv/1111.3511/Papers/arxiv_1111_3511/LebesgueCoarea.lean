@@ -7,7 +7,7 @@ public import Mathlib.MeasureTheory.Group.FundamentalDomain
 # Lebesgue Coarea Fundamental Domains and Reversed Minkowski for `t`-Convex Polygons
 
 Formalization of Section 5 of François Fillastre,
-*Polygons of the Lorentzian plane and spherical simplexes* (`arXiv:1111.3511v3`), under standard
+*Polygons of the Lorentzian plane and spherical simplexes* (`arXiv:1111.3511v2`), under standard
 Lean axioms (`propext`, `Classical.choice`, `Quot.sound`):
 1. **Lorentzian triangle area**: `volume_convexHull_zero_orthLine_segment`.
 2. **Coarea sector and fundamental domain**: `coareaSector`, `volume_coareaSector`,
@@ -16,7 +16,7 @@ Lean axioms (`propext`, `Classical.choice`, `Quot.sound`):
 3. **Polygon reversed Minkowski inequality**: `pos_smul_image_tConvexPolygon`,
    `tConvexPolygon_reversed_minkowski`.
 
-## Source correspondence (`polymink3b.tex`, `arXiv:1111.3511v3`)
+## Source correspondence (`polymink3b.tex`, `arXiv:1111.3511v2`)
 * Section 5 (`\label{fig:polygonaire}`, 493–568).
 -/
 

@@ -16,7 +16,7 @@ for gluing a family of metric spaces `X i` (`i : ι`) along an equivalence relat
 (facets) per tile.
 
 This metric construction supports Section 7 (`Spherical cone-manifolds`) of François Fillastre,
-*Polygons of the Lorentzian plane and spherical simplexes* (`arXiv:1111.3511v3`), where finitely
+*Polygons of the Lorentzian plane and spherical simplexes* (`arXiv:1111.3511v2`), where finitely
 many spherical orthoschemes are glued isometrically along their facets and cyclic shifts.
 
 ## Main declarations

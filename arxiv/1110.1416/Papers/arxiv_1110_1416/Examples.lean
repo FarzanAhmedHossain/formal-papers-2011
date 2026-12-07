@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Xu Yuming, "The matrices of argumentation
-   frameworks", arXiv:1110.1416 (v1), https://arxiv.org/abs/1110.1416. Original paper copyright
+   frameworks", arXiv:1110.1416 (v2), https://arxiv.org/abs/1110.1416. Original paper copyright
    (c) 2011 the author(s), licensed under CC BY 3.0
    (https://creativecommons.org/licenses/by/3.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/3.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ import Mathlib.Tactic.FinCases
 # Worked Examples from the Paper
 
 Formalizes Examples 6, 7, 8, 11, 14, and 17 from Xu Yuming, *The matrices of argumentation
-frameworks* (`arXiv:1110.1416v1`), verifying the adjacency matrices and complete classifications
+frameworks* (`arXiv:1110.1416v2`), verifying the adjacency matrices and complete classifications
 of conflict-free sets and stable, admissible, and complete extensions (using 0-based `Fin n`
 indices corresponding to `{1, …, n}` in the paper).
 

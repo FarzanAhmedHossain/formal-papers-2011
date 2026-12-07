@@ -1,12 +1,14 @@
-# Polygons of the Lorentzian Plane and Spherical Simplexes (`arXiv:1111.3511v3`)
+# Polygons of the Lorentzian Plane and Spherical Simplexes (`arXiv:1111.3511v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Complete Lean 4 formalization of François Fillastre, *Polygons of the Lorentzian plane and
-spherical simplexes* (`arXiv:1111.3511v3`), proved under standard Lean axioms (`propext`,
+spherical simplexes* (`arXiv:1111.3511v2`), proved under standard Lean axioms (`propext`,
 `Classical.choice`, `Quot.sound`).
 
 ## Formalization Notes
 
-Six verified discrepancies in `arXiv:1111.3511v3` (`polymink3b.tex`)—five repairable statement or
+Six verified discrepancies in `arXiv:1111.3511v2` (`polymink3b.tex`)—five repairable statement or
 proof discrepancies and one unrepairable topology and cone-angle refutation at $n = 3$—are
 documented below with formal counterexamples and adjusted formulations in
 `Papers/arxiv_1111_3511/` under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`):
@@ -38,7 +40,7 @@ documented below with formal counterexamples and adjusted formulations in
 
 ### 1. Positivity of the Lorentzian angle for collinear future time-like vectors
 
-- **Location**: Section 2, Equation (1), `polymink3b.tex:270–273` (`arXiv:1111.3511v3`).
+- **Location**: Section 2, Equation (1), `polymink3b.tex:270–273` (`arXiv:1111.3511v2`).
 - **Source statement**: Defines the Lorentzian angle between any two future time-like vectors
   $x, y \in \mathcal{F}$ as the unique $\varphi > 0$ such that
   $$\cosh \varphi = -\frac{\langle x, y \rangle_1}{\sqrt{\langle x, x \rangle_1 \langle y, y \rangle_1}}.$$
@@ -55,7 +57,7 @@ documented below with formal counterexamples and adjusted formulations in
 
 ### 2. Extra factor $h_i$ in the printed formal edge-length display
 
-- **Location**: Section 5, Equation (5), `polymink3b.tex:529–530` (`arXiv:1111.3511v3`).
+- **Location**: Section 5, Equation (5), `polymink3b.tex:529–530` (`arXiv:1111.3511v2`).
 - **Source statement**: Writes
   $$\ell_i(h) := \frac{h_i \cosh \varphi_{i-1} - h_{i-1}}{\sinh \varphi_{i-1}} + h_i \frac{h_i \cosh \varphi_i - h_{i+1}}{\sinh \varphi_i}.$$
 - **Note**: The stray factor $h_i$ before the second fraction makes the printed expression
@@ -73,7 +75,7 @@ documented below with formal counterexamples and adjusted formulations in
 
 ### 3. Off-diagonal coarea matrix entry for $n = 2$
 
-- **Location**: Section 5, Equation (6), `polymink3b.tex:537–551` (`arXiv:1111.3511v3`).
+- **Location**: Section 5, Equation (6), `polymink3b.tex:537–551` (`arXiv:1111.3511v2`).
 - **Source statement**: Stated under the heading $n \ge 2$ (line 537), displays the off-diagonal
   cases $j = k - 1$ as $-\frac{1}{2 \sinh \varphi_{k-1}}$ and $j = k + 1$ as
   $-\frac{1}{2 \sinh \varphi_k}$, with $0$ for $2 \le |j - k| \le n + 1$.
@@ -91,7 +93,7 @@ documented below with formal counterexamples and adjusted formulations in
 
 ### 4. Missing term $\sinh \varphi_1$ in the $n = 2$ spherical arc-length formula
 
-- **Location**: Section 6, `polymink3b.tex:592–593` (`arXiv:1111.3511v3`).
+- **Location**: Section 6, `polymink3b.tex:592–593` (`arXiv:1111.3511v2`).
 - **Source statement**: States that for $n = 2$, $\mathcal{P}(\varphi_1, \varphi_2)$ is an arc on
   the unit circle of length $\theta$ satisfying
   $$\cos \theta = \frac{\sinh \varphi_2}{\sinh(\varphi_1 + \varphi_2)}.$$
@@ -110,7 +112,7 @@ documented below with formal counterexamples and adjusted formulations in
 
 ### 5. Obstruction in the sequential realization proof for $n \ge 4$
 
-- **Location**: Section 6, `polymink3b.tex:620–635` (`arXiv:1111.3511v3`).
+- **Location**: Section 6, `polymink3b.tex:620–635` (`arXiv:1111.3511v2`).
 - **Source statement**: Proposes proving that every $n$-dimensional acute spherical orthoscheme $O$
   is isometric to some $\mathcal{P}(\varphi_1, \dots, \varphi_n)$ by first choosing arbitrary
   positive $(\varphi_1, \varphi_2, \varphi_3)$ matching the first squared dihedral cosine, and then
@@ -136,7 +138,7 @@ documented below with formal counterexamples and adjusted formulations in
 ### 6. Topology and singularities of $\mathcal{C}(\varphi_1, \varphi_2, \varphi_3)$ at $n = 3$
 
 - **Location**: Section 7 (`Spherical cone-manifolds`), `polymink3b.tex:653–655`
-  (`arXiv:1111.3511v3`).
+  (`arXiv:1111.3511v2`).
 - **Source statement**: Claims that when $n = 3$, $\mathcal{C}(\varphi_1, \varphi_2, \varphi_3)$
   (defined in lines 642–651 by adjacent-swap facet gluing of the $(n-1)!$ orthoschemes up to cyclic
   permutations) is isometric to a spherical cone-metric on the sphere with three conical
@@ -182,7 +184,7 @@ documented below with formal counterexamples and adjusted formulations in
 - **Author(s)**: François Fillastre
 - **Copyright**: Dedicated to the public domain under Creative Commons Public Domain Dedication
   and Certification.
-- **Source**: https://arxiv.org/abs/1111.3511 (`arXiv:1111.3511v3`); arXiv math.DG
+- **Source**: https://arxiv.org/abs/1111.3511 (`arXiv:1111.3511v2`); arXiv math.DG
 - **Source Paper License**: Creative Commons Public Domain Dedication and Certification
   (https://creativecommons.org/licenses/publicdomain/)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (see
@@ -194,7 +196,7 @@ documented below with formal counterexamples and adjusted formulations in
 ## Scope
 
 - Every compiled definition, example, lemma, proposition, corollary, geometric construction, and
-  unnumbered claim across Sections 2–8 of `polymink3b.tex` (`arXiv:1111.3511v3`) is formalized
+  unnumbered claim across Sections 2–8 of `polymink3b.tex` (`arXiv:1111.3511v2`) is formalized
   inside `namespace Papers.arxiv_1111_3511` across the 11 modules under `Papers/arxiv_1111_3511/`.
 - All proofs use only standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 - Six verified source discrepancies (five repairable discrepancies plus one unrepairable topology

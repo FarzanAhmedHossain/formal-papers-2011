@@ -7,8 +7,8 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4
 formalization) from: Marijan Marković, "A Sharp inequality for holomorphic
-functions on the polydisc", arXiv:1105.4374v1,
-https://arxiv.org/abs/1105.4374v1. Original paper copyright (c) 2011 the
+functions on the polydisc", arXiv:1105.4374v3,
+https://arxiv.org/abs/1105.4374v3. Original paper copyright (c) 2011 the
 author(s), licensed under CC BY 3.0
 (https://creativecommons.org/licenses/by/3.0/), provided without warranties
 (see https://creativecommons.org/licenses/by/3.0/legalcode). Modifications:
@@ -30,7 +30,7 @@ import TauCeti.Analysis.SpecificLimits.Normed
 
 Formalizes Burbea's sharp $m$-fold $H^2(\mathbf{U}^n) \to L^1(\mu_{\mathbf{m-2}})$ isoperimetric
 inequality and its complete equality characterization on the unit polydisc (Proposition 1.2) from
-Marković's `arXiv:1105.4374v1`:
+Marković's `arXiv:1105.4374v3`:
 
 1. **Multi-index convolution fibers and stars-and-bars cardinality**:
    `multiIndexFiber` and `card_multiIndexFiber`, counting tuples

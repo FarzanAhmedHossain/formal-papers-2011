@@ -33,6 +33,8 @@ compact connected Riemann surfaces and no compact complex curves.
 - `Papers.arxiv_1111_3828.cubic23_nrRealPlaces_pos`
 - `Papers.arxiv_1111_3828.cubic23_nrComplexPlaces_pos`
 - `Papers.arxiv_1111_3828.cubic23_isAdmissibleSubgroup`
+- `Papers.arxiv_1111_3828.cubic23_canonical_ne_conjugate`
+- `Papers.arxiv_1111_3828.cubic23_oeljeklausTomaManifold_witness_for_choice`
 - `Papers.arxiv_1111_3828.cubic23_oeljeklausTomaManifold_witness`
 - `Papers.arxiv_1111_3828.cubic23_eq_const_of_holomorphic_compact_riemann_surface`
 -/
@@ -76,9 +78,61 @@ scoped instance instFactCubic23Admissible :
   ⟨cubic23_isAdmissibleSubgroup⟩
 
 /-- The concrete signature-`(1, 1)` Oeljeklaus--Toma surface associated to
-`NumberField.Cubic23Field` and `Cubic23AdmissibleSubgroup`. -/
+`NumberField.Cubic23Field`, `Cubic23AdmissibleSubgroup`, and the canonical complex embedding
+choice. -/
 abbrev Cubic23OTManifold : Type :=
   OeljeklausTomaManifold NumberField.Cubic23Field Cubic23AdmissibleSubgroup
+    (ComplexEmbeddingChoice.canonical NumberField.Cubic23Field)
+
+/-- The canonical and conjugate choices of complex embeddings on `NumberField.Cubic23Field` are
+distinct (witnessing the `2^t = 2` distinct choices of embeddings). -/
+theorem cubic23_canonical_ne_conjugate :
+    ComplexEmbeddingChoice.canonical NumberField.Cubic23Field ≠
+      (ComplexEmbeddingChoice.canonical NumberField.Cubic23Field).conjugate := by
+  intro h
+  obtain ⟨w⟩ := Fintype.card_pos_iff.mp cubic23_nrComplexPlaces_pos
+  have hnotReal : ¬ NumberField.ComplexEmbedding.IsReal w.1.embedding :=
+    NumberField.InfinitePlace.isComplex_iff.mp w.2
+  rw [NumberField.ComplexEmbedding.isReal_iff] at hnotReal
+  have heq := congrArg (fun σ : ComplexEmbeddingChoice NumberField.Cubic23Field ↦ σ.embed w) h
+  exact hnotReal heq.symm
+
+/-- Joint non-vacuity witness on `OeljeklausTomaManifold NumberField.Cubic23Field
+Cubic23AdmissibleSubgroup σ` for every complex embedding choice `σ`: the manifold is nontrivial
+and compact, its exact semipositive `(1, 1)`-form `otForm` has constant real kernel dimension `2`,
+its leaves are exactly the ranges of the injective holomorphic immersions `otLeafImmersion`, and it
+contains no compact complex curves. -/
+theorem cubic23_oeljeklausTomaManifold_witness_for_choice
+    (σ : ComplexEmbeddingChoice NumberField.Cubic23Field) :
+    Nontrivial (OeljeklausTomaManifold NumberField.Cubic23Field Cubic23AdmissibleSubgroup σ) ∧
+      CompactSpace (OeljeklausTomaManifold NumberField.Cubic23Field Cubic23AdmissibleSubgroup σ) ∧
+      (otForm NumberField.Cubic23Field Cubic23AdmissibleSubgroup σ).IsSemipositive
+        (OTAmbientSpace NumberField.Cubic23Field) ∧
+      mextDerivₗ 𝓘(ℝ, OTAmbientSpace NumberField.Cubic23Field) 1
+          (otHalfDC NumberField.Cubic23Field Cubic23AdmissibleSubgroup σ) =
+        otForm NumberField.Cubic23Field Cubic23AdmissibleSubgroup σ ∧
+      (∀ y : OeljeklausTomaManifold NumberField.Cubic23Field Cubic23AdmissibleSubgroup σ,
+        Module.finrank ℝ
+          (LinearMap.ker
+            ((otForm NumberField.Cubic23Field Cubic23AdmissibleSubgroup σ).bilinFormAt y)) = 2) ∧
+      (∀ z : OTUniversalCover NumberField.Cubic23Field,
+        Function.Injective (otLeafImmersion (U := Cubic23AdmissibleSubgroup) (σ := σ) z) ∧
+          (otZeroFoliation NumberField.Cubic23Field Cubic23AdmissibleSubgroup σ).leaf
+            (quotientProj (U := Cubic23AdmissibleSubgroup) (σ := σ) z) =
+            Set.range (otLeafImmersion (U := Cubic23AdmissibleSubgroup) (σ := σ) z)) ∧
+      (∀ C : Set (OeljeklausTomaManifold NumberField.Cubic23Field Cubic23AdmissibleSubgroup σ),
+        Complex.IsComplexCurveSubmanifold 𝓘(ℂ, OTAmbientSpace NumberField.Cubic23Field) C →
+        IsCompact C → False) := by
+  refine ⟨inferInstance, inferInstance, isSemipositive_otForm, mextDerivₗ_otHalfDC, ?_, ?_, ?_⟩
+  · intro y
+    have h := finrank_ker_otForm (K := NumberField.Cubic23Field)
+      (U := Cubic23AdmissibleSubgroup) (σ := σ) y
+    simpa only [NumberField.nrComplexPlaces_cubic23Field] using h
+  · intro z
+    exact ⟨injective_otLeafImmersion (U := Cubic23AdmissibleSubgroup) (σ := σ) z,
+      leaf_otZeroFoliation_eq_range (U := Cubic23AdmissibleSubgroup) (σ := σ) z⟩
+  · intro C hC hcpt
+    exact not_isCompact_isComplexCurveSubmanifold_oeljeklausTomaManifold hC hcpt
 
 /-- Joint non-vacuity witness on `Cubic23OTManifold`: the manifold is nontrivial and compact,
 its exact semipositive `(1, 1)`-form `otForm` has constant real kernel dimension `2`, its leaves
@@ -87,33 +141,36 @@ no compact complex curves. -/
 theorem cubic23_oeljeklausTomaManifold_witness :
     Nontrivial Cubic23OTManifold ∧
       CompactSpace Cubic23OTManifold ∧
-      (otForm NumberField.Cubic23Field Cubic23AdmissibleSubgroup).IsSemipositive
+      (otForm NumberField.Cubic23Field Cubic23AdmissibleSubgroup
+          (ComplexEmbeddingChoice.canonical NumberField.Cubic23Field)).IsSemipositive
         (OTAmbientSpace NumberField.Cubic23Field) ∧
       mextDerivₗ 𝓘(ℝ, OTAmbientSpace NumberField.Cubic23Field) 1
-          (otHalfDC NumberField.Cubic23Field Cubic23AdmissibleSubgroup) =
-        otForm NumberField.Cubic23Field Cubic23AdmissibleSubgroup ∧
+          (otHalfDC NumberField.Cubic23Field Cubic23AdmissibleSubgroup
+            (ComplexEmbeddingChoice.canonical NumberField.Cubic23Field)) =
+        otForm NumberField.Cubic23Field Cubic23AdmissibleSubgroup
+          (ComplexEmbeddingChoice.canonical NumberField.Cubic23Field) ∧
       (∀ y : Cubic23OTManifold,
         Module.finrank ℝ
           (LinearMap.ker
-            ((otForm NumberField.Cubic23Field Cubic23AdmissibleSubgroup).bilinFormAt y)) = 2) ∧
+            ((otForm NumberField.Cubic23Field Cubic23AdmissibleSubgroup
+              (ComplexEmbeddingChoice.canonical NumberField.Cubic23Field)).bilinFormAt y)) =
+            2) ∧
       (∀ z : OTUniversalCover NumberField.Cubic23Field,
-        Function.Injective (otLeafImmersion (U := Cubic23AdmissibleSubgroup) z) ∧
-          (otZeroFoliation NumberField.Cubic23Field Cubic23AdmissibleSubgroup).leaf
-            (quotientProj (U := Cubic23AdmissibleSubgroup) z) =
-            Set.range (otLeafImmersion (U := Cubic23AdmissibleSubgroup) z)) ∧
+        Function.Injective
+          (otLeafImmersion (U := Cubic23AdmissibleSubgroup)
+            (σ := ComplexEmbeddingChoice.canonical NumberField.Cubic23Field) z) ∧
+          (otZeroFoliation NumberField.Cubic23Field Cubic23AdmissibleSubgroup
+            (ComplexEmbeddingChoice.canonical NumberField.Cubic23Field)).leaf
+            (quotientProj (U := Cubic23AdmissibleSubgroup)
+              (σ := ComplexEmbeddingChoice.canonical NumberField.Cubic23Field) z) =
+            Set.range
+              (otLeafImmersion (U := Cubic23AdmissibleSubgroup)
+                (σ := ComplexEmbeddingChoice.canonical NumberField.Cubic23Field) z)) ∧
       (∀ C : Set Cubic23OTManifold,
         Complex.IsComplexCurveSubmanifold 𝓘(ℂ, OTAmbientSpace NumberField.Cubic23Field) C →
-        IsCompact C → False) := by
-  refine ⟨inferInstance, inferInstance, isSemipositive_otForm, mextDerivₗ_otHalfDC, ?_, ?_, ?_⟩
-  · intro y
-    have h := finrank_ker_otForm (K := NumberField.Cubic23Field)
-      (U := Cubic23AdmissibleSubgroup) y
-    simpa only [NumberField.nrComplexPlaces_cubic23Field] using h
-  · intro z
-    exact ⟨injective_otLeafImmersion (U := Cubic23AdmissibleSubgroup) z,
-      leaf_otZeroFoliation_eq_range (U := Cubic23AdmissibleSubgroup) z⟩
-  · intro C hC hcpt
-    exact not_isCompact_isComplexCurveSubmanifold_oeljeklausTomaManifold hC hcpt
+        IsCompact C → False) :=
+  cubic23_oeljeklausTomaManifold_witness_for_choice
+    (ComplexEmbeddingChoice.canonical NumberField.Cubic23Field)
 
 /-- Every holomorphic map from a compact connected Hausdorff Riemann surface into the concrete
 Oeljeklaus--Toma surface `Cubic23OTManifold` is constant. -/

@@ -48,7 +48,7 @@ indexing (`Fin n`).
 
 ## Source correspondence
 
-Cites `main.tex` (`arXiv:1107.2621v2`):
+Cites `main.tex` (`arXiv:1107.2621v3`):
 
 - Lines 257–263 (definitions of $L_n, I_n$, minimal generator count $\mu(I_n) = n = \binom{n}{d+1}$,
   and sharpness bound $\mu(I_n) \le \frac{n-d}{n-d+1}\binom{n}{d}$):

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yutaka Shikano, Hosho Katsura, "Notes on
-   Inhomogeneous Quantum Walks", arXiv:1104.2010 (v1), https://arxiv.org/abs/1104.2010, DOI:
+   Inhomogeneous Quantum Walks", arXiv:1104.2010 (v2), https://arxiv.org/abs/1104.2010, DOI:
    https://doi.org/10.1063/1.3630169. Original paper copyright (c) 2011 the author(s), licensed
    under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/3.0/legalcode). Modifications: mathematical
@@ -51,7 +51,7 @@ perturbation, and Fejér-kernel Fourier inversion.
 
 ## Source correspondence
 
-- Counterexample construction to Theorem 1 of `arXiv:1104.2010v1` on
+- Counterexample construction to Theorem 1 of `arXiv:1104.2010v2` on
   `η ∈ (0, 1)`, using the periodic rational Bloch spectrum for odd `q ≥ 3`.
 -/
 

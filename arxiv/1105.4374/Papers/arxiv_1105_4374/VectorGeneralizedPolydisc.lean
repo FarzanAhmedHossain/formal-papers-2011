@@ -8,7 +8,7 @@ module
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Marijan Marković,
 "A Sharp inequality for holomorphic functions on the polydisc",
-arXiv:1105.4374v1, https://arxiv.org/abs/1105.4374v1. Original paper
+arXiv:1105.4374v3, https://arxiv.org/abs/1105.4374v3. Original paper
 copyright (c) 2011 Marijan Marković, licensed under CC BY 3.0
 (https://creativecommons.org/licenses/by/3.0/), provided without warranties
 (see Sections 5-6 of https://creativecommons.org/licenses/by/3.0/legalcode).
@@ -28,7 +28,7 @@ import TauCeti.Analysis.Complex.Conformal.Inverse.Function
 
 Formalizes the vector-valued Hardy/Smirnov spaces and sharp inequality parts of Remark 2.6 and
 Theorem 2.7 (`main.tex`, lines 799–830) from Marković's
-`arXiv:1105.4374v1`:
+`arXiv:1105.4374v3`:
 
 1. **Vector-Valued Hardy Spaces and Burbea Inequality on $\mathbf{U}^n$ (`main.tex:799-818`)**:
    `burbea_polydisc_vec_integrable_and_le` and `burbea_polydisc_euclideanVec_le`, with torus

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yutaka Shikano, Hosho Katsura, "Notes on
-   Inhomogeneous Quantum Walks", arXiv:1104.2010 (v1), https://arxiv.org/abs/1104.2010, DOI:
+   Inhomogeneous Quantum Walks", arXiv:1104.2010 (v2), https://arxiv.org/abs/1104.2010, DOI:
    https://doi.org/10.1063/1.3630169. Original paper copyright (c) 2011 the author(s), licensed
    under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/3.0/legalcode). Modifications: mathematical
@@ -27,7 +27,7 @@ import Mathlib.Probability.ProbabilityMassFunction.Integrals
 Formalizes the Hilbert spaces, local unitary coin operators, shift operator, one-step evolution
 operators `WC` and `CW`, position probability distributions, rescaled position laws, and the
 inhomogeneous trigonometric coin family `C(α, θ)` of Yutaka Shikano and Hosho Katsura,
-*Notes on Inhomogeneous Quantum Walks* (`arXiv:1104.2010v1`).
+*Notes on Inhomogeneous Quantum Walks* (`arXiv:1104.2010v2`).
 
 ## Main declarations
 
@@ -264,7 +264,7 @@ lemma localCoinMatrix_RR (a b c d : ℤ → ℂ) (n : ℤ) :
     localCoinMatrix a b c d n Chirality.R Chirality.R = d n := by rfl
 
 /-- Exact sitewise coefficient relations for the coin operator `C` stated in lines 62–63 of
-`arXiv:1104.2010v1`, with determinant `Δ_n = a_n d_n - b_n c_n`. -/
+`arXiv:1104.2010v2`, with determinant `Δ_n = a_n d_n - b_n c_n`. -/
 def IsSiteUnitaryCoin (a b c d : ℤ → ℂ) : Prop :=
   ∀ n : ℤ,
     let Δ := a n * d n - b n * c n

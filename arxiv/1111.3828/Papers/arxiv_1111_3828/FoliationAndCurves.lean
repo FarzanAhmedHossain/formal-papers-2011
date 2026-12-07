@@ -28,8 +28,8 @@ import TauCeti.Geometry.Manifold.MFDeriv.Opens
 /-!
 # Zero Foliation and Non-Existence of Compact Complex Curves
 
-Formalization of Sections 2.2 and 3 of Sima Verbitsky, "Curves on Oeljeklaus-Toma Manifolds"
-(`arXiv:1111.3828`).
+Formalization of Sections 2.2 and 3 (`main.tex:265-316`) of Sima Verbitsky, "Curves on
+Oeljeklaus-Toma Manifolds" (`arXiv:1111.3828`).
 
 On the universal cover $\widetilde{M} = \mathbb{H}^s \times \mathbb{C}^t$, the characteristic zero
 foliation of $\widetilde{\omega}$ (`tildeZeroFoliation K`) has tangent distribution
@@ -42,11 +42,11 @@ hence $a = 0$.
 
 Consequently, composing the affine inclusion $\mathbb{C}^t \to \widetilde{M}$ with the covering
 projection $\widetilde{M} \to M$ produces an injective holomorphic integral immersion
-`otLeafImmersion z : (ComplexPlace K → ℂ) → OeljeklausTomaManifold K U` whose image contains the
+`otLeafImmersion z : (ComplexPlace K → ℂ) → OeljeklausTomaManifold K U σ` whose image contains the
 leaf through `quotientProj z` (proved by covering path lifting). Using Stokes vanishing for the
-exact semipositive $(1, 1)$-form `otForm K U` and the maximum-modulus principle on compact
+exact semipositive $(1, 1)$-form `otForm K U σ` and the maximum-modulus principle on compact
 Riemann surfaces, every holomorphic map from a compact connected Hausdorff Riemann surface into
-`OeljeklausTomaManifold K U` is constant, and `OeljeklausTomaManifold K U` contains no compact
+`OeljeklausTomaManifold K U σ` is constant, and `OeljeklausTomaManifold K U σ` contains no compact
 complex curves (`not_isCompact_isComplexCurveSubmanifold_oeljeklausTomaManifold`).
 
 ## Main declarations
@@ -92,30 +92,35 @@ private noncomputable local instance instIsManifoldRealOTUniversalCoverTopPlusOn
   inferInstanceAs (IsManifold 𝓘(ℝ, OTAmbientSpace K) ((∞ : ℕ∞ω) + 1)
     (otUniversalCoverOpens K))
 
-/-- The real smooth action of `OTGroup K U` on `OTUniversalCover K` is `C^(∞ + 1)`. -/
-noncomputable instance instContMDiffConstSMulRealOTGroupTopPlusOne
+/-- The real smooth action of `OTActionGroup K U σ` on `OTUniversalCover K` is `C^(∞ + 1)`. -/
+noncomputable instance instContMDiffConstSMulRealOTActionGroupTopPlusOne
     {K : Type*} [Field K] [NumberField K] {U : Subgroup (𝓞 K)ˣ}
+    {σ : ComplexEmbeddingChoice K}
     [Fact (U ≤ NumberField.totallyPositiveIntegerUnits)] :
     ContMDiffConstSMul 𝓘(ℝ, OTAmbientSpace K) ((∞ : ℕ∞ω) + 1)
-      (OTGroup K U) (OTUniversalCover K) where
+      (OTActionGroup K U σ) (OTUniversalCover K) where
   contMDiff_const_smul g := by
     have h : ContMDiff 𝓘(ℝ, OTAmbientSpace K) 𝓘(ℝ, OTAmbientSpace K) ∞
         (g • · : OTUniversalCover K → OTUniversalCover K) :=
       contMDiff_const_smul g
     simpa using h
 
-/-- `OeljeklausTomaManifold K U` is a `C^(∞ + 1)` real manifold. -/
+/-- `OeljeklausTomaManifold K U σ` is a `C^(∞ + 1)` real manifold. -/
 noncomputable instance instIsManifoldRealOeljeklausTomaManifoldTopPlusOne
     {K : Type*} [Field K] [NumberField K] {U : Subgroup (𝓞 K)ˣ}
+    {σ : ComplexEmbeddingChoice K}
     [Fact (0 < NumberField.InfinitePlace.nrRealPlaces K)]
     [Fact (NumberField.IsAdmissibleSubgroup K U)] :
-    IsManifold 𝓘(ℝ, OTAmbientSpace K) ((∞ : ℕ∞ω) + 1) (OeljeklausTomaManifold K U) :=
+    IsManifold 𝓘(ℝ, OTAmbientSpace K) ((∞ : ℕ∞ω) + 1) (OeljeklausTomaManifold K U σ) :=
   TauCeti.instIsManifoldQuotient (I := 𝓘(ℝ, OTAmbientSpace K)) (n := (∞ : ℕ∞ω) + 1)
-    (G := OTGroup K U) (M := OTUniversalCover K)
+    (G := OTActionGroup K U σ) (M := OTUniversalCover K)
 
 section TildeFoliation
 
-/-- The characteristic zero foliation of `otTildeForm K` on `OTUniversalCover K`. -/
+/-- The characteristic zero foliation (`TauCeti.Foliation`, Definition 2.4, `main.tex:273`) of
+`otTildeForm K` on `OTUniversalCover K` (Definition 2.8, `main.tex:284`, repaired with closedness
+and constant kernel rank per `README.md#formalization-notes`, and Theorem 2.6,
+`main.tex:277-278`). -/
 noncomputable def tildeZeroFoliation (K : Type*) [Field K] [NumberField K] :
     TauCeti.Foliation 𝓘(ℝ, OTAmbientSpace K) ∞ (OTUniversalCover K)
       (2 * NumberField.InfinitePlace.nrComplexPlaces K) :=
@@ -256,135 +261,153 @@ theorem leaf_tildeZeroFoliation {K : Type*} [Field K] [NumberField K] (z : OTUni
     have hzz : tildeLeafMap z z.1.2 = z := OTUniversalCover.ext (Prod.ext rfl rfl)
     rwa [hzz] at hsub
 
-/-- Non-trivial translates of any affine leaf `Set.range (tildeLeafMap z)` under `OTGroup K U` are
-disjoint from `Set.range (tildeLeafMap z)`. -/
+/-- Non-trivial translates of any affine leaf `Set.range (tildeLeafMap z)` under
+`OTActionGroup K U σ` are disjoint from `Set.range (tildeLeafMap z)` (Section 2.2,
+`main.tex:299-308`). -/
 theorem disjoint_tildeLeafMap_smul {K : Type*} [Field K] [NumberField K]
-    {U : Subgroup (𝓞 K)ˣ} [Fact (0 < NumberField.InfinitePlace.nrRealPlaces K)]
+    {U : Subgroup (𝓞 K)ˣ} {σ : ComplexEmbeddingChoice K}
+    [Fact (0 < NumberField.InfinitePlace.nrRealPlaces K)]
     [Fact (U ≤ NumberField.totallyPositiveIntegerUnits)]
-    (z : OTUniversalCover K) {g : OTGroup K U} (hg : g ≠ 1) :
+    (z : OTUniversalCover K) {g : OTActionGroup K U σ} (hg : g ≠ 1) :
     Disjoint (Set.range (tildeLeafMap z))
       (Set.range (fun w ↦ g • tildeLeafMap z w)) := by
   rw [Set.disjoint_left]
   rintro y ⟨w₁, hw₁⟩ ⟨w₂, hw₂⟩
   have hreal : ∀ r : RealPlace K,
-      realEmbedℂ r ((g.unit : (𝓞 K)ˣ) : K) * z.1.1 r + realEmbedℂ r (g.add : K) = z.1.1 r := by
+      realEmbedℂ r ((g.val.unit : (𝓞 K)ˣ) : K) * z.1.1 r + realEmbedℂ r (g.val.add : K) =
+        z.1.1 r := by
     intro r
     have hcoord := congrArg (fun p : OTUniversalCover K ↦ p.1.1 r) (hw₂.trans hw₁.symm)
     simpa only [coe_smul, ambientSMul_apply, coe_tildeLeafMap] using hcoord
   obtain ⟨r₀⟩ := Fintype.card_pos_iff.mp
     (‹Fact (0 < NumberField.InfinitePlace.nrRealPlaces K)›.out)
-  have him : realEmbed r₀ ((g.unit : (𝓞 K)ˣ) : K) * (z.1.1 r₀).im = (z.1.1 r₀).im := by
+  have him : realEmbed r₀ ((g.val.unit : (𝓞 K)ˣ) : K) * (z.1.1 r₀).im = (z.1.1 r₀).im := by
     have h := congrArg Complex.im (hreal r₀)
     simpa only [realEmbedℂ_apply, Complex.add_im, Complex.ofReal_im, add_zero, Complex.mul_im,
       zero_mul, Complex.ofReal_re] using h
-  have hu_real : realEmbed r₀ ((g.unit : (𝓞 K)ˣ) : K) = 1 :=
+  have hu_real : realEmbed r₀ ((g.val.unit : (𝓞 K)ˣ) : K) = 1 :=
     mul_right_cancel₀ (z.im_pos r₀).ne' (him.trans (one_mul _).symm)
-  have hu_K : ((g.unit : (𝓞 K)ˣ) : K) = 1 :=
+  have hu_K : ((g.val.unit : (𝓞 K)ˣ) : K) = 1 :=
     (realEmbed r₀).injective (hu_real.trans (map_one (realEmbed r₀)).symm)
-  have hunit : g.unit = 1 :=
+  have hunit : g.val.unit = 1 :=
     Subtype.ext
       (NumberField.Units.coe_injective (K := K) (hu_K.trans NumberField.Units.coe_one.symm))
-  have ha_ℂ : realEmbedℂ r₀ (g.add : K) = 0 := by
+  have ha_ℂ : realEmbedℂ r₀ (g.val.add : K) = 0 := by
     have h0 := hreal r₀
     rw [hu_K, map_one, one_mul] at h0
     exact add_eq_right.mp (by simpa only [add_comm] using h0)
-  have ha_real : realEmbed r₀ (g.add : K) = 0 := by
+  have ha_real : realEmbed r₀ (g.val.add : K) = 0 := by
     have h := congrArg Complex.re ha_ℂ
     simpa only [realEmbedℂ_apply, Complex.ofReal_re, Complex.zero_re] using h
-  have ha_K : (g.add : K) = 0 :=
+  have ha_K : (g.val.add : K) = 0 :=
     (realEmbed r₀).injective (ha_real.trans (map_zero (realEmbed r₀)).symm)
-  have hadd : g.add = 0 := FaithfulSMul.algebraMap_injective (𝓞 K) K
+  have hadd : g.val.add = 0 := FaithfulSMul.algebraMap_injective (𝓞 K) K
     (ha_K.trans (map_zero (algebraMap (𝓞 K) K)).symm)
-  exact hg (OTGroup.ext hunit hadd)
+  exact hg (OTActionGroup.ext (OTGroup.ext hunit hadd))
 
 end TildeFoliation
 
 section QuotientFoliationAndCurves
 
-/-- The characteristic zero foliation of `otForm K U` on `OeljeklausTomaManifold K U`. -/
+/-- The characteristic zero foliation (`TauCeti.Foliation`, Definition 2.4, `main.tex:273`) of
+`otForm K U σ` on `OeljeklausTomaManifold K U σ` (Definition 2.8, `main.tex:284`, repaired with
+closedness and constant kernel rank per `README.md#formalization-notes`, and Theorem 2.6,
+`main.tex:277-278`). -/
 noncomputable def otZeroFoliation (K : Type*) [Field K] [NumberField K] (U : Subgroup (𝓞 K)ˣ)
+    (σ : ComplexEmbeddingChoice K)
     [Fact (0 < NumberField.InfinitePlace.nrRealPlaces K)]
     [Fact (NumberField.IsAdmissibleSubgroup K U)] :
-    TauCeti.Foliation 𝓘(ℝ, OTAmbientSpace K) ∞ (OeljeklausTomaManifold K U)
+    TauCeti.Foliation 𝓘(ℝ, OTAmbientSpace K) ∞ (OeljeklausTomaManifold K U σ)
       (2 * NumberField.InfinitePlace.nrComplexPlaces K) :=
-  (otForm K U).zeroFoliation isClosed_otForm finrank_ker_otForm one_le_infty_withTop
+  (otForm K U σ).zeroFoliation isClosed_otForm finrank_ker_otForm one_le_infty_withTop
 
 private lemma otZeroFoliation_distribution {K : Type*} [Field K] [NumberField K]
-    (U : Subgroup (𝓞 K)ˣ) [Fact (0 < NumberField.InfinitePlace.nrRealPlaces K)]
-    [Fact (NumberField.IsAdmissibleSubgroup K U)] (y : OeljeklausTomaManifold K U) :
-    (otZeroFoliation K U).distribution y = LinearMap.ker ((otForm K U).bilinFormAt y) := by
+    (U : Subgroup (𝓞 K)ˣ) (σ : ComplexEmbeddingChoice K)
+    [Fact (0 < NumberField.InfinitePlace.nrRealPlaces K)]
+    [Fact (NumberField.IsAdmissibleSubgroup K U)] (y : OeljeklausTomaManifold K U σ) :
+    (otZeroFoliation K U σ).distribution y = LinearMap.ker ((otForm K U σ).bilinFormAt y) := by
   rw [otZeroFoliation, SmoothTwoForm.zeroFoliation_distribution]
 
-/-- Holomorphic leaf map `ℂ^t → OeljeklausTomaManifold K U` through `quotientProj z`. -/
+/-- Holomorphic leaf map `ℂ^t → OeljeklausTomaManifold K U σ` through `quotientProj z`
+(Definition 2.5, `main.tex:275`; Section 2.2, `main.tex:293, 310`). -/
 @[expose] noncomputable def otLeafImmersion {K : Type*} [Field K] [NumberField K]
-    {U : Subgroup (𝓞 K)ˣ} [Fact (U ≤ NumberField.totallyPositiveIntegerUnits)]
-    (z : OTUniversalCover K) (w : ComplexPlace K → ℂ) : OeljeklausTomaManifold K U :=
+    {U : Subgroup (𝓞 K)ˣ} {σ : ComplexEmbeddingChoice K}
+    [Fact (U ≤ NumberField.totallyPositiveIntegerUnits)]
+    (z : OTUniversalCover K) (w : ComplexPlace K → ℂ) : OeljeklausTomaManifold K U σ :=
   quotientProj (tildeLeafMap z w)
 
-/-- Every leaf immersion `otLeafImmersion z` is injective, because non-trivial `OTGroup K U`
-translates of `Set.range (tildeLeafMap z)` are pairwise disjoint. -/
+/-- Every leaf immersion `otLeafImmersion z` is injective, because non-trivial
+`OTActionGroup K U σ` translates of `Set.range (tildeLeafMap z)` are pairwise disjoint
+(`main.tex:308-310`). -/
 theorem injective_otLeafImmersion {K : Type*} [Field K] [NumberField K]
-    {U : Subgroup (𝓞 K)ˣ} [Fact (0 < NumberField.InfinitePlace.nrRealPlaces K)]
+    {U : Subgroup (𝓞 K)ˣ} {σ : ComplexEmbeddingChoice K}
+    [Fact (0 < NumberField.InfinitePlace.nrRealPlaces K)]
     [Fact (U ≤ NumberField.totallyPositiveIntegerUnits)] (z : OTUniversalCover K) :
-    Function.Injective (otLeafImmersion (U := U) z) := by
+    Function.Injective (otLeafImmersion (U := U) (σ := σ) z) := by
   intro w₁ w₂ h
-  obtain ⟨g, hg⟩ := (quotientProj_eq_iff (U := U) (tildeLeafMap z w₁) (tildeLeafMap z w₂)).mp h
+  obtain ⟨g, hg⟩ :=
+    (quotientProj_eq_iff (U := U) (σ := σ) (tildeLeafMap z w₁) (tildeLeafMap z w₂)).mp h
   by_cases hg1 : g = 1
   · subst hg1
     rw [one_smul] at hg
     exact injective_tildeLeafMap z hg
   · exfalso
-    have hdisj := disjoint_tildeLeafMap_smul (U := U) z hg1
+    have hdisj := disjoint_tildeLeafMap_smul (U := U) (σ := σ) z hg1
     exact (Set.disjoint_left.mp hdisj) ⟨w₂, rfl⟩ ⟨w₁, hg⟩
 
 /-- `otLeafImmersion z` is holomorphic (`C^∞` over `ℂ`). -/
 theorem contMDiff_otLeafImmersion {K : Type*} [Field K] [NumberField K]
-    {U : Subgroup (𝓞 K)ˣ} [Fact (0 < NumberField.InfinitePlace.nrRealPlaces K)]
+    {U : Subgroup (𝓞 K)ˣ} {σ : ComplexEmbeddingChoice K}
+    [Fact (0 < NumberField.InfinitePlace.nrRealPlaces K)]
     [Fact (NumberField.IsAdmissibleSubgroup K U)] (z : OTUniversalCover K) :
     ContMDiff 𝓘(ℂ, ComplexPlace K → ℂ) 𝓘(ℂ, OTAmbientSpace K) ∞
-      (otLeafImmersion (U := U) z) :=
-  (contMDiff_quotientProj (K := K) (U := U)).comp (contMDiff_tildeLeafMap z)
+      (otLeafImmersion (U := U) (σ := σ) z) :=
+  (contMDiff_quotientProj (K := K) (U := U) (σ := σ)).comp (contMDiff_tildeLeafMap z)
 
 /-- `otLeafImmersion z` is smooth over `ℝ`. -/
 theorem contMDiff_real_otLeafImmersion {K : Type*} [Field K] [NumberField K]
-    {U : Subgroup (𝓞 K)ˣ} [Fact (0 < NumberField.InfinitePlace.nrRealPlaces K)]
+    {U : Subgroup (𝓞 K)ˣ} {σ : ComplexEmbeddingChoice K}
+    [Fact (0 < NumberField.InfinitePlace.nrRealPlaces K)]
     [Fact (NumberField.IsAdmissibleSubgroup K U)] (z : OTUniversalCover K) :
     ContMDiff 𝓘(ℝ, ComplexPlace K → ℂ) 𝓘(ℝ, OTAmbientSpace K) ∞
-      (otLeafImmersion (U := U) z) := by
+      (otLeafImmersion (U := U) (σ := σ) z) := by
   simpa only [modelWithCornersSelf_restrictScalars] using
-    (contMDiff_otLeafImmersion (U := U) z).restrictScalars ℝ
+    (contMDiff_otLeafImmersion (U := U) (σ := σ) z).restrictScalars ℝ
 
-/-- `otLeafImmersion z` is an integral manifold of `(otZeroFoliation K U).distribution`. -/
+/-- `otLeafImmersion z` is an integral manifold of `(otZeroFoliation K U σ).distribution`
+(Definition 2.5, `main.tex:275`). -/
 theorem isIntegralManifold_otLeafImmersion {K : Type*} [Field K] [NumberField K]
-    {U : Subgroup (𝓞 K)ˣ} [Fact (0 < NumberField.InfinitePlace.nrRealPlaces K)]
+    {U : Subgroup (𝓞 K)ˣ} {σ : ComplexEmbeddingChoice K}
+    [Fact (0 < NumberField.InfinitePlace.nrRealPlaces K)]
     [Fact (NumberField.IsAdmissibleSubgroup K U)] (z : OTUniversalCover K) :
-    TauCeti.IsIntegralManifold 𝓘(ℝ, ComplexPlace K → ℂ) ∞ (otZeroFoliation K U).distribution
-      (otLeafImmersion (U := U) z) := by
+    TauCeti.IsIntegralManifold 𝓘(ℝ, ComplexPlace K → ℂ) ∞
+      (otZeroFoliation K U σ).distribution (otLeafImmersion (U := U) (σ := σ) z) := by
   rw [TauCeti.isIntegralManifold_iff]
-  have hlocR := isLocalDiffeomorph_real_quotientProj (K := K) (U := U)
+  have hlocR := isLocalDiffeomorph_real_quotientProj (K := K) (U := U) (σ := σ)
   have hqR : MDifferentiable 𝓘(ℝ, OTAmbientSpace K) 𝓘(ℝ, OTAmbientSpace K)
-      (quotientProj (K := K) (U := U)) :=
+      (quotientProj (K := K) (U := U) (σ := σ)) :=
     hlocR.contMDiff.mdifferentiable (by simp)
   have hleafR : MDifferentiable 𝓘(ℝ, ComplexPlace K → ℂ) 𝓘(ℝ, OTAmbientSpace K)
       (tildeLeafMap z) :=
     (contMDiff_real_tildeLeafMap z).mdifferentiable (by simp)
   have hmf : ∀ w : ComplexPlace K → ℂ,
-      mfderiv 𝓘(ℝ, ComplexPlace K → ℂ) 𝓘(ℝ, OTAmbientSpace K) (otLeafImmersion (U := U) z) w =
+      mfderiv 𝓘(ℝ, ComplexPlace K → ℂ) 𝓘(ℝ, OTAmbientSpace K)
+          (otLeafImmersion (U := U) (σ := σ) z) w =
         (mfderiv 𝓘(ℝ, OTAmbientSpace K) 𝓘(ℝ, OTAmbientSpace K)
-            (quotientProj (K := K) (U := U)) (tildeLeafMap z w)).comp
+            (quotientProj (K := K) (U := U) (σ := σ)) (tildeLeafMap z w)).comp
           (mfderiv 𝓘(ℝ, ComplexPlace K → ℂ) 𝓘(ℝ, OTAmbientSpace K) (tildeLeafMap z) w) :=
     fun w ↦ mfderiv_comp w (hqR _) (hleafR w)
   have hinj_deriv : ∀ w : ComplexPlace K → ℂ,
       Function.Injective
         (mfderiv 𝓘(ℝ, ComplexPlace K → ℂ) 𝓘(ℝ, OTAmbientSpace K)
-          (otLeafImmersion (U := U) z) w) := by
+          (otLeafImmersion (U := U) (σ := σ) z) w) := by
     intro w
     rw [hmf w]
     have hinj_q := (hlocR.isInvertible_mfderiv (by simp) (tildeLeafMap z w)).injective
     have hinj_t :=
       ((isIntegralManifold_tildeLeafMap z).isImmersion.mfderiv_injective (by simp) w)
     exact hinj_q.comp hinj_t
-  refine ⟨⟨0⟩, (contMDiff_real_otLeafImmersion (U := U) z).isImmersion_of_injective_mfderiv
+  refine ⟨⟨0⟩, (contMDiff_real_otLeafImmersion (U := U) (σ := σ) z).isImmersion_of_injective_mfderiv
       (by simp) hinj_deriv, fun w ↦ ?_⟩
   rw [otZeroFoliation_distribution]
   have hrange_tilde := (isIntegralManifold_tildeLeafMap z).range_mfderiv w
@@ -392,8 +415,9 @@ theorem isIntegralManifold_otLeafImmersion {K : Type*} [Field K] [NumberField K]
   ext u
   rw [LinearMap.mem_range]
   change (∃ x, (mfderiv 𝓘(ℝ, ComplexPlace K → ℂ) 𝓘(ℝ, OTAmbientSpace K)
-      (otLeafImmersion (U := U) z) w) x = u) ↔
-    u ∈ LinearMap.ker ((otForm K U).bilinFormAt (quotientProj (U := U) (tildeLeafMap z w)))
+      (otLeafImmersion (U := U) (σ := σ) z) w) x = u) ↔
+    u ∈ LinearMap.ker
+      ((otForm K U σ).bilinFormAt (quotientProj (U := U) (σ := σ) (tildeLeafMap z w)))
   simp only [hmf w]
   constructor
   · rintro ⟨x, rfl⟩
@@ -401,31 +425,32 @@ theorem isIntegralManifold_otLeafImmersion {K : Type*} [Field K] [NumberField K]
         LinearMap.ker ((otTildeForm K).bilinFormAt (tildeLeafMap z w)) := by
       rw [← hrange_tilde]
       exact ⟨x, rfl⟩
-    exact (mfderiv_quotientProj_mem_ker_otForm_iff (U := U) (tildeLeafMap z w) _).mpr hx
+    exact (mfderiv_quotientProj_mem_ker_otForm_iff (U := U) (σ := σ) (tildeLeafMap z w) _).mpr hx
   · intro hu
     obtain ⟨v₀, rfl⟩ := (hlocR.isInvertible_mfderiv (by simp) (tildeLeafMap z w)).surjective u
     have hv₀ : v₀ ∈ LinearMap.ker ((otTildeForm K).bilinFormAt (tildeLeafMap z w)) :=
-      (mfderiv_quotientProj_mem_ker_otForm_iff (U := U) (tildeLeafMap z w) v₀).mp hu
+      (mfderiv_quotientProj_mem_ker_otForm_iff (U := U) (σ := σ) (tildeLeafMap z w) v₀).mp hu
     rw [← hrange_tilde] at hv₀
     obtain ⟨x, rfl⟩ := hv₀
     exact ⟨x, rfl⟩
 
 /-- If a smooth path `Γ : ℝ → OTUniversalCover K` satisfies `q ∘ Γ = γ` on `Icc 0 1` where
-`γ` is tangent to `otZeroFoliation K U`, then `Γ` is differentiable within `Icc 0 1` and its
+`γ` is tangent to `otZeroFoliation K U σ`, then `Γ` is differentiable within `Icc 0 1` and its
 real-place components are constant. -/
 private lemma liftPath_realPlace_const {K : Type*} [Field K] [NumberField K]
-    {U : Subgroup (𝓞 K)ˣ} [Fact (0 < NumberField.InfinitePlace.nrRealPlaces K)]
+    {U : Subgroup (𝓞 K)ˣ} {σ : ComplexEmbeddingChoice K}
+    [Fact (0 < NumberField.InfinitePlace.nrRealPlaces K)]
     [Fact (NumberField.IsAdmissibleSubgroup K U)]
-    {γ : ℝ → OeljeklausTomaManifold K U}
+    {γ : ℝ → OeljeklausTomaManifold K U σ}
     (hγ : ContMDiffOn 𝓘(ℝ, ℝ) 𝓘(ℝ, OTAmbientSpace K) 1 γ (Set.Icc 0 1))
     (htan : ∀ t ∈ Set.Icc (0 : ℝ) 1,
       TauCeti.Manifold.curveVelocityWithin 𝓘(ℝ, OTAmbientSpace K) γ (Set.Icc 0 1) t ∈
-        (otZeroFoliation K U).distribution (γ t))
+        (otZeroFoliation K U σ).distribution (γ t))
     {Γ : ℝ → OTUniversalCover K} (hΓ_cont : ContinuousOn Γ (Set.Icc 0 1))
-    (hΓ_lifts : ∀ t ∈ Set.Icc (0 : ℝ) 1, quotientProj (U := U) (Γ t) = γ t) :
+    (hΓ_lifts : ∀ t ∈ Set.Icc (0 : ℝ) 1, quotientProj (U := U) (σ := σ) (Γ t) = γ t) :
     (Γ 1).1.1 = (Γ 0).1.1 := by
-  let q := quotientProj (K := K) (U := U)
-  have hlocR := isLocalDiffeomorph_real_quotientProj (K := K) (U := U)
+  let q := quotientProj (K := K) (U := U) (σ := σ)
+  have hlocR := isLocalDiffeomorph_real_quotientProj (K := K) (U := U) (σ := σ)
   have hΓ_md : ContMDiffOn 𝓘(ℝ, ℝ) 𝓘(ℝ, OTAmbientSpace K) 1 Γ (Set.Icc 0 1) := by
     intro t ht
     let hlocAt := hlocR (Γ t)
@@ -495,12 +520,12 @@ private lemma liftPath_realPlace_const {K : Type*} [Field K] [NumberField K]
   have hker_q :
       mfderiv 𝓘(ℝ, OTAmbientSpace K) 𝓘(ℝ, OTAmbientSpace K) q (Γ u)
           (TauCeti.Manifold.curveVelocityWithin 𝓘(ℝ, OTAmbientSpace K) Γ (Set.Icc 0 1) u) ∈
-        LinearMap.ker ((otForm K U).bilinFormAt (q (Γ u))) := by
+        LinearMap.ker ((otForm K U σ).bilinFormAt (q (Γ u))) := by
     rw [← hvel_map, hvel_qΓ]
     generalize q (Γ u) = y at hqΓ ⊢
     subst hqΓ
     simpa [tangentSpaceCast] using hmem
-  have hker_tilde := (mfderiv_quotientProj_mem_ker_otForm_iff (U := U) (Γ u)
+  have hker_tilde := (mfderiv_quotientProj_mem_ker_otForm_iff (U := U) (σ := σ) (Γ u)
     (TauCeti.Manifold.curveVelocityWithin 𝓘(ℝ, OTAmbientSpace K) Γ (Set.Icc 0 1) u)).mp hker_q
   have hfst0 := (mem_ker_otTildeForm_iff (Γ u)
     (TauCeti.Manifold.curveVelocityWithin 𝓘(ℝ, OTAmbientSpace K) Γ (Set.Icc 0 1) u)).mp hker_tilde
@@ -518,30 +543,32 @@ private lemma liftPath_realPlace_const {K : Type*} [Field K] [NumberField K]
   exact (congrArg Prod.fst (hvel_val : derivWithin (Subtype.val ∘ Γ) (Set.Icc 0 1) u = _)).trans
     hfst0
 
-/-- Every leaf `(otZeroFoliation K U).leaf (quotientProj z)` is contained in the image of
-`otLeafImmersion (U := U) z`. -/
+/-- Every leaf `(otZeroFoliation K U σ).leaf (quotientProj z)` is contained in the image of
+`otLeafImmersion (U := U) (σ := σ) z` (`main.tex:310`). -/
 theorem leaf_otZeroFoliation_subset_range {K : Type*} [Field K] [NumberField K]
-    {U : Subgroup (𝓞 K)ˣ} [Fact (0 < NumberField.InfinitePlace.nrRealPlaces K)]
+    {U : Subgroup (𝓞 K)ˣ} {σ : ComplexEmbeddingChoice K}
+    [Fact (0 < NumberField.InfinitePlace.nrRealPlaces K)]
     [Fact (NumberField.IsAdmissibleSubgroup K U)] (z : OTUniversalCover K) :
-    (otZeroFoliation K U).leaf (quotientProj (U := U) z) ⊆
-      Set.range (otLeafImmersion (U := U) z) := by
-  let F := otZeroFoliation K U
-  let q := quotientProj (K := K) (U := U)
+    (otZeroFoliation K U σ).leaf (quotientProj (U := U) (σ := σ) z) ⊆
+      Set.range (otLeafImmersion (U := U) (σ := σ) z) := by
+  let F := otZeroFoliation K U σ
+  let q := quotientProj (K := K) (U := U) (σ := σ)
   have hcov : IsCoveringMap q :=
     (isQuotientCoveringMap_quotientMk_of_properlyDiscontinuousSMul
-      (G := OTGroup K U) (E := OTUniversalCover K)).isCoveringMap
-  let R : OeljeklausTomaManifold K U → OeljeklausTomaManifold K U → Prop :=
+      (G := OTActionGroup K U σ) (E := OTUniversalCover K)).isCoveringMap
+  let R : OeljeklausTomaManifold K U σ → OeljeklausTomaManifold K U σ → Prop :=
     fun y₁ y₂ ↦ ∀ z₁ : OTUniversalCover K, q z₁ = y₁ →
       ∃ z₂ : OTUniversalCover K, q z₂ = y₂ ∧ z₂.1.1 = z₁.1.1
   have hr : Equivalence R := by
     refine ⟨fun y z₁ hz₁ ↦ ⟨z₁, hz₁, rfl⟩, ?_, ?_⟩
     · intro y₁ y₂ h z₂ hz₂
-      obtain ⟨z₁, hz₁⟩ := quotientProj_surjective (K := K) (U := U) y₁
+      obtain ⟨z₁, hz₁⟩ := quotientProj_surjective (K := K) (U := U) (σ := σ) y₁
       obtain ⟨z₂', hz₂', heq⟩ := h z₁ hz₁
-      obtain ⟨g, hg⟩ := (quotientProj_eq_iff (U := U) z₂' z₂).mp (hz₂'.trans hz₂.symm)
+      obtain ⟨g, hg⟩ :=
+        (quotientProj_eq_iff (U := U) (σ := σ) z₂' z₂).mp (hz₂'.trans hz₂.symm)
       refine ⟨g • z₁, ?_, ?_⟩
       · rw [← hz₁]
-        exact quotientProj_smul (U := U) g z₁
+        exact quotientProj_smul (U := U) (σ := σ) g z₁
       · have h1 := congrArg (fun p : OTUniversalCover K ↦ p.1.1) hg
         simp only [← h1, coe_smul, ambientSMul_apply, heq]
     · intro y₁ y₂ y₃ h₁₂ h₂₃ z₁ hz₁
@@ -551,7 +578,7 @@ theorem leaf_otZeroFoliation_subset_range {K : Type*} [Field K] [NumberField K]
   have hsame : F.SameLeaf ≤ R := by
     refine F.sameLeaf_le hr fun y₁ y₂ hab z₁ hz₁ ↦ ?_
     obtain ⟨γ, hγ, htan, hγ0, hγ1⟩ := F.joinedByTangentCurve_iff.mp hab
-    let γI : C(unitInterval, OeljeklausTomaManifold K U) :=
+    let γI : C(unitInterval, OeljeklausTomaManifold K U σ) :=
       ⟨fun t ↦ γ t.1, hγ.continuousOn.comp_continuous continuous_subtype_val (fun t ↦ t.2)⟩
     have h0 : γI 0 = q z₁ := hγ0.trans hz₁.symm
     let ΓI := hcov.liftPath γI z₁ h0
@@ -578,86 +605,95 @@ theorem leaf_otZeroFoliation_subset_range {K : Type*} [Field K] [NumberField K]
   rw [otLeafImmersion, hsub]
   exact hz₂
 
-/-- Exact identification of every leaf of `otZeroFoliation K U` as the image of `otLeafImmersion`.
--/
+/-- Exact identification of every leaf of `otZeroFoliation K U σ` as the image of
+`otLeafImmersion` (Theorem 2.6, `main.tex:277-278`; Section 2.2, `main.tex:310`). -/
 theorem leaf_otZeroFoliation_eq_range {K : Type*} [Field K] [NumberField K]
-    {U : Subgroup (𝓞 K)ˣ} [Fact (0 < NumberField.InfinitePlace.nrRealPlaces K)]
+    {U : Subgroup (𝓞 K)ˣ} {σ : ComplexEmbeddingChoice K}
+    [Fact (0 < NumberField.InfinitePlace.nrRealPlaces K)]
     [Fact (NumberField.IsAdmissibleSubgroup K U)] (z : OTUniversalCover K) :
-    (otZeroFoliation K U).leaf (quotientProj (U := U) z) =
-      Set.range (otLeafImmersion (U := U) z) := by
-  refine Set.Subset.antisymm (leaf_otZeroFoliation_subset_range (U := U) z) ?_
+    (otZeroFoliation K U σ).leaf (quotientProj (U := U) (σ := σ) z) =
+      Set.range (otLeafImmersion (U := U) (σ := σ) z) := by
+  refine Set.Subset.antisymm (leaf_otZeroFoliation_subset_range (U := U) (σ := σ) z) ?_
   have hhor : TauCeti.IsHorizontalMap 𝓘(ℝ, ComplexPlace K → ℂ)
-      (otZeroFoliation K U).distribution (otLeafImmersion (U := U) z) :=
+      (otZeroFoliation K U σ).distribution (otLeafImmersion (U := U) (σ := σ) z) :=
     TauCeti.isHorizontalMap_iff_range_mfderiv_le.mpr
-      fun w ↦ ((isIntegralManifold_otLeafImmersion (U := U) z).range_mfderiv w).le
-  have hsub := (otZeroFoliation K U).range_subset_leaf_of_isHorizontalMap hhor
-    ((contMDiff_real_otLeafImmersion (U := U) z).of_le (by simp)) z.1.2
-  have hzz : otLeafImmersion (U := U) z z.1.2 = quotientProj (U := U) z :=
-    congrArg (quotientProj (U := U)) (OTUniversalCover.ext (Prod.ext rfl rfl))
+      fun w ↦ ((isIntegralManifold_otLeafImmersion (U := U) (σ := σ) z).range_mfderiv w).le
+  have hsub := (otZeroFoliation K U σ).range_subset_leaf_of_isHorizontalMap hhor
+    ((contMDiff_real_otLeafImmersion (U := U) (σ := σ) z).of_le (by simp)) z.1.2
+  have hzz :
+      otLeafImmersion (U := U) (σ := σ) z z.1.2 = quotientProj (U := U) (σ := σ) z :=
+    congrArg (quotientProj (U := U) (σ := σ)) (OTUniversalCover.ext (Prod.ext rfl rfl))
   rwa [hzz] at hsub
 
-/-- Stokes vanishing on `OeljeklausTomaManifold K U`: pulling back `otForm K U` along any
-holomorphic map from a compact Hausdorff Riemann surface `C` yields `0`. -/
+/-- Stokes vanishing on `OeljeklausTomaManifold K U σ`: pulling back `otForm K U σ` along any
+holomorphic map from a compact Hausdorff Riemann surface `C` yields `0` (`main.tex:267`). -/
 theorem mpullback_otForm_eq_zero_of_holomorphic {K : Type*} [Field K] [NumberField K]
-    {U : Subgroup (𝓞 K)ˣ} [Fact (0 < NumberField.InfinitePlace.nrRealPlaces K)]
+    {U : Subgroup (𝓞 K)ˣ} {σ : ComplexEmbeddingChoice K}
+    [Fact (0 < NumberField.InfinitePlace.nrRealPlaces K)]
     [Fact (NumberField.IsAdmissibleSubgroup K U)]
     {C : Type*} [TopologicalSpace C] [ChartedSpace ℂ C] [IsManifold 𝓘(ℂ, ℂ) ∞ C]
     [T2Space C] [CompactSpace C]
-    {f : C → OeljeklausTomaManifold K U}
+    {f : C → OeljeklausTomaManifold K U σ}
     (hf : ContMDiff 𝓘(ℂ, ℂ) 𝓘(ℂ, OTAmbientSpace K) ∞ f)
     (hfR : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, OTAmbientSpace K) ∞ f) :
-    SmoothForm.mpullback f hfR (otForm K U) = 0 :=
+    SmoothForm.mpullback f hfR (otForm K U σ) = 0 :=
   SmoothTwoForm.mpullback_eq_zero_of_isSemipositive_of_exact isSemipositive_otForm
     mextDerivₗ_otHalfDC hf hfR
 
-/-- Leaf containment on `OeljeklausTomaManifold K U`: the image of any holomorphic map from a
+/-- Leaf containment on `OeljeklausTomaManifold K U σ`: the image of any holomorphic map from a
 compact connected Hausdorff Riemann surface `C` lies inside a single leaf of
-`otZeroFoliation K U`. -/
+`otZeroFoliation K U σ` (Theorem 2.7, `main.tex:280, 310`). -/
 theorem range_subset_leaf_of_holomorphic {K : Type*} [Field K] [NumberField K]
-    {U : Subgroup (𝓞 K)ˣ} [Fact (0 < NumberField.InfinitePlace.nrRealPlaces K)]
+    {U : Subgroup (𝓞 K)ˣ} {σ : ComplexEmbeddingChoice K}
+    [Fact (0 < NumberField.InfinitePlace.nrRealPlaces K)]
     [Fact (NumberField.IsAdmissibleSubgroup K U)]
     {C : Type*} [TopologicalSpace C] [ChartedSpace ℂ C] [IsManifold 𝓘(ℂ, ℂ) ∞ C]
     [T2Space C] [CompactSpace C] [ConnectedSpace C]
-    {f : C → OeljeklausTomaManifold K U}
+    {f : C → OeljeklausTomaManifold K U σ}
     (hf : ContMDiff 𝓘(ℂ, ℂ) 𝓘(ℂ, OTAmbientSpace K) ∞ f) (x₀ : C) :
-    Set.range f ⊆ (otZeroFoliation K U).leaf (f x₀) :=
+    Set.range f ⊆ (otZeroFoliation K U σ).leaf (f x₀) :=
   SmoothTwoForm.range_subset_leaf_of_exact isSemipositive_otForm isClosed_otForm
     finrank_ker_otForm one_le_infty_withTop mextDerivₗ_otHalfDC hf x₀
 
 /-- Any holomorphic map from a compact connected Hausdorff Riemann surface into an
-Oeljeklaus--Toma manifold `OeljeklausTomaManifold K U` is constant. -/
+Oeljeklaus--Toma manifold `OeljeklausTomaManifold K U σ` is constant
+(Theorem 2.9, `main.tex:316`). -/
 theorem eq_const_of_holomorphic_compact_riemann_surface {K : Type*} [Field K] [NumberField K]
-    {U : Subgroup (𝓞 K)ˣ} [Fact (0 < NumberField.InfinitePlace.nrRealPlaces K)]
+    {U : Subgroup (𝓞 K)ˣ} {σ : ComplexEmbeddingChoice K}
+    [Fact (0 < NumberField.InfinitePlace.nrRealPlaces K)]
     [Fact (NumberField.IsAdmissibleSubgroup K U)]
     {C : Type*} [TopologicalSpace C] [ChartedSpace ℂ C] [IsManifold 𝓘(ℂ, ℂ) ∞ C]
     [T2Space C] [CompactSpace C] [ConnectedSpace C]
-    {f : C → OeljeklausTomaManifold K U}
+    {f : C → OeljeklausTomaManifold K U σ}
     (hf : ContMDiff 𝓘(ℂ, ℂ) 𝓘(ℂ, OTAmbientSpace K) ∞ f) :
-    ∃ y₀ : OeljeklausTomaManifold K U, ∀ x : C, f x = y₀ := by
+    ∃ y₀ : OeljeklausTomaManifold K U σ, ∀ x : C, f x = y₀ := by
   refine SmoothTwoForm.eq_const_of_leaf_holomorphic_normedSpace
     (F := ComplexPlace K → ℂ) isSemipositive_otForm
     isClosed_otForm finrank_ker_otForm one_le_infty_withTop mextDerivₗ_otHalfDC (fun y ↦ ?_) hf
-  obtain ⟨z, rfl⟩ := quotientProj_surjective (K := K) (U := U) y
-  exact ⟨otLeafImmersion (U := U) z, injective_otLeafImmersion (U := U) z,
-    contMDiff_otLeafImmersion (U := U) z, isIntegralManifold_otLeafImmersion (U := U) z,
-    leaf_otZeroFoliation_subset_range (U := U) z⟩
+  obtain ⟨z, rfl⟩ := quotientProj_surjective (K := K) (U := U) (σ := σ) y
+  exact ⟨otLeafImmersion (U := U) (σ := σ) z, injective_otLeafImmersion (U := U) (σ := σ) z,
+    contMDiff_otLeafImmersion (U := U) (σ := σ) z,
+    isIntegralManifold_otLeafImmersion (U := U) (σ := σ) z,
+    leaf_otZeroFoliation_subset_range (U := U) (σ := σ) z⟩
 
-/-- Every Oeljeklaus--Toma manifold `OeljeklausTomaManifold K U` contains no compact complex curves
-(`1`-dimensional compact complex analytic submanifolds). -/
+/-- Every Oeljeklaus--Toma manifold `OeljeklausTomaManifold K U σ` contains no compact complex
+curves (`1`-dimensional compact complex analytic submanifolds) (Theorem 2.9, `main.tex:316`). -/
 theorem not_isCompact_isComplexCurveSubmanifold_oeljeklausTomaManifold
     {K : Type*} [Field K] [NumberField K] {U : Subgroup (𝓞 K)ˣ}
+    {σ : ComplexEmbeddingChoice K}
     [Fact (0 < NumberField.InfinitePlace.nrRealPlaces K)]
     [Fact (NumberField.IsAdmissibleSubgroup K U)]
-    {C : Set (OeljeklausTomaManifold K U)}
+    {C : Set (OeljeklausTomaManifold K U σ)}
     (hC : Complex.IsComplexCurveSubmanifold 𝓘(ℂ, OTAmbientSpace K) C) (hcpt : IsCompact C) :
     False := by
   refine SmoothTwoForm.not_isCompact_isComplexCurveSubmanifold isSemipositive_otForm
     isClosed_otForm finrank_ker_otForm one_le_infty_withTop mextDerivₗ_otHalfDC
     (ComplexPlace K → ℂ) (fun y ↦ ?_) hC hcpt
-  obtain ⟨z, rfl⟩ := quotientProj_surjective (K := K) (U := U) y
-  exact ⟨otLeafImmersion (U := U) z, injective_otLeafImmersion (U := U) z,
-    contMDiff_otLeafImmersion (U := U) z, isIntegralManifold_otLeafImmersion (U := U) z,
-    leaf_otZeroFoliation_subset_range (U := U) z⟩
+  obtain ⟨z, rfl⟩ := quotientProj_surjective (K := K) (U := U) (σ := σ) y
+  exact ⟨otLeafImmersion (U := U) (σ := σ) z, injective_otLeafImmersion (U := U) (σ := σ) z,
+    contMDiff_otLeafImmersion (U := U) (σ := σ) z,
+    isIntegralManifold_otLeafImmersion (U := U) (σ := σ) z,
+    leaf_otZeroFoliation_subset_range (U := U) (σ := σ) z⟩
 
 end QuotientFoliationAndCurves
 

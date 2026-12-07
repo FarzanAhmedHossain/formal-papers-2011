@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Lei Zhou, Wei Yu, "On Noisy Network Coding
-   for a Gaussian Relay Chain Network with Correlated Noises", arXiv:1110.5000 (v1),
-   https://arxiv.org/abs/1110.5000v1. Original paper copyright (c) 2011 the author(s), licensed
+   for a Gaussian Relay Chain Network with Correlated Noises", arXiv:1110.5000 (v2),
+   https://arxiv.org/abs/1110.5000v2. Original paper copyright (c) 2011 the author(s), licensed
    under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/3.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
@@ -22,7 +22,7 @@ network coding cut rates $R(\mathcal{S}_1)$, $R(\mathcal{S}_2)$, $R(\mathcal{S}_
 correlated-noise scenario, the cut-set gaps $\Delta(\mathcal{S}_1)$, $\Delta(\mathcal{S}_2)$,
 $\Delta(\mathcal{S}_3)$, and the unbounded-gap theorem from Section III of Lei Zhou and Wei Yu,
 *"On Noisy Network Coding for a Gaussian Relay Chain Network with Correlated Noises"*
-(`arXiv:1110.5000v1`).
+(`arXiv:1110.5000v2`).
 
 ## Main declarations
 

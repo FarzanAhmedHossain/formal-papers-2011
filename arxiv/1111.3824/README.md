@@ -1,20 +1,22 @@
-# Higher-order Erdős–Szekeres theorems (`arXiv:1111.3824v2`)
+# Higher-order Erdős–Szekeres theorems (`arXiv:1111.3824v3`)
 
-Lean 4 formalization of Marek Eliáš and Jiří Matoušek, *Higher-order Erdős–Szekeres theorems* (`arXiv:1111.3824v2`, revised March 2012, full version).
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Marek Eliáš and Jiří Matoušek, *Higher-order Erdős–Szekeres theorems* (`arXiv:1111.3824v3`, revised March 2012, full version).
 
 ## Source & Attribution
 
 - **Title**: *Higher-order Erdős–Szekeres theorems*
 - **Author(s)**: Marek Eliáš, Jiří Matoušek
 - **Copyright**: Copyright © 2011–2012 Marek Eliáš, Jiří Matoušek (retained under CC BY 3.0).
-- **Source**: https://arxiv.org/abs/1111.3824 (`arXiv:1111.3824v2`, submitted 2011-11-16, revised 2012-03-22); arXiv cs.CG, math.CO
+- **Source**: https://arxiv.org/abs/1111.3824 (`arXiv:1111.3824v3`, submitted 2011-11-16, revised 2012-03-22); arXiv cs.CG, math.CO
 - **Source Paper License**: Creative Commons Attribution 3.0 Unported (CC BY 3.0) (https://creativecommons.org/licenses/by/3.0/, legal code: https://creativecommons.org/licenses/by/3.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Sections 5–6 of CC BY 3.0; see https://creativecommons.org/licenses/by/3.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-Every compiled definition, lemma, proposition, theorem, corollary, and geometric example in `arxiv.tex` (`arXiv:1111.3824v2`, revised March 2012, full version) is formalized and proved completely under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with no additional axioms or external conjectures assumed.
+Every compiled definition, lemma, proposition, theorem, corollary, and geometric example in `arxiv.tex` (`arXiv:1111.3824v3`, revised March 2012, full version) is formalized and proved completely under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with no additional axioms or external conjectures assumed.
 
 ## Module Structure
 
@@ -35,7 +37,7 @@ Reusable paper-independent background on transitive hypergraph colorings and sma
 
 ## Main Result Map
 
-| Source item (`arXiv:1111.3824v2`) | Lean declaration (`Papers.arxiv_1111_3824`) |
+| Source item (`arXiv:1111.3824v3`) | Lean declaration (`Papers.arxiv_1111_3824`) |
 |:--- |:--- |
 | Theorem 1.1 | `erdos_szekeres_monotone`, `erdosSzekeresNumber_one_eq` |
 | Theorem 1.2 | `erdos_szekeres_convex_concave`, `erdosSzekeresNumber_two_eq` |

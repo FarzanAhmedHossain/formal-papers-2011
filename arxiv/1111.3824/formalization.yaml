@@ -4,7 +4,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-1111.3824"
-  description: "Lean 4 formalization of \"Higher-order Erdős–Szekeres theorems\" (arXiv:1111.3824v2)."
+  description: "Lean 4 formalization of \"Higher-order Erdős–Szekeres theorems\" (arXiv:1111.3824v3)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -24,7 +24,7 @@ sources:
     url: "https://arxiv.org/abs/1111.3824"
     source_category: "arxiv"
     arxiv: "1111.3824"
-    arxiv_version: "v2"
+    arxiv_version: "v3"
     submitted_date: "2011-11-16"
     updated_date: "2012-03-22"
 

@@ -11,8 +11,8 @@ module
 -/
 
 public import Papers.arxiv_1111_4108.Defs
-public import Papers.arxiv_1111_4108.OffDiagonalSteps
 
+import Papers.arxiv_1111_4108.OffDiagonalSteps
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Module
 
@@ -53,7 +53,7 @@ private theorem four_mul_c4 {c2 : R} (hc2 : (2 : R) * c2 = 1) :
     (4 : R) * (c2 * c2) = ((2 : R) * c2) * ((2 : R) * c2) := by ring
     _ = 1 := by rw [hc2, one_mul]
 
-/-! ### Step 5: equations (41)-(51) -/
+/-! ### Step 5: equations (43)-(51) -/
 
 private theorem step5_case51 (hn : 3 ≤ n) (hpq : p ≠ q)
     (φ : Matrix (Fin n) (Fin n) R →ₗ[R] Matrix (Fin n) (Fin n) R →ₗ[R] X)
@@ -703,9 +703,9 @@ end OffDiagonalSteps5To11
 
 /-! ### Theorem 2.3 -/
 
-/-- Over any commutative ring `R` with `6` invertible and `3 ≤ n`, every off-diagonal matrix
-unit `Matrix.single p q (1 : R)` (`p ≠ q`) is a Jordan product determined point in
-`Matrix (Fin n) (Fin n) R`. -/
+/-- Theorem 2.3 (`main.tex:176-398`): over any commutative ring `R` with `6` invertible and
+`3 ≤ n`, every off-diagonal matrix unit `Matrix.single p q (1 : R)` (`p ≠ q`) is a Jordan product
+determined point in `Matrix (Fin n) (Fin n) R`. -/
 theorem isJordanProductDeterminedPoint_single_ne.{u, v} {R : Type u} [CommRing R]
     (h6 : IsUnit (6 : R)) {n : ℕ} (hn : 3 ≤ n) {p q : Fin n} (hpq : p ≠ q) :
     IsJordanProductDeterminedPoint.{u, v} (Matrix.single p q (1 : R)) := by

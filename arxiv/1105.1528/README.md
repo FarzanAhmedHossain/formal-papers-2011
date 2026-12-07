@@ -1,5 +1,7 @@
 # Formalization of `arXiv:1105.1528v1`: *Adams type inequalities and related elliptic partial differential equations in dimension four*
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 This directory contains a complete Lean 4 formalization of Yunyan Yang's paper *Adams type inequalities and related elliptic partial differential equations in dimension four* (`arXiv:1105.1528v1`, compiled source `dim4-2.tex`).
 
 Every definition, construction, lemma, and theorem in `dim4-2.tex` (`Theorem A`, `Theorem 1.1`, `Theorem 1.2`, `Lemma 2.1`, `Lemma 3.1`–`Lemma 3.10`, and `Theorem 1.3`–`Theorem 1.6`, together with the explicit model nonlinearity in eqs. (1.21)–(1.22)) is formalized with zero `sorry`s strictly under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`). One repairable statement omission in `Lemma 3.5` (omitted Carathéodory continuity in `s`) is illustrated by a counterexample, repaired under the paper's standing continuity assumption, and used in full downstream proofs as documented in [Formalization Notes](#formalization-notes).

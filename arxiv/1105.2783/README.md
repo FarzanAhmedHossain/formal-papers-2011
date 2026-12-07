@@ -1,5 +1,7 @@
 # $p$-ary sequences with six-valued cross-correlation function: a new decimation of Niho type
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 - **Authors**: Yuhua Sun, Hui Li, Zilong Wang, and Tongjiang Yan
 - **Preprint**: `arXiv:1105.2783v1` (https://arxiv.org/abs/1105.2783)
 - **Axioms**: Standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`)

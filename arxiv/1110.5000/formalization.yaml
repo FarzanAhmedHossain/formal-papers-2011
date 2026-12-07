@@ -23,7 +23,7 @@ sources:
     url: "https://arxiv.org/abs/1110.5000"
     source_category: "arxiv"
     arxiv: "1110.5000"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     submitted_date: "2011-10-22"
     updated_date: "2011-12-09"
 

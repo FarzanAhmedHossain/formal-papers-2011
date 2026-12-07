@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-1105.4374"
-  description: "Lean 4 formalization of \"A Sharp inequality for holomorphic functions on the polydisc\" (arXiv:1105.4374v1)."
+  description: "Lean 4 formalization of \"A Sharp inequality for holomorphic functions on the polydisc\" (arXiv:1105.4374v3)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -12,17 +12,17 @@ sources:
   - title: "A Sharp inequality for holomorphic functions on the polydisc"
     authors:
       - "Marijan Marković"
-    id: "https://arxiv.org/abs/1105.4374v1"
+    id: "https://arxiv.org/abs/1105.4374v3"
     type: "article"
     relationship: "formalizes"
     license: "CC-BY-3.0"
     license_url: "https://creativecommons.org/licenses/by/3.0/"
     author_endorsement: "not-contacted"
     year: 2011
-    url: "https://arxiv.org/abs/1105.4374v1"
+    url: "https://arxiv.org/abs/1105.4374v3"
     source_category: "arxiv"
     arxiv: "1105.4374"
-    arxiv_version: "v1"
+    arxiv_version: "v3"
     venue: "arXiv math.CV (2011)"
 
 related_formalizations:

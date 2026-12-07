@@ -11,7 +11,7 @@ import Mathlib.GroupTheory.Perm.ViaEmbedding
 
 This module develops the facet-gluing machinery for Section 7 (`Spherical cone-manifolds`) of
 François Fillastre, *Polygons of the Lorentzian plane and spherical simplexes*
-(`arXiv:1111.3511v3`), under standard Lean axioms:
+(`arXiv:1111.3511v2`), under standard Lean axioms:
 
 1. **Facet collapse and lifting**: `collapseIndex`, `collapseAngles`, `collapseLiftVec`,
    `collapseLinearIsometry`, and the isometric identification `facetEquivCollapse` between
@@ -39,7 +39,7 @@ François Fillastre, *Polygons of the Lorentzian plane and spherical simplexes*
 
 ## Source correspondence
 
-- `polymink3b.tex` (`arXiv:1111.3511v3`), Section 7 (`Spherical
+- `polymink3b.tex` (`arXiv:1111.3511v2`), Section 7 (`Spherical
   cone-manifolds`, lines 642–652).
 
 ## Formalization notes

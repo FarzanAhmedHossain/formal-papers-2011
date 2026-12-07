@@ -1,5 +1,7 @@
 # Modified $q$-Genocchi Numbers and Polynomials with Weight $(\alpha, \beta)$ (`arXiv:1112.5902`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Serkan Araci, Mehmet Açikgöz, Feng Qi, and Hassan Jolany, *"A note on the modified $q$-Genocchi numbers and polynomials with weight $(\alpha, \beta)$ and their interpolation function at negative integers"* (`arXiv:1112.5902`, *Journal of Fasciculi mathematici*, Politechnika Poznanska. Instytut Matematyki, No. 51 (2013), 21–32).
 
 ## Formalization Notes
@@ -59,7 +61,7 @@ The notes below record the mathematical statement discrepancies found while form
 - **Title**: *A note on the modified q-Genocchi numbers and polynomials with weight (\alpha,\beta) and their interpolation function at negative integers*
 - **Author(s)**: Serkan Araci, Mehmet Açikgöz, Feng Qi, Hassan Jolany
 - **Copyright**: Copyright © 2011 Serkan Araci, Mehmet Açikgöz, Feng Qi, Hassan Jolany (retained under CC BY 3.0).
-- **Source**: https://arxiv.org/abs/1112.5902 (`arXiv:1112.5902`, preprint submitted 2011-12-26); Journal of Fasciculi mathematici, Politechnika Poznanska. Instytut Matematyki, No. 51 (2013), 21-32
+- **Source**: https://arxiv.org/abs/1112.5902 (`arXiv:1112.5902v2`, preprint submitted 2011-12-26); Journal of Fasciculi mathematici, Politechnika Poznanska. Instytut Matematyki, No. 51 (2013), 21-32
 - **Source Paper License**: Creative Commons Attribution 3.0 Unported (CC BY 3.0) (https://creativecommons.org/licenses/by/3.0/, legal code: https://creativecommons.org/licenses/by/3.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Sections 5–6 of CC BY 3.0; see https://creativecommons.org/licenses/by/3.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

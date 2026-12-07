@@ -1,5 +1,7 @@
 # Reciprocal Properties of Pythagorean Triangles (`arXiv:1110.0217v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 During the Lean 4 formalization of Konstantine Zelator's *Reciprocal Properties of Pythagorean triangles* (`main.tex`, `arXiv:1110.0217v1`), two statement discrepancies were identified in Section 5. Both are accompanied by compiling counterexamples and sharp amended theorems in `Papers/arxiv_1110_0217/MainTheorems.lean`.

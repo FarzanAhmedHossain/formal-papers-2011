@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Lei Zhou, Wei Yu, "On Noisy Network Coding
-   for a Gaussian Relay Chain Network with Correlated Noises", arXiv:1110.5000 (v1),
-   https://arxiv.org/abs/1110.5000v1. Original paper copyright (c) 2011 the author(s), licensed
+   for a Gaussian Relay Chain Network with Correlated Noises", arXiv:1110.5000 (v2),
+   https://arxiv.org/abs/1110.5000v2. Original paper copyright (c) 2011 the author(s), licensed
    under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/3.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
@@ -25,7 +25,7 @@ import TauCeti.Probability.ProbabilityMassFunction.Finite
 This module formalizes the channel model, Gaussian block mutual information formulas, cut-set
 capacity upper bounds, and discrete/Gaussian noisy network coding rate definitions from Sections II
 and III of Lei Zhou and Wei Yu, *"On Noisy Network Coding for a Gaussian Relay Chain Network with
-Correlated Noises"* (`arXiv:1110.5000v1`).
+Correlated Noises"* (`arXiv:1110.5000v2`).
 
 ## Main declarations
 

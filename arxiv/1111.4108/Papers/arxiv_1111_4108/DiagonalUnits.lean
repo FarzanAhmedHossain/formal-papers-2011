@@ -556,8 +556,8 @@ private theorem diag_eq20 (hc2 : 2 * c2 = 1)
 
 end DiagHelpers
 
-/-- Over any commutative ring `R` with `2` invertible and `3 ≤ n`, every diagonal matrix unit
-`Matrix.single s s (1 : R)` is a Jordan product determined point in
+/-- Theorem 2.2 (`main.tex:48-175`): over any commutative ring `R` with `2` invertible and `3 ≤ n`,
+every diagonal matrix unit `Matrix.single s s (1 : R)` is a Jordan product determined point in
 `Matrix (Fin n) (Fin n) R`. -/
 theorem isJordanProductDeterminedPoint_single_diag_of_isUnit_two.{u, v} {R : Type u} [CommRing R]
     (h2 : IsUnit (2 : R)) {n : ℕ} (hn : 3 ≤ n) (s : Fin n) :
@@ -664,8 +664,8 @@ theorem isJordanProductDeterminedPoint_single_diag_of_isUnit_two.{u, v} {R : Typ
       · exact h8 i j hi hj hij
   exact sum_apply_eq_zero_of_single_relations h2 hn φ hsymm h21 h22 h23 x y hsum
 
-/-- Over any commutative ring `R` with `6` invertible and `3 ≤ n`, every diagonal matrix unit
-`Matrix.single s s (1 : R)` is a Jordan product determined point in
+/-- Theorem 2.2 (`main.tex:48-175`): over any commutative ring `R` with `6` invertible and `3 ≤ n`,
+every diagonal matrix unit `Matrix.single s s (1 : R)` is a Jordan product determined point in
 `Matrix (Fin n) (Fin n) R`. -/
 theorem isJordanProductDeterminedPoint_single_diag.{u, v} {R : Type u} [CommRing R]
     (h6 : IsUnit (6 : R)) {n : ℕ} (hn : 3 ≤ n) (s : Fin n) :

@@ -8,7 +8,7 @@ module
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Marijan Marković,
 "A Sharp inequality for holomorphic functions on the polydisc",
-arXiv:1105.4374v1, https://arxiv.org/abs/1105.4374v1. Original paper
+arXiv:1105.4374v3, https://arxiv.org/abs/1105.4374v3. Original paper
 copyright (c) 2011 Marijan Marković, licensed under CC BY 3.0
 (https://creativecommons.org/licenses/by/3.0/), provided without warranties
 (see Sections 5-6 of https://creativecommons.org/licenses/by/3.0/legalcode).
@@ -30,7 +30,7 @@ import Mathlib.MeasureTheory.Constructions.Polish.Basic
 Completes Littlewood's 1928 radial limit theorem (`ae_tendsto_radial_subharmonicEReal`), boundary
 integrability (`integrable_subharmonicRadialBoundaryValue`), and Smirnov–Privalov Poisson
 majorization (`subharmonicEReal_le_diskPoissonIntegral_of_unifIntegrable_pos`) on
-`Metric.ball (0 : ℂ) 1` for Section 2 of Marković's `arXiv:1105.4374v1`.
+`Metric.ball (0 : ℂ) 1` for Section 2 of Marković's `arXiv:1105.4374v3`.
 
 ## Source correspondence
 

@@ -8,7 +8,7 @@ module
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Marijan Marković,
 "A Sharp inequality for holomorphic functions on the polydisc",
-arXiv:1105.4374v1, https://arxiv.org/abs/1105.4374v1. Original paper
+arXiv:1105.4374v3, https://arxiv.org/abs/1105.4374v3. Original paper
 copyright (c) 2011 Marijan Marković, licensed under CC BY 3.0
 (https://creativecommons.org/licenses/by/3.0/), provided without warranties
 (see Sections 5-6 of https://creativecommons.org/licenses/by/3.0/legalcode).
@@ -25,7 +25,7 @@ import Mathlib.Analysis.Complex.Harmonic.MeanValue
 /-!
 # Privalov Spaces $h^p_{PL}$, Szegő Outer Majorants, and Lemma 2.1
 
-Formalizes Section 2 (`main.tex` lines 570–712) of Marković's `arXiv:1105.4374v1`:
+Formalizes Section 2 (`main.tex` lines 570–712) of Marković's `arXiv:1105.4374v3`:
 
 * The Privalov spaces `IsPrivalov p u` / `PrivalovSpace p` (`h^p_{PL}`, `main.tex:575-579`),
   radial boundary value `privalovBoundaryValue`, radial a.e. convergence, and radial $L^p$

@@ -96,7 +96,7 @@ a Tight-Frame Based Algorithm"*, `arXiv:1109.0217v1`.
 
 ## Formalization notes
 
-See `Papers/arxiv_1109_0217/README.md` (`## Formalization Notes`); no statement discrepancies arise
+See `README.md` (`## Formalization Notes`); no statement discrepancies arise
 in Section II (the finite-grid boundary condition in `bSpline1DFilter` uses standard symmetric
 boundary reflection).
 -/

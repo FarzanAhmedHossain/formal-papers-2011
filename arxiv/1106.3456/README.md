@@ -1,5 +1,7 @@
 # Conditional and Unique Coloring of Graphs (`arXiv:1106.3456v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of P. Venkata Subba Reddy and K. Viswanathan Iyer, *Conditional and Unique
 Coloring of Graphs* (`arXiv:1106.3456v1`), compiled in `Papers.arxiv_1106_3456` strictly under
 standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s and zero
@@ -7,7 +9,7 @@ external axioms.
 
 **Formalization scope**: All sound definitions, propositions, and theorems in the compiled source
 (`main.tex`, lines 24–169) are proved in full; Section 2 Proposition 4 (`r ≥ 2`) and Section 3
-Theorem 5 (`h = 2` vs `3 ≤ h`) include counterexamples and adjusted formulations (`## Formalization Notes`); and
+Theorem 5 (`h = 2` vs `3 ≤ h`) include counterexamples and adjusted formulations ([Formalization Notes](#formalization-notes)); and
 Section 3, Theorem 2 (`main.tex:101-103`) is shown not to hold as stated by a `12`-vertex counterexample under
 standard Lean axioms only (`Papers.arxiv_1106_3456.thm2_disproof`), with sharp valid subcases
 proved alongside. No other result in the paper depends on Theorem 2.
@@ -46,8 +48,9 @@ and amended theorems are machine-checked in Lean 4 under standard Lean axioms (`
 - **Valid special cases formalized**: `Papers.arxiv_1106_3456.thm2_r_eq_one` (`r = 1`),
   `Papers.arxiv_1106_3456.thm2_r_eq_two` (`r = 2`, when `V₁ ∪ V₂ = V`), and
   `Papers.arxiv_1106_3456.thm2_completeBipartite` (`K_{m,n}` for `0 < r ≤ min m n`).
-- **Downstream impact**: All other statements in `main.tex` (Section 2 and Section 3 Theorems 1
-  and 3–7) are logically independent of Section 3, Theorem 2 and are formalized in full.
+- **Downstream impact**: None — all remaining propositions and theorems in `main.tex` (Section 2
+  and Section 3 Theorems 1 and 3–7) are logically independent of Section 3, Theorem 2 and are
+  formalized in full.
 
 ### 2. Section 2, Proposition 4 (`pro4`, `main.tex:73-91`, `arXiv:1106.3456v1`) — Missing `r ≥ 2`
 
@@ -95,21 +98,6 @@ and amended theorems are machine-checked in Lean 4 under standard Lean axioms (`
 - **Source Paper License**: Creative Commons Attribution 3.0 Unported (CC BY 3.0) (https://creativecommons.org/licenses/by/3.0/, legal code: https://creativecommons.org/licenses/by/3.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Sections 5–6 of CC BY 3.0; see https://creativecommons.org/licenses/by/3.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
-
-## Refuted Key Results
-
-- **Section 3, Theorem 2** (`main.tex:101-103`, `arXiv:1106.3456v1`): Disproved under standard
-  Lean axioms only by `Papers.arxiv_1106_3456.thm2_disproof` (with standing- and
-  local-hypothesis non-vacuity witness `Papers.arxiv_1106_3456.thm2_counterexample_nonvacuous`
-  and explicit `(5, 3)`-coloring witness `Papers.arxiv_1106_3456.thm2_counterexample` on a
-  `12`-vertex bipartite graph with `|S₁| = |S₂| = 3`, `r = 3`, and `χ_3(G) ≤ 5 < 6 = 2 * 3`).
-  Valid special cases are proved in `Papers.arxiv_1106_3456.thm2_r_eq_one`,
-  `Papers.arxiv_1106_3456.thm2_r_eq_two`, and
-  `Papers.arxiv_1106_3456.thm2_completeBipartite`. See [Formalization Notes](#formalization-notes).
-
-Downstream results not formalized (depend on refuted Section 3, Theorem 2): None — all remaining
-propositions and theorems in `main.tex` are logically independent of Section 3, Theorem 2 and are
-formalized in full.
 
 ## Module Architecture
 

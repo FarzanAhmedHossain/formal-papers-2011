@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Xu Yuming, "The matrices of argumentation
-   frameworks", arXiv:1110.1416 (v1), https://arxiv.org/abs/1110.1416. Original paper copyright
+   frameworks", arXiv:1110.1416 (v2), https://arxiv.org/abs/1110.1416. Original paper copyright
    (c) 2011 the author(s), licensed under CC BY 3.0
    (https://creativecommons.org/licenses/by/3.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/3.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ import Papers.arxiv_1110_1416.Semantics
 Formalizes Theorems 10, 13, and 16, the remark following Theorem 16, Lemma 19, both the
 sufficiency direction and sharp necessary-and-sufficient characterization for Theorem 20, and the
 Section 8 grounded-extension matrix-block criterion in Xu Yuming, *The matrices of argumentation
-frameworks* (`arXiv:1110.1416v1`).
+frameworks* (`arXiv:1110.1416v2`).
 
 ## Main declarations
 

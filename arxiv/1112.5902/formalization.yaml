@@ -26,6 +26,7 @@ sources:
     url: "https://arxiv.org/abs/1112.5902"
     source_category: "arxiv"
     arxiv: "1112.5902"
+    arxiv_version: "v2"
     submitted_date: "2011-12-26"
     updated_date: "2012-01-27"
     venue: "Journal of Fasciculi mathematici, Politechnika Poznanska. Instytut Matematyki, No. 51 (2013), 21-32"

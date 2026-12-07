@@ -1,5 +1,7 @@
 # Networked Controller Design using Packet Delivery Prediction in Mesh Networks (`arXiv:1103.5405v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the mathematical definitions, recursive Bayesian network estimators,
 separation principle, stochastic dynamic programming optimality theorem, comparative suboptimal
 controller bounds, computational complexity bounds, and concrete 5-node mesh / $2 \times 2$ LTI

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Joe Neeman, "A law of large numbers for
-   weighted plurality", arXiv:1106.5423 (v1), https://arxiv.org/abs/1106.5423v1. Original paper
+   weighted plurality", arXiv:1106.5423 (v2), https://arxiv.org/abs/1106.5423v2. Original paper
    copyright (c) 2011 the author(s), licensed under CC BY 3.0
    (https://creativecommons.org/licenses/by/3.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/3.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ import Mathlib.Tactic.FinCases
 # Linear Programming Characterization and Converse to the Plurality LLN
 
 Linear programming duality and the converse direction (`Theorem 2.6(b)`) from Joe Neeman, *A law of
-large numbers for weighted plurality* (`arXiv:1106.5423v1`):
+large numbers for weighted plurality* (`arXiv:1106.5423v2`):
 
 1. **Fairness / neutrality reduction (Proposition 2.7)**: under neutrality, weighted plurality
    reduces to checking `voteWeight w x b ≤ voteWeight w x a` whenever `f x = a` for a single
@@ -60,7 +60,7 @@ large numbers for weighted plurality* (`arXiv:1106.5423v1`):
 
 ## Source correspondence
 
-From `plurality.tex` (`arXiv:1106.5423v1`):
+From `plurality.tex` (`arXiv:1106.5423v2`):
 - Section 2.3, Proposition 2.7 (`plurality.tex:306-313`):
   `voteWeight_le_of_isNeutral`, `isWeightedPluralityWith_iff_of_isNeutral`,
   `isWeightedPlurality_iff_of_isNeutral`.

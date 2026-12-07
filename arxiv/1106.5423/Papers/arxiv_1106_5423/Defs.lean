@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Joe Neeman, "A law of large numbers for
-   weighted plurality", arXiv:1106.5423 (v1), https://arxiv.org/abs/1106.5423v1. Original paper
+   weighted plurality", arXiv:1106.5423 (v2), https://arxiv.org/abs/1106.5423v2. Original paper
    copyright (c) 2011 the author(s), licensed under CC BY 3.0
    (https://creativecommons.org/licenses/by/3.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/3.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ import Mathlib.Data.Fin.VecNotation
 # Core Definitions, Neutrality, Weighted Plurality, and Voter Effect
 
 Core definitions and foundational properties from Joe Neeman, *A law of large numbers for
-weighted plurality* (`arXiv:1106.5423v1`):
+weighted plurality* (`arXiv:1106.5423v2`):
 
 1. **Neutrality**: `IsNeutral` for social choice functions `(ι → α) → α`, binary equivalence with
    anti-symmetry on `Fin 2`, and Example 2.2 comparing odd simple majority, even coordinate
@@ -46,7 +46,7 @@ weighted plurality* (`arXiv:1106.5423v1`):
 
 ## Source correspondence
 
-From `plurality.tex` (`arXiv:1106.5423v1`):
+From `plurality.tex` (`arXiv:1106.5423v2`):
 - Section 2, Definition 2.1 (`plurality.tex:63-68`): `IsNeutral`.
 - Section 2, binary remark (`plurality.tex:70-72`): `isNeutral_fin_two_iff`.
 - Section 2, Example 2.2 (`plurality.tex:74-94`): `simpleMajority`,

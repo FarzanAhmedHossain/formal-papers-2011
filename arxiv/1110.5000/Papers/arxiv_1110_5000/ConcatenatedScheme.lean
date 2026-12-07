@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Lei Zhou, Wei Yu, "On Noisy Network Coding
-   for a Gaussian Relay Chain Network with Correlated Noises", arXiv:1110.5000 (v1),
-   https://arxiv.org/abs/1110.5000v1. Original paper copyright (c) 2011 the author(s), licensed
+   for a Gaussian Relay Chain Network with Correlated Noises", arXiv:1110.5000 (v2),
+   https://arxiv.org/abs/1110.5000v2. Original paper copyright (c) 2011 the author(s), licensed
    under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/3.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
@@ -18,7 +18,7 @@ import Mathlib.Tactic.FinCases
 # An Optimal Concatenated Scheme for the Four-Node Gaussian Relay Chain Network
 
 This module formalizes Section IV and Figure 2 of Lei Zhou and Wei Yu, *"On Noisy Network Coding
-for a Gaussian Relay Chain Network with Correlated Noises"* (`arXiv:1110.5000v1`, lines 443–557).
+for a Gaussian Relay Chain Network with Correlated Noises"* (`arXiv:1110.5000v2`, lines 443–557).
 When the destination noise $Z_3$ is independent of the relay noises $(Z_1, Z_2)$
 ($\rho_{13} = \rho_{23} = 0$), concatenating a correlation-aware noisy network coding (NNC) first
 stage across the three-node Gaussian relay channel $X \to Y_1 : X_1 \to Y_2$ with a

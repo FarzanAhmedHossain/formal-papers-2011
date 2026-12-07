@@ -11,7 +11,7 @@ This module develops the polyhedral support-cone geometry on `Fin n → ℝ`, th
 spherical-orthoscheme carriers, facets, and interior dihedral angles on the unit sphere of
 `CoareaSpace`, together with the cyclic-shift and order-reversal linear isometries,
 following Sections 4–7 of François Fillastre, *Polygons of the Lorentzian plane and spherical
-simplexes* (`arXiv:1111.3511v3`):
+simplexes* (`arXiv:1111.3511v2`):
 
 1. **Open and closed support cones**: `openSupportCone`,
    `closedSupportCone`, `supportConvexCone`, openness, closedness,
@@ -70,7 +70,7 @@ simplexes* (`arXiv:1111.3511v3`):
 
 ## Source correspondence
 
-- `polymink3b.tex` (`arXiv:1111.3511v3`), Sections 4–7:
+- `polymink3b.tex` (`arXiv:1111.3511v2`), Sections 4–7:
   - Section 4 (lines 461–482, support-vector cone and cyclic reindexing): `openSupportCone`,
     `closedSupportCone`, `supportConvexCone`, `openSupportCone_nonempty`,
     `closure_openSupportCone_eq_closedSupportCone`,

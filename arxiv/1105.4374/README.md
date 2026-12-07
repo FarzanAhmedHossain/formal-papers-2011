@@ -1,7 +1,9 @@
-# A Sharp Inequality for Holomorphic Functions on the Polydisc (`arXiv:1105.4374v1`)
+# A Sharp Inequality for Holomorphic Functions on the Polydisc (`arXiv:1105.4374v3`)
+
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Complete Lean 4 formalization of Marijan Marković, *"A Sharp inequality for holomorphic functions
-on the polydisc"* (`arXiv:1105.4374v1`, `math.CV`, 2011), proved natively under standard Lean
+on the polydisc"* (`arXiv:1105.4374v3`, `math.CV`, 2011), proved natively under standard Lean
 axioms with zero megatheorems and zero `sorry`s.
 
 ## Mathematical Summary
@@ -69,7 +71,7 @@ From Theorem 1.3 and conformal invariance, the formalization establishes:
 ## Formalization Notes
 
 This section records four local mathematical discrepancies identified while formalizing Marijan
-Marković, *"A Sharp inequality for holomorphic functions on the polydisc"* (`arXiv:1105.4374v1`,
+Marković, *"A Sharp inequality for holomorphic functions on the polydisc"* (`arXiv:1105.4374v3`,
 `main.tex`), together with their machine-checked counterexamples, non-vacuity witnesses, and sharp
 repaired theorems proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 None of these four local discrepancies affect the paper's main theorems (**Theorem 1.3**,
@@ -185,7 +187,7 @@ None of these four local discrepancies affect the paper's main theorems (**Theor
 - **Title**: *A Sharp inequality for holomorphic functions on the polydisc*
 - **Author(s)**: Marijan Marković
 - **Copyright**: Copyright © 2011 Marijan Marković (retained under CC BY 3.0).
-- **Source**: https://arxiv.org/abs/1105.4374v1 (`arXiv:1105.4374v1`); arXiv math.CV (2011)
+- **Source**: https://arxiv.org/abs/1105.4374v3 (`arXiv:1105.4374v3`); arXiv math.CV (2011)
 - **Source Paper License**: Creative Commons Attribution 3.0 Unported (CC BY 3.0) (https://creativecommons.org/licenses/by/3.0/, legal code: https://creativecommons.org/licenses/by/3.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Sections 5–6 of CC BY 3.0; see https://creativecommons.org/licenses/by/3.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

@@ -8,7 +8,7 @@ module
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Marijan Marković,
 "A Sharp inequality for holomorphic functions on the polydisc",
-arXiv:1105.4374v1, https://arxiv.org/abs/1105.4374v1. Original paper
+arXiv:1105.4374v3, https://arxiv.org/abs/1105.4374v3. Original paper
 copyright (c) 2011 Marijan Marković, licensed under CC BY 3.0
 (https://creativecommons.org/licenses/by/3.0/), provided without warranties
 (see Sections 5-6 of https://creativecommons.org/licenses/by/3.0/legalcode).
@@ -26,7 +26,7 @@ import Mathlib.MeasureTheory.Integral.Prod
 /-!
 # Theorem 1.3 and Corollaries 1.4–1.5 on the Unit Polydisc
 
-Proves the main results of Marković's `arXiv:1105.4374v1` on the unit polydisc $\mathbf{U}^n$:
+Proves the main results of Marković's `arXiv:1105.4374v3` on the unit polydisc $\mathbf{U}^n$:
 
 * **Theorem 1.3** (`main.tex:528-538`, proof at `main.tex:713-760`):
   for all dimensions `n : ℕ`, integers `2 ≤ m`, exponents `0 < p j`, and Hardy functions

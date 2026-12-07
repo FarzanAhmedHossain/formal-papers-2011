@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Kabalan Gaspard, "On the Applications of Cyclotomic Fields in Introductory Number Theory",
-arXiv:1110.4445 (v2), https://arxiv.org/abs/1110.4445. Original paper copyright (c) 2011-2012
+arXiv:1110.4445 (v3), https://arxiv.org/abs/1110.4445. Original paper copyright (c) 2011-2012
 Kabalan Gaspard, licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/3.0/legalcode,
 Sections 5-6). Modifications: mathematical statements and proofs translated and formalized in
@@ -15,7 +15,7 @@ import TauCeti.NumberTheory.Cyclotomic.Adjoin
 /-!
 # Gauss–Dirichlet Polynomials, Cyclotomic Norm Identities, and Pell Solutions ($p \equiv 1 \pmod 4$)
 This module formalizes the first part of Section 3 of Kabalan Gaspard, *On the Applications of
-Cyclotomic Fields in Introductory Number Theory* (`arXiv:1110.4445v2`, lines 636–876):
+Cyclotomic Fields in Introductory Number Theory* (`arXiv:1110.4445v3`, lines 636–876):
 Gauss–Dirichlet half-cyclotomic polynomials $q_{\pm 1}(X)$, their canonical integer-polynomial
 decomposition $q_{\pm 1}(X) = f(X) \pm \sqrt{p^*} g(X)$, Dirichlet's norm identities, and explicit
 cyclotomic solutions to Pell's equation $x^2 - p y^2 = 1$ for primes $p \equiv 1 \pmod 4$.

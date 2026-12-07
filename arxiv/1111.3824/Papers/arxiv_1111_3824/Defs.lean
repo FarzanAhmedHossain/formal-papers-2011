@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Marek Eliáš, Jiří Matoušek, "Higher-order
-   Erdős–Szekeres theorems", arXiv:1111.3824 (v2), https://arxiv.org/abs/1111.3824. Original
+   Erdős–Szekeres theorems", arXiv:1111.3824 (v3), https://arxiv.org/abs/1111.3824. Original
    paper copyright (c) 2011–2012 the author(s), licensed under CC BY 3.0
    (https://creativecommons.org/licenses/by/3.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/3.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ import Mathlib.Tactic.FieldSimp
 # Core Definitions for Higher-Order Erdős–Szekeres Theorems
 
 This module defines the basic planar point-set concepts from Sections 1 and 2 of Marek Eliáš and
-Jiří Matoušek, *Higher-order Erdős–Szekeres theorems* (`arXiv:1111.3824v2`):
+Jiří Matoušek, *Higher-order Erdős–Szekeres theorems* (`arXiv:1111.3824v3`):
 
 1. **Real sign function and recursive divided differences**: `realSign`, `pointDividedDiff`, and
    the bridge `pointDividedDiff_eq_lagrange_dividedDiff` to `Lagrange.dividedDiff`, giving
@@ -55,7 +55,7 @@ Jiří Matoušek, *Higher-order Erdős–Szekeres theorems* (`arXiv:1111.3824v2`
 
 ## Source correspondence
 
-Corresponds to `arxiv.tex` (`arXiv:1111.3824v2`):
+Corresponds to `arxiv.tex` (`arXiv:1111.3824v3`):
 - Section 1 (`Introduction`, lines 210–387): `IsKGeneralPosition`, `IsPositiveTuple`,
   `IsNegativeTuple`, `IsKthOrderMonotone`, `tupleSign`, `erdosSzekeresColoring`,
   `HasKthOrderMonotone`, `erdosSzekeresNumber`.

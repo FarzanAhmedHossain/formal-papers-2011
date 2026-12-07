@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Marek Eliáš, Jiří Matoušek, "Higher-order
-   Erdős–Szekeres theorems", arXiv:1111.3824 (v2), https://arxiv.org/abs/1111.3824. Original
+   Erdős–Szekeres theorems", arXiv:1111.3824 (v3), https://arxiv.org/abs/1111.3824. Original
    paper copyright (c) 2011–2012 the author(s), licensed under CC BY 3.0
    (https://creativecommons.org/licenses/by/3.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/3.0/legalcode). Modifications: mathematical
@@ -27,7 +27,7 @@ import Mathlib.Tactic.Ring
 This module formalizes the geometric low-order characterizations, the classical planar
 Erdős–Szekeres theorems, the existence and basic API of $\mathrm{ES}_k(n)$, the exact geometric
 evaluations for $k \in \{0, 1, 2\}$, and the main upper-bound theorem from Sections 1 and 3 of
-Marek Eliáš and Jiří Matoušek, *Higher-order Erdős–Szekeres theorems* (`arXiv:1111.3824v2`):
+Marek Eliáš and Jiří Matoušek, *Higher-order Erdős–Szekeres theorems* (`arXiv:1111.3824v3`):
 
 1. **First- and second-order monotonicity**: `segmentSlope`, `IsConvexConfig`, `IsConcaveConfig`,
    `isKthOrderMonotone_one_iff`, and `isKthOrderMonotone_two_iff`.
@@ -68,7 +68,7 @@ Marek Eliáš and Jiří Matoušek, *Higher-order Erdős–Szekeres theorems* (`
 
 ## Source correspondence
 
-Corresponds to `arxiv.tex` (`arXiv:1111.3824v2`):
+Corresponds to `arxiv.tex` (`arXiv:1111.3824v3`):
 - Section 1 (`Introduction`, lines 223–263): `erdos_szekeres_monotone` (Theorem 1.1) and
   `erdos_szekeres_convex_concave` (Theorem 1.2).
 - Section 1 (lines 283–287, 331–333): `erdosSzekeresNumber_zero`, `isKthOrderMonotone_one_iff`,

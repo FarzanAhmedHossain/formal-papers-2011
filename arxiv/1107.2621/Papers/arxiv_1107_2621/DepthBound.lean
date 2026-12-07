@@ -19,7 +19,7 @@ import PaperLib.RingTheory.GradedResolution.MonomialDepth
 
 Main depth theorems for squarefree monomial ideals generated in degree at least `d` when the
 degree-`d` squarefree monomial count exceeds `((n - d) / (n - d + 1)) * n.choose d`, following
-Popescu's paper (`main.tex`, `arXiv:1107.2621v1`).
+Popescu's paper (`main.tex`, `arXiv:1107.2621v3`).
 
 ## Main declarations
 
@@ -50,7 +50,7 @@ Popescu's paper (`main.tex`, `arXiv:1107.2621v1`).
 
 ## Source correspondence
 
-Cites `main.tex` (`arXiv:1107.2621v2`):
+Cites `main.tex` (`arXiv:1107.2621v3`):
 
 - Lines 225–241 (Proposition 1):
   `Papers.arxiv_1107_2621.depth_le_of_popescuRatioMulChoose_lt_squarefreeCount`.

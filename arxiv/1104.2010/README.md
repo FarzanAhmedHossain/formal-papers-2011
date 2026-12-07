@@ -1,11 +1,13 @@
-# Formalization of *Notes on Inhomogeneous Quantum Walks* (`arXiv:1104.2010v1`)
+# Formalization of *Notes on Inhomogeneous Quantum Walks* (`arXiv:1104.2010v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Source & Attribution
 
 - **Title**: *Notes on Inhomogeneous Quantum Walks*
 - **Author(s)**: Yutaka Shikano, Hosho Katsura
 - **Copyright**: Copyright © 2011 Yutaka Shikano, Hosho Katsura (retained under CC BY 3.0).
-- **Source**: https://arxiv.org/abs/1104.2010 (`arXiv:1104.2010v1`); DOI: https://doi.org/10.1063/1.3630169; AIP Conf. Proc. 1363, 151 (2011)
+- **Source**: https://arxiv.org/abs/1104.2010 (`arXiv:1104.2010v2`); DOI: https://doi.org/10.1063/1.3630169; AIP Conf. Proc. 1363, 151 (2011)
 - **Source Paper License**: Creative Commons Attribution 3.0 Unported (CC BY 3.0) (https://creativecommons.org/licenses/by/3.0/, legal code: https://creativecommons.org/licenses/by/3.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Sections 5–6 of CC BY 3.0; see https://creativecommons.org/licenses/by/3.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -14,7 +16,7 @@
 
 This directory contains a Lean 4 formalization of the mathematical definitions, constructions,
 proofs, and spectral results in Yutaka Shikano and Hosho Katsura, *Notes on Inhomogeneous Quantum
-Walks* (`arXiv:1104.2010v1`, `proceeding_qw8.tex`), with every declaration placed inside
+Walks* (`arXiv:1104.2010v2`, `proceeding_qw8.tex`), with every declaration placed inside
 `namespace Papers.arxiv_1104_2010` and verified under standard Lean axioms (`propext`,
 `Classical.choice`, `Quot.sound`).
 
@@ -39,31 +41,7 @@ full:
 By contrast, the irrational-parameter weak-localization claim in **Theorem 1**
 (`proceeding_qw8.tex:85-98`, Eq. (5)) for arbitrary $\eta > 0$
 is mathematically false on $0 < \eta < 1$ and is formally refuted under standard Lean axioms (see
-[Refuted Key Results](#refuted-key-results) and [Formalization Notes](#formalization-notes)).
-
-## Refuted Key Results
-
-- **Theorem 1 — Irrational-parameter weak localization for arbitrary $\eta > 0$**
-  (`proceeding_qw8.tex:85-98`, Eq. (5), `arXiv:1104.2010v1`):
-  The compiled statement asserts that at $\theta = 0$, for every irrational
-  $\alpha \in \mathbb{R} \setminus \mathbb{Q}$ and every $\eta > 0$, the rescaled position
-  distribution $X_t / t^\eta$ converges weakly to the Dirac delta distribution at $0$. Using
-  Bloch-Floquet ballistic transport at odd-denominator rationals $p / 3^k$
-  ([PeriodicBlochTransport.lean](Papers/arxiv_1104_2010/PeriodicBlochTransport.lean)) and finite-time unitary stability
-  bounds, we construct an explicit Liouville-style irrational $\alpha$ for which weak convergence
-  to $\delta_0$ fails for every normalized initial coin state $\varphi$ ($\|\varphi\| = 1$) and
-  every scaling exponent $\eta \in (0, 1)$, formally disproved by
-  `Papers.arxiv_1104_2010.theorem1_disproof`,
-  `Papers.arxiv_1104_2010.theorem1_irrational_disproof`,
-  `Papers.arxiv_1104_2010.exists_irrational_delocalized_inhomWalkWC`, and
-  `Papers.arxiv_1104_2010.theorem1_irrational_disproof_for_coin`, with joint standing-hypothesis
-  non-vacuity witnessed by `Papers.arxiv_1104_2010.theorem1_irrational_standing_nonvacuous`
-  in [IrrationalDelocalization.lean](Papers/arxiv_1104_2010/IrrationalDelocalization.lean) (see [Formalization Notes](#formalization-notes)).
-  Downstream results not formalized (depend on refuted Theorem 1): None (Theorem 2 and Figures 1–2
-  are independent of Theorem 1 and are formalized in full; the valid special-rational
-  $\alpha = P/(4Q)$ ($\eta > 0$) and superlinear ($\eta > 1$) branches of Theorem 1 are proved as
-  `Papers.arxiv_1104_2010.theorem1_special_rational` and
-  `Papers.arxiv_1104_2010.theorem1_superlinear` in [ConfinedWalk.lean](Papers/arxiv_1104_2010/ConfinedWalk.lean)).
+[Formalization Notes](#formalization-notes)).
 
 ## Module Map
 
@@ -75,11 +53,11 @@ is mathematically false on $0 < \eta < 1$ and is formally refuted under standard
 - [FundamentalDomain.lean](Papers/arxiv_1104_2010/FundamentalDomain.lean): `1`-periodicity in `α`, unified Theorem 2 statements (`theorem2_confined_spectral_symmetries`, `theorem2_confinedWC_spectral_symmetries`, `theorem2_full_spectral_symmetries`), Figure 2 fundamental triangular domain `fundamentalTriangle`, strict interior minimality (`walkSymmetry_eq_on_fundamentalTriangleInterior`), and standing-hypothesis non-vacuity (`theorem2_standing_nonvacuous`).
 - [PeriodicBlochTransport.lean](Papers/arxiv_1104_2010/PeriodicBlochTransport.lean): Bloch-Floquet reduction and Fejér-kernel ballistic transport lower bound (`periodic_inhomWalkWC_ballistic_tail`) for periodic rational walks `α = p / q` with odd `q ≥ 3`.
 - [IrrationalDelocalization.lean](Papers/arxiv_1104_2010/IrrationalDelocalization.lean): Liouville-style 3-adic counterexample refuting universal irrational localization in Theorem 1 on `0 < η < 1` (`theorem1_irrational_disproof`, `theorem1_disproof`, `exists_irrational_delocalized_inhomWalkWC`, `theorem1_irrational_standing_nonvacuous`).
-- [Formalization Notes](#formalization-notes): Verified mathematical discrepancies and formalization notes for `arXiv:1104.2010v1`.
+- [Formalization Notes](#formalization-notes): Verified mathematical discrepancies and formalization notes for `arXiv:1104.2010v2`.
 
 ## Source Correspondence
 
-| Source Location (`arXiv:1104.2010v1`) | Mathematical Content | Formalized Declarations |
+| Source Location (`arXiv:1104.2010v2`) | Mathematical Content | Formalized Declarations |
 |---|---|---|
 | Lines 46–64 (Eqs. (1)–(2)) | Hilbert space $\mathcal{H}_p \otimes \mathcal{H}_c$, coin $C$, shift $W$, $U = WC$, sitewise unitarity relations | `Chirality`, `PositionHilbert`, `CoinHilbert`, `WalkHilbert`, `IsSiteUnitaryCoin`, `isSiteUnitaryCoin_iff_mem_unitaryGroup`, `coinOperator`, `shiftOperator`, `evolutionWC`, `evolutionCW` |
 | Lines 65–68 (Eq. (3)) | Position probability $\Pr(n; t) = \sum_{\xi} \lvert\bra{n,\xi} U^t \ket{0,\phi}\rvert^2$ and rescaled law $X_t / t^\eta$ | `originKet`, `posProb`, `hasSum_posProb`, `posPMF`, `scaledPosLaw`, `tendsto_scaledPosLaw_diracProba_zero_iff` |
@@ -93,14 +71,13 @@ is mathematically false on $0 < \eta < 1$ and is formally refuted under standard
 ## Formalization Notes
 
 The following mathematical discrepancies appear in the compiled LaTeX source of Yutaka Shikano
-and Hosho Katsura, *Notes on Inhomogeneous Quantum Walks* (`arXiv:1104.2010v1`,
+and Hosho Katsura, *Notes on Inhomogeneous Quantum Walks* (`arXiv:1104.2010v2`,
 `proceeding_qw8.tex`, published in AIP Conf. Proc. 1363, 151 (2011), DOI:
 `10.1063/1.3630169`). All counterexamples, disproofs, and scope witnesses below are formalized in
 `Papers/arxiv_1104_2010/` under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 1. **Theorem 1 (`proceeding_qw8.tex:85-98`, Eq. (5),
-   `arXiv:1104.2010v1`) — Irrational-parameter weak localization fails for $0 < \eta < 1$
-   (Refuted Key Result)**:
+   `arXiv:1104.2010v2`) — Irrational-parameter weak localization fails for $0 < \eta < 1$**:
    Theorem 1 states that at $\theta = 0$, for any irrational
    $\alpha \in \mathbb{R} \setminus \mathbb{Q}$ and any special rational $\alpha = P / (4Q) \in
    \mathbb{Q}$ ($P$ odd, $Q$ coprime), the rescaled position distribution $X_t / t^\eta$ converges
@@ -146,7 +123,7 @@ and Hosho Katsura, *Notes on Inhomogeneous Quantum Walks* (`arXiv:1104.2010v1`,
    - **Downstream impact**: None. No subsequent statement in `proceeding_qw8.tex` depends on
      Theorem 1; Theorem 2 and Figures 1–2 are independent and are proved in full.
 
-2. **Theorem 2, Property `(P4)` (`proceeding_qw8.tex:120`, `arXiv:1104.2010v1`) — Simplicity
+2. **Theorem 2, Property `(P4)` (`proceeding_qw8.tex:120`, `arXiv:1104.2010v2`) — Simplicity
    applies to the coprime $4Q \times 4Q$ confined operator**:
    Property `(P4)` states that all eigenvalues of the evolution operator are simple (nondegenerate).
    In the proof (`proceeding_qw8.tex:142-151`) and Figure 2 caption (`proceeding_qw8.tex:195-196`),
@@ -166,7 +143,7 @@ and Hosho Katsura, *Notes on Inhomogeneous Quantum Walks* (`arXiv:1104.2010v1`,
    `Papers.arxiv_1104_2010.non_simple_cwMatrixPQ_three_three` in
    [Simplicity.lean](Papers/arxiv_1104_2010/Simplicity.lean)).
 
-3. **Minor typographical note (`proceeding_qw8.tex:129`, `arXiv:1104.2010v1`)**:
+3. **Minor typographical note (`proceeding_qw8.tex:129`, `arXiv:1104.2010v2`)**:
    Line 129 reads "the eigenvalues of $WC$ and $WC$ are identical", where the second $WC$ is a
    typographical slip for $CW$ (as confirmed by the next sentence, "Therefore, we only study the
    eigenvalues of $CW$"). The unitary equivalence between $WC$ and $CW$ is formalized in

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Joe Neeman, "A law of large numbers for
-   weighted plurality", arXiv:1106.5423 (v1), https://arxiv.org/abs/1106.5423v1. Original paper
+   weighted plurality", arXiv:1106.5423 (v2), https://arxiv.org/abs/1106.5423v2. Original paper
    copyright (c) 2011 the author(s), licensed under CC BY 3.0
    (https://creativecommons.org/licenses/by/3.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/3.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ import Mathlib.MeasureTheory.Integral.Bochner.Set
 # Covariance Bounds and Law of Large Numbers for Weighted Plurality
 
 This module formalizes the voter-outcome covariance estimates and Theorem 2.6(a) from Joe Neeman,
-*A law of large numbers for weighted plurality* (`arXiv:1106.5423v1`), proved under standard Lean
+*A law of large numbers for weighted plurality* (`arXiv:1106.5423v2`), proved under standard Lean
 axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 1. **Expectation and covariance identities**: Bridges expectations of `indicatorVote` and
@@ -63,7 +63,7 @@ axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Source correspondence
 
-From `plurality.tex` (`arXiv:1106.5423v1`):
+From `plurality.tex` (`arXiv:1106.5423v2`):
 - Section 2.2 covariance identity and `4 * cov ≤` bound (`plurality.tex:150-160`).
 - Proof of Theorem 2.6(a), covariance lower bound (Eqs. (1)–(2), `plurality.tex:234-273`).
 - Theorem 2.6(a) (`plurality.tex:196-205, 227-230, 274-283`).

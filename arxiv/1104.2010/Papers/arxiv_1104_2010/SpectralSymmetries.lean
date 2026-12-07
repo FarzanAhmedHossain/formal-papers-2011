@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yutaka Shikano, Hosho Katsura, "Notes on
-   Inhomogeneous Quantum Walks", arXiv:1104.2010 (v1), https://arxiv.org/abs/1104.2010, DOI:
+   Inhomogeneous Quantum Walks", arXiv:1104.2010 (v2), https://arxiv.org/abs/1104.2010, DOI:
    https://doi.org/10.1063/1.3630169. Original paper copyright (c) 2011 the author(s), licensed
    under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/3.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ import Mathlib.Data.Matrix.Mul
 
 Formalizes the spectral symmetry properties `(P1)`, `(P2)`, `(P3)`, `(P5)`, and `(P6)` of
 Theorem 2 from Yutaka Shikano and Hosho Katsura, *Notes on Inhomogeneous Quantum Walks*
-(`arXiv:1104.2010v1`), both on the finite `4Q × 4Q` confined matrices (`cwMatrixPQ`,
+(`arXiv:1104.2010v2`), both on the finite `4Q × 4Q` confined matrices (`cwMatrixPQ`,
 `confinedWCMatrixPQ`) and on the full `WalkHilbert` evolution operators (`inhomWalkWC`,
 `inhomWalkCW`).
 
