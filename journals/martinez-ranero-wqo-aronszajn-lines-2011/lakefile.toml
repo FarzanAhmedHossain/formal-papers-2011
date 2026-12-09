@@ -1,0 +1,30 @@
+name = "martinez-ranero-wqo-aronszajn-lines-2011"
+defaultTargets = ["Papers_martinez_ranero_wqo_aronszajn_lines_2011"]
+platformIndependent = true
+enableArtifactCache = true
+restoreAllArtifacts = true
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+warn.sorry = true
+warningAsError = true
+weak.linter.flexible = true
+weak.linter.mathlibStandardSet = true
+weak.linter.sorryStatement = true
+weak.linter.structurePropField = true
+weak.linter.style.header = false
+weak.linter.style.longFile = 1500
+weak.linter.style.longFileDefValue = 1500
+
+[[require]]
+name = "PaperLib"
+git = "https://github.com/google-deepmind/formal-papers"
+rev = "b2c4f738f3933a9eb0929fd7f27a98fd92eaa729"
+
+[[lean_lib]]
+name = "Papers_martinez_ranero_wqo_aronszajn_lines_2011"
+roots = []
+globs = ["Papers.martinez_ranero_wqo_aronszajn_lines_2011.+"]
