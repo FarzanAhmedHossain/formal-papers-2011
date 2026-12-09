@@ -4,16 +4,16 @@ version: "v0.4"
 
 project:
   name: "martinez-ranero-wqo-aronszajn-lines-2011"
-  description: "Lean 4 formalization of \"Well-quasi-ordering Aronszajn lines\" (martinez-ranero-wqo-aronszajn-lines-2011)."
+  description: "Lean 4 formalization of \"Well-quasi-ordering Aronszajn lines\" (C. Martinez-Ranero, Fund. Math. 213 (2011), doi:10.4064/fm213-3-1): under PFA, the class of Aronszajn lines is well-quasi-ordered (Theorem 1.2) and better-quasi-ordered (Theorem 4.8) by embeddability, together with the hierarchy of fragmented Aronszajn lines (Definition 4.4, Lemma 4.7, Theorem 4.5). Three results of J. T. Moore cited by the paper are explicit Prop hypotheses; the existence of a Countryman line is proved in ZFC."
   authors:
-    - "Google DeepMind"
+    - "Farzan Ahmed Hossain"
   license: "Apache-2.0"
 
 sources:
   - title: "Well-quasi-ordering Aronszajn lines"
     authors:
       - "Carlos Martinez-Ranero"
-    id: "martinez-ranero-wqo-aronszajn-lines-2011"
+    id: "doi:10.4064/fm213-3-1"
     type: "article"
     relationship: "formalizes"
     license: "CC-BY-4.0"
@@ -22,6 +22,88 @@ sources:
     year: 2011
     url: "https://doi.org/10.4064/fm213-3-1"
     source_category: "journals"
+    doi: "10.4064/fm213-3-1"
+    venue: "Fundamenta Mathematicae"
+    language: "en"
+    note: "The IMPAN article page states \"Free download under CC-BY license\" without naming a version; the PDF carries the notice \"(c) Instytut Matematyczny PAN, 2011\". CC BY 4.0 is the version confirmed for this package."
+  - title: "omega_1 and -omega_1 may be the only minimal uncountable linear orders"
+    authors:
+      - "Justin Tatch Moore"
+    id: "doi:10.1307/mmj/1187647002"
+    type: "article"
+    location: "Theorem 1.6"
+    relationship: "background"
+    license: "LicenseRef-AllRightsReserved"
+    author_endorsement: "not-contacted"
+    year: 2007
+    url: "https://doi.org/10.1307/mmj/1187647002"
+    source_category: "journals"
+    doi: "10.1307/mmj/1187647002"
+    venue: "Michigan Mathematical Journal"
+    note: "Cited result (minimality of Countryman lines under MA(aleph_1)), carried as the explicit hypothesis MooreMinimality; no text adapted."
+  - title: "A universal Aronszajn line"
+    authors:
+      - "Justin Tatch Moore"
+    id: "doi:10.4310/MRL.2009.v16.n1.a12"
+    type: "article"
+    location: "Theorem 1.2 and Proposition 6.1"
+    relationship: "background"
+    license: "LicenseRef-AllRightsReserved"
+    author_endorsement: "not-contacted"
+    year: 2009
+    url: "https://doi.org/10.4310/MRL.2009.v16.n1.a12"
+    source_category: "journals"
+    doi: "10.4310/MRL.2009.v16.n1.a12"
+    venue: "Mathematical Research Letters"
+    note: "Cited results (universality of eta_C and the dichotomy, both under PFA), carried as the explicit hypotheses MooreUniversality and MooreDichotomy; no text adapted."
+  - title: "Decomposing uncountable squares to countably many chains"
+    authors:
+      - "Saharon Shelah"
+    id: "doi:10.1016/0097-3165(76)90053-4"
+    type: "article"
+    relationship: "background"
+    license: "LicenseRef-AllRightsReserved"
+    author_endorsement: "not-contacted"
+    year: 1976
+    url: "https://doi.org/10.1016/0097-3165(76)90053-4"
+    source_category: "journals"
+    doi: "10.1016/0097-3165(76)90053-4"
+    venue: "Journal of Combinatorial Theory, Series A"
+    note: "Existence of Countryman lines in ZFC, cited by the paper; proved in this package (CountrymanExistence.lean) by a different route."
+  - title: "Partitioning pairs of countable ordinals"
+    authors:
+      - "Stevo Todorcevic"
+    id: "doi:10.1007/BF02392561"
+    type: "article"
+    relationship: "background"
+    license: "LicenseRef-AllRightsReserved"
+    author_endorsement: "not-contacted"
+    year: 1987
+    url: "https://doi.org/10.1007/BF02392561"
+    source_category: "journals"
+    doi: "10.1007/BF02392561"
+    venue: "Acta Mathematica"
+    note: "Coherent-sequence construction of Countryman lines, which the ZFC existence proof in CountrymanExistence.lean follows in outline."
+  - title: "On Fraisse's order type conjecture"
+    authors:
+      - "Richard Laver"
+    id: "doi:10.2307/1970754"
+    type: "article"
+    relationship: "background"
+    license: "LicenseRef-AllRightsReserved"
+    author_endorsement: "not-contacted"
+    year: 1971
+    url: "https://doi.org/10.2307/1970754"
+    source_category: "journals"
+    doi: "10.2307/1970754"
+    venue: "Annals of Mathematics"
+    note: "Laver's theorem (sigma-scattered orders, labelled, are bqo); used through its proof in PaperLib (module PaperLib.Order.LinearOrder.Laver.Theorem, namespace PaperLib.Order.Laver), not assumed."
+
+classification:
+  msc2020:
+    - "03"
+    - "06B30"
+    - "06F30"
 
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-papers"
@@ -31,13 +113,110 @@ related_formalizations:
 
 automation:
   methods:
-    - method: "autonomous"
+    - method: "agent"
       models:
-        - "Gemini 4"
+        - "Claude"
+      framework: "Claude Code"
+      prompting_notes: "The Lean code and documentation were written by an AI coding assistant directed and reviewed by the human author, who made the scope decisions (which cited results are hypotheses, which are proved)."
 
 status:
+  scope: "Theorems 1.2 and 4.8 (wqo and bqo of Aronszajn lines under PFA), Lemma 4.7, Theorem 4.5, Facts 3.10-3.11, Theorems 1.3, 1.4 and 3.12, and the ZFC existence of Countryman lines. Moore's minimality, universality and dichotomy results are explicit Prop hypotheses. Definition 4.2 and Theorem 4.3 (C-rank) are not formalized."
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
   sorry_count: 0
   sorry_in_definitions: 0
+  main_results:
+    - declaration: "Papers.martinez_ranero_wqo_aronszajn_lines_2011.theorem_1_2"
+      file: "Papers/martinez_ranero_wqo_aronszajn_lines_2011/Main.lean"
+      sorry_count: 0
+      literature_dependencies:
+        - statement: "MA(aleph_1) implies every Countryman line embeds into each of its uncountable suborders (MooreMinimality)."
+          source: "doi:10.1307/mmj/1187647002"
+        - statement: "PFA implies every Aronszajn line embeds into eta_C (MooreUniversality)."
+          source: "doi:10.4310/MRL.2009.v16.n1.a12"
+        - statement: "PFA implies every Aronszajn line is bi-embeddable with eta_C or has an interval bi-embeddable with C or C* (MooreDichotomy)."
+          source: "doi:10.4310/MRL.2009.v16.n1.a12"
+    - declaration: "Papers.martinez_ranero_wqo_aronszajn_lines_2011.theorem_1_2_seq"
+      file: "Papers/martinez_ranero_wqo_aronszajn_lines_2011/Main.lean"
+      sorry_count: 0
+      literature_dependencies:
+        - statement: "MooreMinimality"
+          source: "doi:10.1307/mmj/1187647002"
+        - statement: "MooreUniversality and MooreDichotomy"
+          source: "doi:10.4310/MRL.2009.v16.n1.a12"
+    - declaration: "Papers.martinez_ranero_wqo_aronszajn_lines_2011.theorem_4_8"
+      file: "Papers/martinez_ranero_wqo_aronszajn_lines_2011/Main.lean"
+      sorry_count: 0
+      literature_dependencies:
+        - statement: "MooreMinimality"
+          source: "doi:10.1307/mmj/1187647002"
+        - statement: "MooreUniversality and MooreDichotomy"
+          source: "doi:10.4310/MRL.2009.v16.n1.a12"
+    - declaration: "Papers.martinez_ranero_wqo_aronszajn_lines_2011.theorem_1_2_literal"
+      file: "Papers/martinez_ranero_wqo_aronszajn_lines_2011/Main.lean"
+      sorry_count: 0
+      literature_dependencies:
+        - statement: "MooreMinimality"
+          source: "doi:10.1307/mmj/1187647002"
+        - statement: "MooreUniversality and MooreDichotomy"
+          source: "doi:10.4310/MRL.2009.v16.n1.a12"
+    - declaration: "Papers.martinez_ranero_wqo_aronszajn_lines_2011.theorem_4_8_literal"
+      file: "Papers/martinez_ranero_wqo_aronszajn_lines_2011/Main.lean"
+      sorry_count: 0
+      literature_dependencies:
+        - statement: "MooreMinimality"
+          source: "doi:10.1307/mmj/1187647002"
+        - statement: "MooreUniversality and MooreDichotomy"
+          source: "doi:10.4310/MRL.2009.v16.n1.a12"
+    - declaration: "Papers.martinez_ranero_wqo_aronszajn_lines_2011.theorem_4_5"
+      file: "Papers/martinez_ranero_wqo_aronszajn_lines_2011/Thm45.lean"
+      sorry_count: 0
+      literature_dependencies:
+        - statement: "MooreMinimality"
+          source: "doi:10.1307/mmj/1187647002"
+        - statement: "MooreUniversality and MooreDichotomy"
+          source: "doi:10.4310/MRL.2009.v16.n1.a12"
+    - declaration: "Papers.martinez_ranero_wqo_aronszajn_lines_2011.lemma_4_7"
+      file: "Papers/martinez_ranero_wqo_aronszajn_lines_2011/Theorem48.lean"
+      sorry_count: 0
+      literature_dependencies:
+        - statement: "MooreMinimality"
+          source: "doi:10.1307/mmj/1187647002"
+    - declaration: "Papers.martinez_ranero_wqo_aronszajn_lines_2011.fact_3_10"
+      file: "Papers/martinez_ranero_wqo_aronszajn_lines_2011/Hypotheses.lean"
+      sorry_count: 0
+      literature_dependencies:
+        - statement: "MooreMinimality"
+          source: "doi:10.1307/mmj/1187647002"
+    - declaration: "Papers.martinez_ranero_wqo_aronszajn_lines_2011.fact_3_11"
+      file: "Papers/martinez_ranero_wqo_aronszajn_lines_2011/Hypotheses.lean"
+      sorry_count: 0
+      literature_dependencies:
+        - statement: "MooreMinimality"
+          source: "doi:10.1307/mmj/1187647002"
+    - declaration: "Papers.martinez_ranero_wqo_aronszajn_lines_2011.theorem_3_12"
+      file: "Papers/martinez_ranero_wqo_aronszajn_lines_2011/Hypotheses.lean"
+      sorry_count: 0
+      literature_dependencies:
+        - statement: "MooreDichotomy"
+          source: "doi:10.4310/MRL.2009.v16.n1.a12"
+    - declaration: "Papers.martinez_ranero_wqo_aronszajn_lines_2011.theorem_1_3"
+      file: "Papers/martinez_ranero_wqo_aronszajn_lines_2011/Hypotheses.lean"
+      sorry_count: 0
+      literature_dependencies:
+        - statement: "MooreDichotomy"
+          source: "doi:10.4310/MRL.2009.v16.n1.a12"
+    - declaration: "Papers.martinez_ranero_wqo_aronszajn_lines_2011.theorem_1_4"
+      file: "Papers/martinez_ranero_wqo_aronszajn_lines_2011/Hypotheses.lean"
+      sorry_count: 0
+      literature_dependencies:
+        - statement: "MooreUniversality"
+          source: "doi:10.4310/MRL.2009.v16.n1.a12"
+    - declaration: "Papers.martinez_ranero_wqo_aronszajn_lines_2011.exists_isCountryman"
+      file: "Papers/martinez_ranero_wqo_aronszajn_lines_2011/CountrymanExistence.lean"
+      sorry_count: 0
 
 review:
   status: "agent-reviewed"
