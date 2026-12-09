@@ -37,8 +37,8 @@ Aronszajn lines from `C`- and `C*`-indexed sums, shows each level is bqo (Lemma 
 that every Aronszajn line into which Moore's universal line `η_C` does not embed lies in some
 level (Theorem 4.5), and puts `η_C` on top.
 
-This package formalizes that argument completely under the standard Lean axioms (see
-`status.axioms` in [`formalization.yaml`](formalization.yaml)), with **three explicit
+This package formalizes that argument completely under the standard Lean axioms
+(`lake exe axioms` reports no PaperLib megatheorems), with **three explicit
 hypotheses** for the results of J. T. Moore that [MR] cites without proof:
 
 | Hypothesis (`Hypotheses.lean`) | Statement (each includes its own forcing-axiom antecedent) | Source |

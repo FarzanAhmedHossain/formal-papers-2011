@@ -121,10 +121,6 @@ automation:
 
 status:
   scope: "Theorems 1.2 and 4.8 (wqo and bqo of Aronszajn lines under PFA), Lemma 4.7, Theorem 4.5, Facts 3.10-3.11, Theorems 1.3, 1.4 and 3.12, and the ZFC existence of Countryman lines. Moore's minimality, universality and dichotomy results are explicit Prop hypotheses. Definition 4.2 and Theorem 4.3 (C-rank) are not formalized."
-  axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
   sorry_count: 0
   sorry_in_definitions: 0
   main_results:
